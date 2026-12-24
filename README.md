@@ -113,13 +113,6 @@ To change only the gear, send `MCU_regenLevel` 15 so the regen level stays as it
 - **AC charging:** `CHG_acVoltage` is assumed (120 or 240 V), and `CHG_acCurrent` is the limit from the EVSE. Neither is measured.
 - **Cell balancing:** `BMS_balancingMask` holds the cell voltage spread in mV, not a mask.
 
-Known issues in firmware 3.0.0 and 3.0.1:
-
-- `VCU_uptimeMs` stays at 0 once the VCU has been on for 16 min 40 s.
-- `VCU_outStatus` reports every output as off while low-side outputs 8-12 are all on.
-- `VCU_packPowerW`, `VCU_motorPowerW` and `VCU_maxPackPowerW` read 0 above 1 MW. `VCU_maxPackPowerW` is the discharge current limit times the pack voltage, so a high limit can trigger this.
-- `VCU_maxRegenW` is wrong when the regen limit is above 40,950 W. For example, 60 kW reads as about 19 kW.
-
 ## Schema version
 
 The VCU sends the version of its CAN schema in `VCU_bootTime` (`0x068`). It is separate from the firmware version: firmware 3.0.1 uses schema 2.1.0, and firmware 3.0.0 uses 2.0.0. Use it to pick the right DBC file.
