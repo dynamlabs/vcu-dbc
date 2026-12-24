@@ -14,7 +14,7 @@ The RealDash files in `legacy/firmware-2.x` are for firmware 2.x only.
 
 [Pulse](https://dynamlabs.com/pulse) is our instrument cluster and CAN diagnostics app for VCU+. It already knows these messages, so you don't need to load a DBC. You get a live cluster, fault codes, cell voltages and a drive log.
 
-It runs on iOS, Android and embedded Linux, and connects through a CAN adapter. Pulse is in invite-only beta: [request access or try the web demo](https://dynamlabs.com/pulse).
+It runs on iOS, Android and embedded Linux, and connects through a CAN adapter. [Try the web demo](https://dynamlabs.com/pulse).
 
 Use the DBC files here to connect your own dash, logger or controller.
 
