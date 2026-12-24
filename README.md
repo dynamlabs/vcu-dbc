@@ -22,6 +22,8 @@ Use the DBC files here to connect your own dash, logger or controller.
 
 In Bolt, enable CAN Broadcast and choose its bus (CAN2 or CAN3). The VCU accepts commands on CAN2 and CAN3. Gear requests need the CAN shifter type, and torque requests need the CAN pedal type.
 
+The VCU ignores torque requests until the sender authenticates. Contact Dynam Labs for access.
+
 ## Messages from the VCU
 
 | ID | Name | Length (bytes) | Cycle (ms) | Description |
