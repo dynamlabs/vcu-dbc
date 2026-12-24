@@ -10,34 +10,6 @@ DBC files for interfacing with Dynam Labs VCU+ (Vehicle Control Unit).
 
 The RealDash files in `legacy/firmware-2.x` are for firmware 2.x only.
 
-## Updating from firmware 3.0.0
-
-- **Torque request (`0x064`)** is now unsigned (0-100 %), and the VCU ignores it until the sender authenticates. If you use a CAN throttle, contact Dynam Labs for access before you update.
-- **Alive counter:** the VCU now drops `0x064` and `0x065` frames that repeat the last counter. Firmware 3.0.0 didn't check it.
-- **Pack current and pack power** (`BMS_packCurrent`, `VCU_packPowerW`) changed sign. Positive now means discharging. In 3.0.0, positive means charging.
-- **New IDs:**
-
-  | Message | 3.0.0 | 3.0.1 |
-  |---------|-------|-------|
-  | VCU_gps | `0x190` | `0x192` |
-  | VCU_dinStatus | `0x200` | `0x223` |
-  | VCU_outStatus | `0x201` | `0x224` |
-  | VCU_ain56 | `0x212` | `0x221` |
-  | VCU_ain78 | `0x213` | `0x222` |
-
-- **New values:** vehicle speed in `VCU_state`, and consumption, learned distance and usable capacity in `VCU_rangeEst`.
-
-## Updating from firmware 2.x
-
-The protocol changed in firmware 3. This list compares 2.x with 3.0.1. Update your dash or controller together with the VCU:
-
-- **Torque request (`0x064`)** is now 4 bytes and unsigned (0-100 %), with an alive counter and CRC. The VCU ignores it until the sender authenticates. Contact Dynam Labs for access.
-- **Shift request (`0x065`)** is now 4 bytes, with a regen level, alive counter and CRC. The VCU ignores the old 1-byte frame.
-- **GPS** moved from `0x190` to `0x192`, and latitude and longitude are now signed.
-- **Precharge state** moved from `BMS_info` (`0x12C`) to `BMS_prechargeProgress` (`0x130`), and its values changed.
-- **Errors** are now lists of error codes in `0x084`, `0x085` and `0x087`. The `0x1F4` bitmask is gone.
-- `DI_state`, `DI_temperature` and `DIS_temperatures` are now called `DIP_state`, `DIP_temperature` and `DIS_temperature`.
-
 ## Setup
 
 In Bolt, enable CAN Broadcast and choose its bus (CAN2 or CAN3). The VCU accepts commands on CAN2 and CAN3. Gear requests need the CAN shifter type, and torque requests need the CAN pedal type.
