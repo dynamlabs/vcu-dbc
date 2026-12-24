@@ -5,7 +5,6 @@ DBC files for interfacing with Dynam Labs VCU+ (Vehicle Control Unit).
 | Firmware | File |
 |----------|------|
 | 3.0.1 and newer | [`dynam-VCU+.dbc`](dynam-VCU+.dbc) |
-| 3.0.0 | [`legacy/firmware-3.0.0/dynam-VCU+.dbc`](legacy/firmware-3.0.0/dynam-VCU+.dbc) |
 | 2.x | [`legacy/firmware-2.x/dynam-VCU+.dbc`](legacy/firmware-2.x/dynam-VCU+.dbc) |
 
 The RealDash files in `legacy/firmware-2.x` are for firmware 2.x only.
@@ -98,7 +97,7 @@ To change only the gear, send `MCU_regenLevel` 15 so the regen level stays as it
 
 ## Schema version
 
-The VCU sends the version of its CAN schema in `VCU_bootTime` (`0x068`). It is separate from the firmware version: firmware 3.0.1 uses schema 2.1.0, and firmware 3.0.0 uses 2.0.0. Use it to pick the right DBC file.
+The VCU sends the version of its CAN schema in `VCU_bootTime` (`0x068`). It is separate from the firmware version: firmware 3.0.1 uses schema 2.1.0. Use it to check that your DBC file matches.
 
 ## Resources
 
