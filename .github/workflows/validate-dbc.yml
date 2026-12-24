@@ -16,3 +16,4 @@ jobs:
       - run: python -m cantools dump --no-strict dynam-VCU+.dbc
       - run: python -c "import cantools; cantools.database.load_file('dynam-VCU+.dbc', strict=True)"
       - run: python -c "import cantools; cantools.database.load_file('legacy/firmware-2.x/dynam-VCU+.dbc', strict=True)"
+      - run: python -c "import cantools; cantools.database.load_file('legacy/firmware-3.0.0/dynam-VCU+.dbc', strict=True)"

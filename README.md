@@ -5,10 +5,27 @@ DBC files for interfacing with Dynam Labs VCU+ (Vehicle Control Unit).
 | Firmware | File |
 |----------|------|
 | 3.0.1 and newer | [`dynam-VCU+.dbc`](dynam-VCU+.dbc) |
-| 3.0.0 | Not covered, update to 3.0.1. Some messages use other IDs, and the throttle works differently. |
+| 3.0.0 | [`legacy/firmware-3.0.0/dynam-VCU+.dbc`](legacy/firmware-3.0.0/dynam-VCU+.dbc) |
 | 2.x | [`legacy/firmware-2.x/dynam-VCU+.dbc`](legacy/firmware-2.x/dynam-VCU+.dbc) |
 
 The RealDash files in `legacy/firmware-2.x` are for firmware 2.x only.
+
+## Updating from firmware 3.0.0
+
+- **Torque request (`0x064`)** is now unsigned (0-100 %), and the VCU ignores it until the sender authenticates. If you use a CAN throttle, contact Dynam Labs for access before you update.
+- **Alive counter:** the VCU now drops `0x064` and `0x065` frames that repeat the last counter. Firmware 3.0.0 didn't check it.
+- **Pack current and pack power** (`BMS_packCurrent`, `VCU_packPowerW`) changed sign. Positive now means discharging. In 3.0.0, positive means charging.
+- **New IDs:**
+
+  | Message | 3.0.0 | 3.0.1 |
+  |---------|-------|-------|
+  | VCU_gps | `0x190` | `0x192` |
+  | VCU_dinStatus | `0x200` | `0x223` |
+  | VCU_outStatus | `0x201` | `0x224` |
+  | VCU_ain56 | `0x212` | `0x221` |
+  | VCU_ain78 | `0x213` | `0x222` |
+
+- **New values:** vehicle speed in `VCU_state`, and consumption, learned distance and usable capacity in `VCU_rangeEst`.
 
 ## Updating from firmware 2.x
 
@@ -96,14 +113,16 @@ To change only the gear, send `MCU_regenLevel` 15 so the regen level stays as it
 - **AC charging:** `CHG_acVoltage` is assumed (120 or 240 V), and `CHG_acCurrent` is the limit from the EVSE. Neither is measured.
 - **Cell balancing:** `BMS_balancingMask` holds the cell voltage spread in mV, not a mask.
 
-Known issues in firmware 3.0.1:
+Known issues in firmware 3.0.0 and 3.0.1:
 
 - `VCU_uptimeMs` stays at 0 once the VCU has been on for 16 min 40 s.
 - `VCU_outStatus` reports every output as off while low-side outputs 8-12 are all on.
+- `VCU_packPowerW`, `VCU_motorPowerW` and `VCU_maxPackPowerW` read 0 above 1 MW. `VCU_maxPackPowerW` is the discharge current limit times the pack voltage, so a high limit can trigger this.
+- `VCU_maxRegenW` is wrong when the regen limit is above 40,950 W. For example, 60 kW reads as about 19 kW.
 
 ## Schema version
 
-The VCU sends the version of its CAN schema in `VCU_bootTime` (`0x068`). It is separate from the firmware version: firmware 3.0.1 uses schema 2.1.0. A different major version means the layouts are not compatible.
+The VCU sends the version of its CAN schema in `VCU_bootTime` (`0x068`). It is separate from the firmware version: firmware 3.0.1 uses schema 2.1.0, and firmware 3.0.0 uses 2.0.0. Use it to pick the right DBC file.
 
 ## Resources
 

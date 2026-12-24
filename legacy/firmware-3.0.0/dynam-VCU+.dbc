@@ -1,0 +1,869 @@
+VERSION "2.0.0"
+
+NS_ :
+	NS_DESC_
+	CM_
+	BA_DEF_
+	BA_
+	VAL_
+	CAT_DEF_
+	CAT_
+	FILTER
+	BA_DEF_DEF_
+	EV_DATA_
+	ENVVAR_DATA_
+	SGTYPE_
+	SGTYPE_VAL_
+	BA_DEF_SGTYPE_
+	BA_SGTYPE_
+	SIG_TYPE_REF_
+	VAL_TABLE_
+	SIG_GROUP_
+	SIG_VALTYPE_
+	SIGTYPE_VALTYPE_
+	BO_TX_BU_
+	BA_DEF_REL_
+	BA_REL_
+	BA_DEF_DEF_REL_
+	BU_SG_REL_
+	BU_EV_REL_
+	BU_BO_REL_
+	SG_MUL_VAL_
+
+BS_:
+
+BU_: MCU VCU BMS DIP DIS CHG GPS LV
+
+VAL_TABLE_ BoolStatus 0 "INACTIVE" 1 "ACTIVE" ;
+VAL_TABLE_ EnabledDisabled 0 "DISABLED" 1 "ENABLED" ;
+VAL_TABLE_ DriveMode 0 "NONE" 1 "CHILL" 2 "NORMAL" 3 "SPORT" 4 "VALET" ;
+VAL_TABLE_ Gear 0 "NONE" 1 "PARK" 2 "REVERSE" 3 "NEUTRAL" 4 "DRIVE" ;
+VAL_TABLE_ GearActual 0 "INVALID" 1 "PARK" 2 "REVERSE" 3 "NEUTRAL" 4 "DRIVE" ;
+VAL_TABLE_ VehicleState 0 "UNKNOWN" 1 "OFF" 2 "RUNNING" 3 "DRIVING" 4 "CHARGING" ;
+VAL_TABLE_ PrechargeState 0 "UNKNOWN" 1 "WAITING" 2 "INPROGRESS" 3 "DONE" 4 "FAIL" ;
+VAL_TABLE_ ChargeMode 0 "IDLE" 1 "AC_L1" 2 "AC_L2" 3 "DC" 4 "V2L" 5 "V2G" ;
+VAL_TABLE_ PortState 0 "CLOSED" 1 "OPEN" 2 "PLUGGED" 3 "LOCKED" ;
+VAL_TABLE_ AcMode 0 "OFF" 1 "AUTO" 2 "COOL" 3 "HEAT" ;
+VAL_TABLE_ GpsFix 0 "NO_FIX" 1 "2D" 2 "3D" 3 "DGPS" 4 "RTK_FLOAT" 5 "RTK_FIX" ;
+VAL_TABLE_ GpsMuxIndex 0 "Latitude" 1 "Longitude" 2 "GroundSpeed" 3 "Heading" ;
+VAL_TABLE_ RangeConfidence 0 "UNKNOWN" 1 "LOW" 2 "MEDIUM" 3 "HIGH" ;
+VAL_TABLE_ BusHealthIndex 0 "PT" 1 "ACC" 2 "AUX" ;
+
+VAL_TABLE_ ErrorCode 0 "none" 1 "vcuEthernetInitFail" 2 "vcuStorageInitFail" 3 "vcuCalibReadFail" 4 "vcuCalibDoutInvalid" 5 "vcuCalibPedalInInvalid" 6 "vcuCalibPedalOutInvalid" 7 "vcuCanShifterTimeout" 8 "vcuShiftRequestTimeout" 9 "vcuBrakeswitchInplausible" 10 "vcuCanSocInvalid" 11 "bmsCommError" 12 "bmsCommTimeout" 13 "bmsCellReadError" 14 "bmsCellUnderVoltageError" 15 "bmsCellOverVoltageError" 16 "bmsThermistorConfigError" 17 "bmsThermistorError" 18 "bmsHSTempInvalid" 19 "bmsHSTempOvertemp" 20 "bmsDischargeLimitExceeded" 21 "bmsChargeLimitExceeded" 22 "bmsOrionP0A07" 23 "bmsOrionP0A08" 24 "bmsOrionP0A09" 25 "bmsOrionP0A0A" 26 "bmsOrionP0A0B" 27 "bmsOrionP0A0C" 28 "bmsOrionP0A0E" 29 "bmsOrionP0A10" 30 "bmsOrionP0A1F" 31 "bmsOrionP0A12" 32 "bmsOrionP0A80" 33 "bmsOrionP0AFA" 34 "bmsOrionP0A04" 35 "bmsOrionP0AC0" 36 "bmsOrionP0A0D" 37 "bmsOrionP0A0F" 38 "bmsOrionP0A02" 39 "bmsOrionP0A81" 40 "bmsOrionP0A9C" 41 "bmsOrionU0100" 42 "bmsOrionP0560" 43 "bmsOrionP0AA6" 44 "bmsOrionP0A05" 45 "bmsOrionP0A06" 46 "vcuPTCanRxCommError" 47 "vcuACCCanRxCommError" 48 "vcuAUXCanRxCommError" 49 "vcuPTCanTxCommError" 50 "vcuACCCanTxCommError" 51 "vcuAUXCanTxCommError" 52 "vcuCAN1BusError" 53 "vcuCAN2BusError" 54 "vcuCAN3BusError" 55 "vcuCAN1BusLimitError" 56 "vcuCAN2BusLimitError" 57 "vcuCAN3BusLimitError" 58 "vcuCAN1BusOffError" 59 "vcuCAN2BusOffError" 60 "vcuCAN3BusOffError" 61 "vcuCAN1FramingError" 62 "vcuCAN2FramingError" 63 "vcuCAN3FramingError" 64 "vcuCAN1OverflowError" 65 "vcuCAN2OverflowError" 66 "vcuCAN3OverflowError" 67 "vcuCAN1BusRecovered" 68 "vcuCAN2BusRecovered" 69 "vcuCAN3BusRecovered" 70 "vcuPedalSignalInvalid" 71 "vcuHwPri5VSupplyError" 72 "vcuHwSec5VSupplyError" 73 "vcuPreChargeFailed" 74 "vcuPosContactorWelded" 75 "vcuNegContactorWelded" 76 "vcuWeldCheckCommTimeout" 77 "hvilError" 78 "evseCommsError" 79 "DI_unknown" 80 "DI_a000_none" 81 "DI_a001_hwPhaseAgateDrive" 82 "DI_a002_hwPhaseBgateDrive" 83 "DI_a003_hwPhaseCgateDrive" 84 "DI_a004_hwPhaseApeak" 85 "DI_a005_hwPhaseBpeak" 86 "DI_a006_hwPhaseCpeak" 87 "DI_a007_hwHvilNotPresent" 88 "DI_a008_hwEncoderA" 89 "DI_a009_hwEncoderB" 90 "DI_a010_hwPedalMonitorReset" 91 "DI_a011_swPowerStageNotReady" 92 "DI_a012_accel5VSupply" 93 "DI_a013_powerPcbSensor" 94 "DI_a014_activeDamping" 95 "DI_a015_immobilizer" 96 "DI_a016_safeStateApplied" 97 "DI_a017_hwPedalMonitor" 98 "DI_a018_hw12vSupplyUV" 99 "DI_a019_hwAccelPedalPower" 100 "DI_a020_hwMotorEncoder" 101 "DI_a021_hwBusOV" 102 "DI_a022_hw5vSupplyUV" 103 "DI_a023_carNotParked" 104 "DI_a024_selfTest" 105 "DI_a025_phaseApeak" 106 "DI_a026_phaseBpeak" 107 "DI_a027_phaseCpeak" 108 "DI_a028_phaseArms" 109 "DI_a029_phaseBrms" 110 "DI_a030_phaseCrms" 111 "DI_a031_phaseAcurrentOffset" 112 "DI_a032_phaseBcurrentOffset" 113 "DI_a033_phaseAcurrentSensor" 114 "DI_a034_phaseBcurrentSensor" 115 "DI_a035_phaseCurrentBalance" 116 "DI_a036_busOV" 117 "DI_a037_busUV" 118 "DI_a038_busVsensor" 119 "DI_a039_regenLimited" 120 "DI_a040_disMIA" 121 "DI_a041_hwFloodDetection" 122 "DI_a042_inletSensor" 123 "DI_a043_outletOT" 124 "DI_a044_outletUT" 125 "DI_a045_outletSensor" 126 "DI_a046_statorOT" 127 "DI_a047_statorSensor1" 128 "DI_a048_statorSensor2" 129 "DI_a049_statorSensorDiff" 130 "DI_a050_noStatorSensor" 131 "DI_a051_batteryOvercurrent" 132 "DI_a052_rotorBrazeFail" 133 "DI_a053_externalAlert" 134 "DI_a054_driveInverterOT" 135 "DI_a055_trqCrossCheck" 136 "DI_a056_ambientOT" 137 "DI_a057_ambientUT" 138 "DI_a058_ambientSensor" 139 "DI_a059_heatsinkOT" 140 "DI_a060_heatsinkUT" 141 "DI_a061_heatsinkSensor" 142 "DI_a062_systemLimpMode" 143 "DI_a063_systemGracefulPowerOff" 144 "DI_a064_torqueIntervention" 145 "DI_a065_brkMIA" 146 "DI_a066_cpcMIA" 147 "DI_a067_engMIA" 148 "DI_a068_stwAngleMIA" 149 "DI_a069_securityControlMIA" 150 "DI_a070_12vSupplySensor" 151 "DI_a071_busDisconnected" 152 "DI_a072_gateDriveFaultCounter" 153 "DI_a073_motorSpeed" 154 "DI_a074_motorEncoder" 155 "DI_a075_motorSpeedMismatch" 156 "DI_a076_12vSupplyOV" 157 "DI_a077_12vSupplyUV" 158 "DI_a078_adcRefLow" 159 "DI_a079_adcRefHigh" 160 "DI_a080_accelSynch" 161 "DI_a081_accelTrack1" 162 "DI_a082_accelTrack2" 163 "DI_a083_brakePedalSensor" 164 "DI_a084_batteryCurrentEstimate" 165 "DI_a085_proximityInEnable" 166 "DI_a086_hvilNotPresent" 167 "DI_a087_gtwMIA" 168 "DI_a088_mcuMIA" 169 "DI_a089_shifterMIA" 170 "DI_a090_pmMIA" 171 "DI_a091_espMIA" 172 "DI_a092_bmsMIA" 173 "DI_a093_canHardware" 174 "DI_a094_canData" 175 "DI_a095_canOverrun" 176 "DI_a096_memoryError" 177 "DI_a097_eepromError" 178 "DI_a098_intTimeTooLong" 179 "DI_a099_threadOverrun" 180 "DI_a100_assertion" 181 "DI_a101_cruiseInputInvalid" 182 "DI_a102_shiftInputInvalid" 183 "DI_a103_lowFlow" 184 "DI_a104_proximityIrrational" 185 "DI_a105_chgMIA" 186 "DI_a106_absMIA" 187 "DI_a107_fpgaError" 188 "DI_a108_stateTrans" 189 "DI_a109_cruiseMIA" 190 "DI_a110_brakeMIA" 191 "DI_a111_badPhaseSensorCalib" 192 "DI_a112_noPhaseCurrent" 193 "DI_a113_noFuncHeatsinkSensor" 194 "DI_a114_noMotorSpeed" 195 "DI_a115_heatsinkTempImbalance" 196 "DI_a116_powerConvIrrational" 197 "DI_a117_diMIA" 198 "DI_a118_canBusHeavy" 199 "DI_a119_canBusLight" 200 "DI_a120_canBusOff" 201 "DI_a121_motorControlRegulation" 202 "DI_a122_highStackUsage" 203 "DI_a123_lossMotorControl" 204 "DI_a124_cruiseFault" 205 "DI_a125_noBatteryPower" 206 "DI_a126_limpMode" 207 "DI_a127_gracefulPowerOff" 208 "DI_a128_fpgaVersionMismatch" 209 "DI_a129_epbNotApplied" 210 "DI_a130_aebFault" 211 "DI_a131_highSpeedWearLimit" 212 "DI_a132_floodSensor" 213 "DI_a133_capacitorOT" 214 "DI_a134_wheelSpeedIrrational" 215 "DI_a135_vehicleHoldFault" 216 "DI_a136_spiError" 217 "DI_a137_noCapableDriveUnits" 218 "DI_a138_frontUnitDisabled" 219 "DI_a139_rearUnitDisabled" 220 "DI_a140_systemStateTrans" 221 "DI_a141_dasMIA" 222 "DI_a142_highLashAngle" 223 "DI_a143_mcuLimitActive" 224 "DI_a144_configMismatch" 225 "DI_a145_pbrkPanicSkid" 226 "DI_a146_pbrkPanicEpbFault" 227 "DI_a147_highTorqueWearLimit" 228 "DI_a148_overtorqueUsed" 229 "DI_a149_oilPumpFailure" 230 "DI_a150_busVD" 231 "DI_a151_shockTorqueLimiter" 232 "DI_a152_linError" 233 "DI_a153_oilPump" 234 "DI_a154_resolver" 235 "DI_a155_vcfrontMIA" 236 "DI_a156_currentObserver" 237 "DI_a157_rcmMIA" 238 "DI_a158_ibstMIA" 239 "DI_a159_cruiseSelfCheck" 240 "DI_a160_busVoltageAnomaly" 241 "DI_a161_frontWheelImpactDetected" 242 "DI_a162_tasMIA" 243 "DI_a163_driverBrakeApplyCheck" 244 "DI_u001_brakeShiftReq" 245 "DI_u002_shiftDenied" 246 "DI_u003_unparkReq" 247 "DI_u004_brakeOverride" 248 "DI_u005_cruiseCancelled" 249 "DI_u006_driverLeft" 250 "DI_u007_keyNotAuthenticated" 251 "DI_u008_proximityDriveDenial" 252 "DI_u009_regenOffOverride" 253 "DI_u010_pedalFoul" 254 "DI_u011_driveRailNotRequested" 255 "DI_u012_accelPressedInNP" 256 "DI_u013_bothPedalsPressed" 257 "DI_u014_notOkToStartDrive" 258 "DI_u015_crsNotAvailable" 259 "DI_u016_EBRreleased" 260 "DI_u017_tireFitmentChanged" 261 "DI_u018_crsFrontCameraBlind" 262 "DI_u019_crsFrontRadarBlind" 263 "DI_u020_crsSeatbeltUnbuckled" 264 "DI_u021_rearMotorMode" 265 "DI_u022_frontMotorMode" 266 "DI_u023_holdReleaseRqrd" 267 "DI_u024_autoparkCanceled" 268 "DI_u025_autoparkAborted" 269 "DI_u026_brakeStand" 270 "DI_u027_pedalMisapplication" 271 "DI_u028_crsPathNotClear" 272 "DI_u029_garageShiftWithPedal" 273 "DI_u030_crsCamsNotCalibrated" 274 "DI_u031_sysStartConditionNotMet" 275 "DI_d001_replaceDriveUnit" 276 "DI_d002_12vSupplyOV" 277 "DI_d003_12vSupplyUV" 278 "DI_d004_overTemp" 279 "DI_d005_lowFlow" 280 "DI_d006_proximityLine" 281 "DI_d007_busUV" 282 "DI_d008_motorEncoder" 283 "DI_d009_brakePedal" 284 "DI_d010_accelPedal" 285 "DIS_unknown" 286 "DIS_a000_none" 287 "DIS_a001_hwPhaseAgateDrive" 288 "DIS_a002_hwPhaseBgateDrive" 289 "DIS_a003_hwPhaseCgateDrive" 290 "DIS_a004_hwPhaseApeak" 291 "DIS_a005_hwPhaseBpeak" 292 "DIS_a006_hwPhaseCpeak" 293 "DIS_a007_hwHvilNotPresent" 294 "DIS_a008_hwEncoderA" 295 "DIS_a009_hwEncoderB" 296 "DIS_a010_hwPedalMonitorReset" 297 "DIS_a011_swPowerStageNotReady" 298 "DIS_a012_accel5VSupply" 299 "DIS_a013_powerPcbSensor" 300 "DIS_a014_activeDamping" 301 "DIS_a015_immobilizer" 302 "DIS_a016_safeStateApplied" 303 "DIS_a017_hwPedalMonitor" 304 "DIS_a018_hw12vSupplyUV" 305 "DIS_a019_hwAccelPedalPower" 306 "DIS_a020_hwMotorEncoder" 307 "DIS_a021_hwBusOV" 308 "DIS_a022_hw5vSupplyUV" 309 "DIS_a023_carNotParked" 310 "DIS_a024_selfTest" 311 "DIS_a025_phaseApeak" 312 "DIS_a026_phaseBpeak" 313 "DIS_a027_phaseCpeak" 314 "DIS_a028_phaseArms" 315 "DIS_a029_phaseBrms" 316 "DIS_a030_phaseCrms" 317 "DIS_a031_phaseAcurrentOffset" 318 "DIS_a032_phaseBcurrentOffset" 319 "DIS_a033_phaseAcurrentSensor" 320 "DIS_a034_phaseBcurrentSensor" 321 "DIS_a035_phaseCurrentBalance" 322 "DIS_a036_busOV" 323 "DIS_a037_busUV" 324 "DIS_a038_busVsensor" 325 "DIS_a039_regenLimited" 326 "DIS_a040_disMIA" 327 "DIS_a041_hwFloodDetection" 328 "DIS_a042_inletSensor" 329 "DIS_a043_outletOT" 330 "DIS_a044_outletUT" 331 "DIS_a045_outletSensor" 332 "DIS_a046_statorOT" 333 "DIS_a047_statorSensor1" 334 "DIS_a048_statorSensor2" 335 "DIS_a049_statorSensorDiff" 336 "DIS_a050_noStatorSensor" 337 "DIS_a051_batteryOvercurrent" 338 "DIS_a052_rotorBrazeFail" 339 "DIS_a053_externalAlert" 340 "DIS_a054_driveInverterOT" 341 "DIS_a055_trqCrossCheck" 342 "DIS_a056_ambientOT" 343 "DIS_a057_ambientUT" 344 "DIS_a058_ambientSensor" 345 "DIS_a059_heatsinkOT" 346 "DIS_a060_heatsinkUT" 347 "DIS_a061_heatsinkSensor" 348 "DIS_a062_systemLimpMode" 349 "DIS_a063_systemGracefulPowerOff" 350 "DIS_a064_torqueIntervention" 351 "DIS_a065_brkMIA" 352 "DIS_a066_cpcMIA" 353 "DIS_a067_engMIA" 354 "DIS_a068_stwAngleMIA" 355 "DIS_a069_securityControlMIA" 356 "DIS_a070_12vSupplySensor" 357 "DIS_a071_busDisconnected" 358 "DIS_a072_gateDriveFaultCounter" 359 "DIS_a073_motorSpeed" 360 "DIS_a074_motorEncoder" 361 "DIS_a075_motorSpeedMismatch" 362 "DIS_a076_12vSupplyOV" 363 "DIS_a077_12vSupplyUV" 364 "DIS_a078_adcRefLow" 365 "DIS_a079_adcRefHigh" 366 "DIS_a080_accelSynch" 367 "DIS_a081_accelTrack1" 368 "DIS_a082_accelTrack2" 369 "DIS_a083_brakePedalSensor" 370 "DIS_a084_batteryCurrentEstimate" 371 "DIS_a085_proximityInEnable" 372 "DIS_a086_hvilNotPresent" 373 "DIS_a087_gtwMIA" 374 "DIS_a088_mcuMIA" 375 "DIS_a089_shifterMIA" 376 "DIS_a090_pmMIA" 377 "DIS_a091_espMIA" 378 "DIS_a092_bmsMIA" 379 "DIS_a093_canHardware" 380 "DIS_a094_canData" 381 "DIS_a095_canOverrun" 382 "DIS_a096_memoryError" 383 "DIS_a097_eepromError" 384 "DIS_a098_intTimeTooLong" 385 "DIS_a099_threadOverrun" 386 "DIS_a100_assertion" 387 "DIS_a101_cruiseInputInvalid" 388 "DIS_a102_shiftInputInvalid" 389 "DIS_a103_lowFlow" 390 "DIS_a104_proximityIrrational" 391 "DIS_a105_chgMIA" 392 "DIS_a106_absMIA" 393 "DIS_a107_fpgaError" 394 "DIS_a108_stateTrans" 395 "DIS_a109_cruiseMIA" 396 "DIS_a110_brakeMIA" 397 "DIS_a111_badPhaseSensorCalib" 398 "DIS_a112_noPhaseCurrent" 399 "DIS_a113_noFuncHeatsinkSensor" 400 "DIS_a114_noMotorSpeed" 401 "DIS_a115_heatsinkTempImbalance" 402 "DIS_a116_powerConvIrrational" 403 "DIS_a117_diMIA" 404 "DIS_a118_canBusHeavy" 405 "DIS_a119_canBusLight" 406 "DIS_a120_canBusOff" 407 "DIS_a121_motorControlRegulation" 408 "DIS_a122_highStackUsage" 409 "DIS_a123_lossMotorControl" 410 "DIS_a124_cruiseFault" 411 "DIS_a125_noBatteryPower" 412 "DIS_a126_limpMode" 413 "DIS_a127_gracefulPowerOff" 414 "DIS_a128_fpgaVersionMismatch" 415 "DIS_a129_epbNotApplied" 416 "DIS_a130_aebFault" 417 "DIS_a131_highSpeedWearLimit" 418 "DIS_a132_floodSensor" 419 "DIS_a133_capacitorOT" 420 "DIS_a134_wheelSpeedIrrational" 421 "DIS_a135_vehicleHoldFault" 422 "DIS_a136_spiError" 423 "DIS_a137_noCapableDriveUnits" 424 "DIS_a138_frontUnitDisabled" 425 "DIS_a139_rearUnitDisabled" 426 "DIS_a140_systemStateTrans" 427 "DIS_a141_dasMIA" 428 "DIS_a142_highLashAngle" 429 "DIS_a143_mcuLimitActive" 430 "DIS_a144_configMismatch" 431 "DIS_a145_pbrkPanicSkid" 432 "DIS_a146_pbrkPanicEpbFault" 433 "DIS_a147_highTorqueWearLimit" 434 "DIS_a148_overtorqueUsed" 435 "DIS_a149_oilPumpFailure" 436 "DIS_a150_busVD" 437 "DIS_a151_shockTorqueLimiter" 438 "DIS_a152_linError" 439 "DIS_a153_oilPump" 440 "DIS_a154_resolver" 441 "DIS_a155_vcfrontMIA" 442 "DIS_a156_currentObserver" 443 "DIS_a157_rcmMIA" 444 "DIS_a158_ibstMIA" 445 "DIS_a159_cruiseSelfCheck" 446 "DIS_a160_busVoltageAnomaly" 447 "DIS_a161_frontWheelImpactDetected" 448 "DIS_a162_tasMIA" 449 "DIS_a163_driverBrakeApplyCheck" 450 "DIS_u001_brakeShiftReq" 451 "DIS_u002_shiftDenied" 452 "DIS_u003_unparkReq" 453 "DIS_u004_brakeOverride" 454 "DIS_u005_cruiseCancelled" 455 "DIS_u006_driverLeft" 456 "DIS_u007_keyNotAuthenticated" 457 "DIS_u008_proximityDriveDenial" 458 "DIS_u009_regenOffOverride" 459 "DIS_u010_pedalFoul" 460 "DIS_u011_driveRailNotRequested" 461 "DIS_u012_accelPressedInNP" 462 "DIS_u013_bothPedalsPressed" 463 "DIS_u014_notOkToStartDrive" 464 "DIS_u015_crsNotAvailable" 465 "DIS_u016_EBRreleased" 466 "DIS_u017_tireFitmentChanged" 467 "DIS_u018_crsFrontCameraBlind" 468 "DIS_u019_crsFrontRadarBlind" 469 "DIS_u020_crsSeatbeltUnbuckled" 470 "DIS_u021_rearMotorMode" 471 "DIS_u022_frontMotorMode" 472 "DIS_u023_holdReleaseRqrd" 473 "DIS_u024_autoparkCanceled" 474 "DIS_u025_autoparkAborted" 475 "DIS_u026_brakeStand" 476 "DIS_u027_pedalMisapplication" 477 "DIS_u028_crsPathNotClear" 478 "DIS_u029_garageShiftWithPedal" 479 "DIS_u030_crsCamsNotCalibrated" 480 "DIS_u031_sysStartConditionNotMet" 481 "DIS_d001_replaceDriveUnit" 482 "DIS_d002_12vSupplyOV" 483 "DIS_d003_12vSupplyUV" 484 "DIS_d004_overTemp" 485 "DIS_d005_lowFlow" 486 "DIS_d006_proximityLine" 487 "DIS_d007_busUV" 488 "DIS_d008_motorEncoder" 489 "DIS_d009_brakePedal" 490 "DIS_d010_accelPedal" 491 "PM_unknown" 492 "PM_a000_none" 493 "PM_a001_absoluteTorque" 494 "PM_a002_accumulatedTorque" 495 "PM_a003_torqueReversal" 496 "PM_a004_regenTorque" 497 "PM_a005_torqueInNeutral" 498 "PM_a006_inconsistentDIGear" 499 "PM_a007_watchdogReset" 500 "PM_a008_memoryError" 501 "PM_a009_espMIA" 502 "PM_a010_diMIA" 503 "PM_a011_phaseCurrentIrrational" 504 "PM_a012_canData" 505 "PM_a013_canHardware" 506 "PM_a014_accelPedalError" 507 "PM_a015_shifterMIA" 508 "PM_a016_cruiseMIA" 509 "PM_a017_brakeMIA" 510 "PM_a018_encoderIrrational" 511 "PM_a019_statorTempIrrational" 512 "PM_a020_cruiseTorqueExceeded" 513 "PM_a021_cruiseSpeedRegulation" 514 "PM_a022_crsCmdOnStateOff" 515 "PM_a023_crsCmdOffStateOn" 516 "PM_a024_brakeIrrational" 517 "PM_a025_crsOnBrake" 518 "PM_a026_diHeartBeatMIA" 519 "PM_a027_torqueOutOfMap" 520 "PM_a028_torqueCmdError" 521 "PM_a029_limpTorque" 522 "PM_a030_inconsistentAebState" 523 "PM_a031_highStackUsage" 524 "PM_a032_registerConfigError" 525 "PM_a033_selfTest" 526 "PM_a034_trqCrossCheck" 527 "PM_a035_brkMIA" 528 "PM_a036_cpcMIA" 529 "PM_a037_engMIA" 530 "PM_a038_inconsistentTorqueSign" 531 "PM_a039_disMIA" 532 "PM_a040_pmMIA" 533 "PM_a041_dasMIA" 534 "PM_a042_gtwMIA" 535 "PM_a043_inconsistentConfig" 536 "PM_a044_ebrIntervention" 537 "PM_a045_spiError" 538 "PM_a046_inconsVehicleHoldState" 539 "PM_a047_inconsAutoparkState" 540 "PM_a048_stabilityControlInhibit" 541 "PM_a049_stbCtrlInWrongDir" 542 "PM_a050_excessiveStbCtrlTrq" 543 "PM_a051_unintDecelStbCtrl" 544 "PM_a052_stbCtrlDrvrDecelCflct" 545 "PM_a055_resolver" 546 "PM_a061_DIPMVersionMismatch" 547 "PM_a063_debugAlert" 548 "PM_a064_torqueIntervention" 549 "PMS_unknown" 550 "PMS_a000_none" 551 "PMS_a001_absoluteTorque" 552 "PMS_a002_accumulatedTorque" 553 "PMS_a003_torqueReversal" 554 "PMS_a004_regenTorque" 555 "PMS_a005_torqueInNeutral" 556 "PMS_a006_inconsistentDIGear" 557 "PMS_a007_watchdogReset" 558 "PMS_a008_memoryError" 559 "PMS_a009_espMIA" 560 "PMS_a010_diMIA" 561 "PMS_a011_phaseCurrentIrrational" 562 "PMS_a012_canData" 563 "PMS_a013_canHardware" 564 "PMS_a014_accelPedalError" 565 "PMS_a015_shifterMIA" 566 "PMS_a016_cruiseMIA" 567 "PMS_a017_brakeMIA" 568 "PMS_a018_encoderIrrational" 569 "PMS_a019_statorTempIrrational" 570 "PMS_a020_cruiseTorqueExceeded" 571 "PMS_a021_cruiseSpeedRegulation" 572 "PMS_a022_crsCmdOnStateOff" 573 "PMS_a023_crsCmdOffStateOn" 574 "PMS_a024_brakeIrrational" 575 "PMS_a025_crsOnBrake" 576 "PMS_a026_diHeartBeatMIA" 577 "PMS_a027_torqueOutOfMap" 578 "PMS_a028_torqueCmdError" 579 "PMS_a029_limpTorque" 580 "PMS_a030_inconsistentAebState" 581 "PMS_a031_highStackUsage" 582 "PMS_a032_registerConfigError" 583 "PMS_a033_selfTest" 584 "PMS_a034_trqCrossCheck" 585 "PMS_a035_brkMIA" 586 "PMS_a036_cpcMIA" 587 "PMS_a037_engMIA" 588 "PMS_a038_inconsistentTorqueSign" 589 "PMS_a039_disMIA" 590 "PMS_a040_pmMIA" 591 "PMS_a041_dasMIA" 592 "PMS_a042_gtwMIA" 593 "PMS_a043_inconsistentConfig" 594 "PMS_a044_ebrIntervention" 595 "PMS_a045_spiError" 596 "PMS_a046_inconsVehicleHoldState" 597 "PMS_a047_inconsAutoparkState" 598 "PMS_a048_stabilityControlInhibit" 599 "PMS_a049_stbCtrlInWrongDir" 600 "PMS_a050_excessiveStbCtrlTrq" 601 "PMS_a051_unintDecelStbCtrl" 602 "PMS_a052_stbCtrlDrvrDecelCflct" 603 "PMS_a055_resolver" 604 "PMS_a061_DIPMVersionMismatch" 605 "PMS_a063_debugAlert" 606 "PMS_a064_torqueIntervention" 607 "FUBP_HVPreChargeFault" 608 "FUBP_CCSContactorFault" 609 "FUBP_HVILFault" 610 "FUBP_BMSCommsFault" 611 "FUBP_BMSFault" 612 "FUBP_CCSECUFault" 613 "FUBP_PTCTempFault" 614 "FUBP_ChargeProtocolFault" 615 "FUBP_IncompatibleCCSCharger" 616 "FUBP_InletFault" 617 "VERO_State" 618 "VERO_OverTemperature" 619 "VERO_UnderVoltage" 620 "VERO_OverVoltage" 621 "VERO_OverCurrentDischarge" 622 "VERO_OverCurrentCharge" 623 "VERO_UnderTemperature" 624 "VERO_CellImbalance" 625 "vcuCanActuationInvalid" ;
+
+BO_ 100 VCU_torque: 4 MCU
+ SG_ MCU_torqueRequest : 0|16@1- (0.01,0) [-100|100] "%"  VCU
+ SG_ VCU_torqueCounter : 16|4@1+ (1,0) [0|15] ""  VCU
+ SG_ VCU_torqueCrc : 24|8@1+ (1,0) [0|255] ""  VCU
+
+BO_ 101 VCU_shift: 4 MCU
+ SG_ VCU_gearRequest : 0|3@1+ (1,0) [0|7] ""  VCU
+ SG_ VCU_driveMode : 3|3@1+ (1,0) [0|4] ""  VCU
+ SG_ MCU_regenLevel : 8|4@1+ (1,0) [0|10] ""  VCU
+ SG_ VCU_shiftCounter : 16|4@1+ (1,0) [0|15] ""  VCU
+ SG_ VCU_shiftCrc : 24|8@1+ (1,0) [0|255] ""  VCU
+
+BO_ 102 VCU_state: 8 VCU
+ SG_ VCU_pedal : 0|8@1+ (0.5,0) [0|100] "%"  MCU
+ SG_ VCU_gearActual : 8|3@1+ (1,0) [0|7] ""  MCU
+ SG_ VCU_vehicleState : 11|3@1+ (1,0) [0|7] ""  MCU
+ SG_ VCU_brakeSwitch : 14|1@1+ (1,0) [0|1] ""  MCU
+ SG_ VCU_ignition : 15|1@1+ (1,0) [0|1] ""  MCU
+ SG_ VCU_pedalPrimary : 16|8@1+ (0.5,0) [0|100] "%"  MCU
+ SG_ VCU_pedalSecondary : 24|8@1+ (0.5,0) [0|100] "%"  MCU
+ SG_ VCU_activeDriveMode : 48|3@1+ (1,0) [0|4] ""  MCU
+ SG_ VCU_regenLevel : 51|4@1+ (1,0) [0|10] ""  MCU
+
+BO_ 104 VCU_bootTime: 8 VCU
+ SG_ VCU_uptimeMs : 0|32@1+ (1,0) [0|4294967295] "ms"  MCU
+ SG_ VCU_dbcVersionMajor : 32|8@1+ (1,0) [0|255] ""  MCU
+ SG_ VCU_dbcVersionMinor : 40|8@1+ (1,0) [0|255] ""  MCU
+ SG_ VCU_dbcVersionPatch : 48|8@1+ (1,0) [0|255] ""  MCU
+
+BO_ 105 VCU_powerFlow: 8 VCU
+ SG_ VCU_packPowerW : 0|24@1- (1,0) [-8388608|8388607] "W"  MCU
+ SG_ VCU_motorPowerW : 24|24@1- (1,0) [-8388608|8388607] "W"  MCU
+ SG_ VCU_regenActiveW : 48|16@1+ (1,0) [0|65535] "W"  MCU
+
+BO_ 107 VCU_limits: 8 VCU
+ SG_ VCU_maxTorqueNm : 0|16@1- (0.1,0) [-3276.8|3276.7] "Nm"  MCU
+ SG_ VCU_maxPackPowerW : 16|24@1- (1,0) [-8388608|8388607] "W"  MCU
+ SG_ VCU_maxRegenW : 40|12@1+ (10,0) [0|40950] "W"  MCU
+ SG_ VCU_limpActive : 52|1@1+ (1,0) [0|1] ""  MCU
+ SG_ VCU_limitReason : 53|11@1+ (1,0) [0|625] ""  MCU
+
+BO_ 108 VCU_rangeEst: 4 VCU
+ SG_ VCU_rangeKm : 0|24@1+ (0.1,0) [0|1677721.5] "km"  MCU
+ SG_ VCU_rangeConfidence : 24|8@1+ (1,0) [0|3] ""  MCU
+
+BO_ 109 VCU_busHealth: 8 VCU
+ SG_ VCU_busHealthIndex : 0|8@1+ (1,0) [0|2] ""  MCU
+ SG_ VCU_busLastRxAgeMs : 8|16@1+ (1,0) [0|65535] "ms"  MCU
+ SG_ VCU_busTxErrorCount : 24|8@1+ (1,0) [0|255] ""  MCU
+ SG_ VCU_busOff : 32|1@1+ (1,0) [0|1] ""  MCU
+ SG_ VCU_busNodeMask : 33|8@1+ (1,0) [0|255] ""  MCU
+
+BO_ 132 VCU_errorStatus: 8 VCU
+ SG_ VCU_activeErrorCount : 0|16@1+ (1,0) [0|64] ""  MCU
+ SG_ VCU_primaryErrorCode : 16|16@1+ (1,0) [0|625] ""  MCU
+ SG_ VCU_errorListSlotCount : 32|8@1+ (1,0) [0|22] ""  MCU
+
+BO_ 133 VCU_errorList: 8 VCU
+ SG_ VCU_errorListSlot : 0|8@1+ (1,0) [0|21] "Slot"  MCU
+ SG_ VCU_errorCode0 : 8|16@1+ (1,0) [0|65535] ""  MCU
+ SG_ VCU_errorCode1 : 24|16@1+ (1,0) [0|65535] ""  MCU
+ SG_ VCU_errorCode2 : 40|16@1+ (1,0) [0|65535] ""  MCU
+
+BO_ 135 VCU_errorMeta: 8 VCU
+ SG_ VCU_errorMetaMux : 0|8@1+ (1,0) [0|65] "Index"  MCU
+ SG_ VCU_errorMetaCode : 8|16@1+ (1,0) [0|625] ""  MCU
+ SG_ VCU_errorMetaCount : 24|16@1+ (1,0) [0|65535] "Recurrence"  MCU
+ SG_ VCU_errorMetaLevel : 40|8@1+ (1,0) [0|4] ""  MCU
+ SG_ VCU_errorMetaLastSeenAgeMs : 48|16@1+ (1,0) [0|65535] "ms"  MCU
+
+BO_ 200 DIP_state: 8 DIP
+ SG_ DI_rpm : 0|16@1- (1,0) [-32768|32767] "RPM"  MCU
+ SG_ DI_torque : 16|16@1- (0.1,0) [-3276.8|3276.7] "Nm"  MCU
+ SG_ DI_voltage : 32|16@1+ (0.1,0) [0|6553.5] "V"  MCU
+ SG_ DIP_current : 48|16@1- (0.1,0) [-3276.8|3276.7] "A"  MCU
+
+BO_ 201 DIS_state: 8 DIS
+ SG_ DIS_rpm : 0|16@1- (1,0) [-32768|32767] "RPM"  MCU
+ SG_ DIS_torque : 16|16@1- (0.1,0) [-3276.8|3276.7] "Nm"  MCU
+ SG_ DIS_voltage : 32|16@1+ (0.1,0) [0|6553.5] "V"  MCU
+ SG_ DIS_current : 48|16@1- (0.1,0) [-3276.8|3276.7] "A"  MCU
+
+BO_ 202 DIP_temperature: 4 DIP
+ SG_ DI_inverterTemp : 24|8@1+ (1,-40) [-40|215] "C"  MCU
+ SG_ DI_statorTemp : 16|8@1+ (1,-40) [-40|215] "C"  MCU
+ SG_ DI_hsTemp : 0|8@1+ (1,-40) [-40|215] "C"  MCU
+ SG_ DI_inletTemp : 8|8@1+ (1,-40) [-40|215] "C"  MCU
+
+BO_ 203 DIS_temperature: 4 DIS
+ SG_ DIS_statorTemp : 16|8@1+ (1,-40) [-40|215] "C"  MCU
+ SG_ DIS_inverterTemp : 24|8@1+ (1,-40) [-40|215] "C"  MCU
+ SG_ DIS_hsTemp : 0|8@1+ (1,-40) [-40|215] "C"  MCU
+ SG_ DIS_inletTemp : 8|8@1+ (1,-40) [-40|215] "C"  MCU
+
+BO_ 288 CHG_state: 8 CHG
+ SG_ CHG_mode : 0|3@1+ (1,0) [0|5] ""  MCU
+ SG_ CHG_portState : 3|2@1+ (1,0) [0|3] ""  MCU
+ SG_ CHG_acVoltage : 8|8@1+ (1,0) [0|255] "V"  MCU
+ SG_ CHG_acCurrent : 16|8@1+ (0.5,0) [0|127.5] "A"  MCU
+ SG_ CHG_dcVoltage : 24|16@1+ (0.1,0) [0|6553.5] "V"  MCU
+ SG_ CHG_dcCurrent : 40|16@1- (0.1,0) [-3276.8|3276.7] "A"  MCU
+ SG_ CHG_remainingMin : 56|8@1+ (1,0) [0|255] "min"  MCU
+
+BO_ 300 BMS_info: 6 BMS
+ SG_ BMS_battV : 0|16@1+ (0.01,0) [0|655.35] "V"  MCU
+ SG_ BMS_cellMin : 16|16@1+ (0.001,0) [0|65.535] "V"  MCU
+ SG_ BMS_cellMax : 32|16@1+ (0.001,0) [0|65.535] "V"  MCU
+
+BO_ 301 BMS_power: 8 BMS
+ SG_ BMS_packCurrent : 0|16@1- (0.1,0) [-3276.8|3276.7] "A"  MCU
+ SG_ BMS_soc : 16|8@1+ (0.5,0) [0|127.5] "%"  MCU
+ SG_ BMS_soh : 24|8@1+ (0.5,0) [0|127.5] "%"  MCU
+ SG_ BMS_dcl : 32|16@1+ (0.1,0) [0|6553.5] "A"  MCU
+ SG_ BMS_ccl : 48|16@1+ (0.1,0) [0|6553.5] "A"  MCU
+
+BO_ 302 BMS_thermal: 8 BMS
+ SG_ BMS_cellTempMin : 0|8@1+ (1,-40) [-40|215] "C"  MCU
+ SG_ BMS_cellTempMax : 8|8@1+ (1,-40) [-40|215] "C"  MCU
+ SG_ BMS_cellTempAvg : 16|8@1+ (1,-40) [-40|215] "C"  MCU
+ SG_ BMS_coolantInletTemp : 24|8@1+ (1,-40) [-40|215] "C"  MCU
+ SG_ BMS_coolantOutletTemp : 32|8@1+ (1,-40) [-40|215] "C"  MCU
+ SG_ BMS_ambientInPack : 40|8@1+ (1,-40) [-40|215] "C"  MCU
+ SG_ BMS_thermalFault : 48|8@1+ (1,0) [0|255] ""  MCU
+
+BO_ 303 BMS_cells: 8 BMS
+ SG_ BMS_cellMinIdx : 0|8@1+ (1,0) [0|255] ""  MCU
+ SG_ BMS_cellMaxIdx : 8|8@1+ (1,0) [0|255] ""  MCU
+ SG_ BMS_cellCount : 16|8@1+ (1,0) [0|255] ""  MCU
+ SG_ BMS_balancingActive : 24|1@1+ (1,0) [0|1] ""  MCU
+ SG_ BMS_balancingMask : 32|16@1+ (1,0) [0|65535] ""  MCU
+
+BO_ 304 BMS_prechargeProgress: 4 BMS
+ SG_ BMS_prechargeState : 0|4@1+ (1,0) [0|15] ""  MCU
+ SG_ BMS_prechargePercent : 8|8@1+ (1,0) [0|100] "%"  MCU
+ SG_ BMS_contactorPos : 16|1@1+ (1,0) [0|1] ""  MCU
+ SG_ BMS_contactorNeg : 17|1@1+ (1,0) [0|1] ""  MCU
+
+BO_ 305 BMS_isolation: 4 BMS
+ SG_ BMS_isolationKohm : 0|16@1+ (1,0) [0|65535] "kOhm"  MCU
+ SG_ BMS_isolationValid : 16|1@1+ (1,0) [0|1] ""  MCU
+ SG_ BMS_isolationFault : 17|1@1+ (1,0) [0|1] ""  MCU
+
+BO_ 306 BMS_diagnosticBlob: 8 BMS
+ SG_ BMS_diagMux M : 0|8@1+ (1,0) [0|255] "Slot"  MCU
+ SG_ BMS_cell1V m0 : 8|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell2V m0 : 24|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell3V m0 : 40|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell4V m1 : 8|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell5V m1 : 24|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell6V m1 : 40|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell7V m2 : 8|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell8V m2 : 24|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell9V m2 : 40|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell10V m3 : 8|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell11V m3 : 24|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell12V m3 : 40|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell13V m4 : 8|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell14V m4 : 24|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell15V m4 : 40|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell16V m5 : 8|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell17V m5 : 24|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell18V m5 : 40|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell19V m6 : 8|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell20V m6 : 24|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell21V m6 : 40|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell22V m7 : 8|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell23V m7 : 24|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell24V m7 : 40|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell25V m8 : 8|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell26V m8 : 24|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell27V m8 : 40|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell28V m9 : 8|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell29V m9 : 24|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell30V m9 : 40|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell31V m10 : 8|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell32V m10 : 24|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell33V m10 : 40|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell34V m11 : 8|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell35V m11 : 24|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell36V m11 : 40|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell37V m12 : 8|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell38V m12 : 24|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell39V m12 : 40|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell40V m13 : 8|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell41V m13 : 24|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell42V m13 : 40|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell43V m14 : 8|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell44V m14 : 24|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell45V m14 : 40|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell46V m15 : 8|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell47V m15 : 24|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell48V m15 : 40|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell49V m16 : 8|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell50V m16 : 24|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell51V m16 : 40|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell52V m17 : 8|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell53V m17 : 24|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell54V m17 : 40|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell55V m18 : 8|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell56V m18 : 24|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell57V m18 : 40|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell58V m19 : 8|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell59V m19 : 24|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell60V m19 : 40|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell61V m20 : 8|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell62V m20 : 24|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell63V m20 : 40|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell64V m21 : 8|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell65V m21 : 24|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell66V m21 : 40|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell67V m22 : 8|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell68V m22 : 24|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell69V m22 : 40|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell70V m23 : 8|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell71V m23 : 24|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell72V m23 : 40|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell73V m24 : 8|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell74V m24 : 24|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell75V m24 : 40|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell76V m25 : 8|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell77V m25 : 24|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell78V m25 : 40|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell79V m26 : 8|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell80V m26 : 24|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell81V m26 : 40|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell82V m27 : 8|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell83V m27 : 24|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell84V m27 : 40|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell85V m28 : 8|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell86V m28 : 24|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell87V m28 : 40|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell88V m29 : 8|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell89V m29 : 24|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell90V m29 : 40|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell91V m30 : 8|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell92V m30 : 24|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell93V m30 : 40|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell94V m31 : 8|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell95V m31 : 24|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell96V m31 : 40|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell97V m32 : 8|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell98V m32 : 24|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell99V m32 : 40|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell100V m33 : 8|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell101V m33 : 24|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell102V m33 : 40|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell103V m34 : 8|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell104V m34 : 24|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell105V m34 : 40|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell106V m35 : 8|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell107V m35 : 24|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell108V m35 : 40|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell109V m36 : 8|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell110V m36 : 24|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell111V m36 : 40|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell112V m37 : 8|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell113V m37 : 24|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell114V m37 : 40|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell115V m38 : 8|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell116V m38 : 24|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell117V m38 : 40|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell118V m39 : 8|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell119V m39 : 24|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell120V m39 : 40|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell121V m40 : 8|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell122V m40 : 24|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell123V m40 : 40|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell124V m41 : 8|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell125V m41 : 24|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell126V m41 : 40|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell127V m42 : 8|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell128V m42 : 24|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell129V m42 : 40|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell130V m43 : 8|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell131V m43 : 24|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell132V m43 : 40|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell133V m44 : 8|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell134V m44 : 24|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell135V m44 : 40|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell136V m45 : 8|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell137V m45 : 24|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell138V m45 : 40|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell139V m46 : 8|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell140V m46 : 24|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell141V m46 : 40|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell142V m47 : 8|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell143V m47 : 24|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell144V m47 : 40|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell145V m48 : 8|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell146V m48 : 24|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell147V m48 : 40|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell148V m49 : 8|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell149V m49 : 24|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell150V m49 : 40|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell151V m50 : 8|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell152V m50 : 24|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell153V m50 : 40|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell154V m51 : 8|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell155V m51 : 24|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell156V m51 : 40|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell157V m52 : 8|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell158V m52 : 24|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell159V m52 : 40|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell160V m53 : 8|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell161V m53 : 24|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell162V m53 : 40|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell163V m54 : 8|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell164V m54 : 24|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell165V m54 : 40|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell166V m55 : 8|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell167V m55 : 24|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell168V m55 : 40|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell169V m56 : 8|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell170V m56 : 24|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell171V m56 : 40|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell172V m57 : 8|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell173V m57 : 24|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell174V m57 : 40|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell175V m58 : 8|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell176V m58 : 24|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell177V m58 : 40|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell178V m59 : 8|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell179V m59 : 24|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell180V m59 : 40|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell181V m60 : 8|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell182V m60 : 24|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell183V m60 : 40|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell184V m61 : 8|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell185V m61 : 24|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell186V m61 : 40|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell187V m62 : 8|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell188V m62 : 24|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell189V m62 : 40|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell190V m63 : 8|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell191V m63 : 24|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell192V m63 : 40|16@1+ (0.001,0) [0|0] "V"  MCU
+ SG_ BMS_cell1R m64 : 8|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell2R m64 : 24|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell3R m64 : 40|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell4R m65 : 8|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell5R m65 : 24|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell6R m65 : 40|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell7R m66 : 8|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell8R m66 : 24|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell9R m66 : 40|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell10R m67 : 8|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell11R m67 : 24|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell12R m67 : 40|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell13R m68 : 8|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell14R m68 : 24|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell15R m68 : 40|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell16R m69 : 8|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell17R m69 : 24|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell18R m69 : 40|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell19R m70 : 8|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell20R m70 : 24|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell21R m70 : 40|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell22R m71 : 8|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell23R m71 : 24|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell24R m71 : 40|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell25R m72 : 8|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell26R m72 : 24|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell27R m72 : 40|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell28R m73 : 8|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell29R m73 : 24|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell30R m73 : 40|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell31R m74 : 8|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell32R m74 : 24|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell33R m74 : 40|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell34R m75 : 8|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell35R m75 : 24|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell36R m75 : 40|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell37R m76 : 8|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell38R m76 : 24|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell39R m76 : 40|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell40R m77 : 8|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell41R m77 : 24|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell42R m77 : 40|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell43R m78 : 8|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell44R m78 : 24|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell45R m78 : 40|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell46R m79 : 8|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell47R m79 : 24|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell48R m79 : 40|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell49R m80 : 8|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell50R m80 : 24|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell51R m80 : 40|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell52R m81 : 8|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell53R m81 : 24|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell54R m81 : 40|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell55R m82 : 8|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell56R m82 : 24|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell57R m82 : 40|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell58R m83 : 8|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell59R m83 : 24|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell60R m83 : 40|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell61R m84 : 8|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell62R m84 : 24|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell63R m84 : 40|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell64R m85 : 8|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell65R m85 : 24|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell66R m85 : 40|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell67R m86 : 8|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell68R m86 : 24|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell69R m86 : 40|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell70R m87 : 8|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell71R m87 : 24|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell72R m87 : 40|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell73R m88 : 8|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell74R m88 : 24|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell75R m88 : 40|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell76R m89 : 8|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell77R m89 : 24|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell78R m89 : 40|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell79R m90 : 8|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell80R m90 : 24|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell81R m90 : 40|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell82R m91 : 8|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell83R m91 : 24|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell84R m91 : 40|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell85R m92 : 8|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell86R m92 : 24|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell87R m92 : 40|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell88R m93 : 8|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell89R m93 : 24|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell90R m93 : 40|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell91R m94 : 8|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell92R m94 : 24|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell93R m94 : 40|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell94R m95 : 8|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell95R m95 : 24|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell96R m95 : 40|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell97R m96 : 8|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell98R m96 : 24|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell99R m96 : 40|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell100R m97 : 8|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell101R m97 : 24|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell102R m97 : 40|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell103R m98 : 8|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell104R m98 : 24|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell105R m98 : 40|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell106R m99 : 8|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell107R m99 : 24|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell108R m99 : 40|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell109R m100 : 8|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell110R m100 : 24|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell111R m100 : 40|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell112R m101 : 8|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell113R m101 : 24|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell114R m101 : 40|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell115R m102 : 8|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell116R m102 : 24|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell117R m102 : 40|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell118R m103 : 8|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell119R m103 : 24|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell120R m103 : 40|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell121R m104 : 8|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell122R m104 : 24|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell123R m104 : 40|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell124R m105 : 8|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell125R m105 : 24|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell126R m105 : 40|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell127R m106 : 8|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell128R m106 : 24|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell129R m106 : 40|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell130R m107 : 8|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell131R m107 : 24|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell132R m107 : 40|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell133R m108 : 8|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell134R m108 : 24|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell135R m108 : 40|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell136R m109 : 8|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell137R m109 : 24|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell138R m109 : 40|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell139R m110 : 8|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell140R m110 : 24|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell141R m110 : 40|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell142R m111 : 8|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell143R m111 : 24|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell144R m111 : 40|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell145R m112 : 8|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell146R m112 : 24|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell147R m112 : 40|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell148R m113 : 8|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell149R m113 : 24|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell150R m113 : 40|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell151R m114 : 8|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell152R m114 : 24|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell153R m114 : 40|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell154R m115 : 8|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell155R m115 : 24|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell156R m115 : 40|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell157R m116 : 8|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell158R m116 : 24|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell159R m116 : 40|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell160R m117 : 8|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell161R m117 : 24|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell162R m117 : 40|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell163R m118 : 8|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell164R m118 : 24|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell165R m118 : 40|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell166R m119 : 8|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell167R m119 : 24|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell168R m119 : 40|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell169R m120 : 8|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell170R m120 : 24|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell171R m120 : 40|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell172R m121 : 8|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell173R m121 : 24|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell174R m121 : 40|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell175R m122 : 8|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell176R m122 : 24|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell177R m122 : 40|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell178R m123 : 8|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell179R m123 : 24|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell180R m123 : 40|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell181R m124 : 8|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell182R m124 : 24|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell183R m124 : 40|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell184R m125 : 8|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell185R m125 : 24|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell186R m125 : 40|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell187R m126 : 8|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell188R m126 : 24|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell189R m126 : 40|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell190R m127 : 8|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell191R m127 : 24|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cell192R m127 : 40|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cellRMin m254 : 8|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cellRMax m254 : 24|16@1+ (0.01,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cellRCount m254 : 40|8@1+ (1,0) [0|0] ""  MCU
+ SG_ BMS_cellRMaxLive m254 : 48|16@1+ (0.1,0) [0|0] "mOhm"  MCU
+ SG_ BMS_cellRWindows m255 : 8|16@1+ (1,0) [0|0] ""  MCU
+ SG_ BMS_cellRWindowsAccepted m255 : 24|16@1+ (1,0) [0|0] ""  MCU
+ SG_ BMS_cellRDeltaI m255 : 40|16@1- (0.1,0) [0|0] "A"  MCU
+ SG_ BMS_cellRLastAccepted m255 : 56|1@1+ (1,0) [0|0] ""  MCU
+ SG_ BMS_cellRStrings m255 : 60|4@1+ (1,0) [0|0] ""  MCU
+
+BO_ 384 ENV_ambient: 4 VCU
+ SG_ ENV_ambientTempC : 0|16@1- (0.1,0) [-3276.8|3276.7] "C"  MCU
+ SG_ ENV_cabinTempC : 16|16@1- (0.1,0) [-3276.8|3276.7] "C"  MCU
+
+BO_ 400 VCU_gps: 8 GPS
+ SG_ VCU_gpsHeading m3 : 8|16@1+ (0.01,0) [0|360] "deg"  MCU
+ SG_ VCU_gpsIndex M : 0|8@1+ (1,0) [0|3] "Mux"  MCU
+ SG_ VCU_lat m0 : 8|32@1- (1E-06,0) [-90|90] "deg"  MCU
+ SG_ VCU_long m1 : 8|32@1- (1E-06,0) [-180|180] "deg"  MCU
+ SG_ VCU_gpsVelocity m2 : 8|16@1+ (0.01,0) [0|655.35] "km/h"  MCU
+
+BO_ 401 GPS_fix: 8 GPS
+ SG_ GPS_fixType : 0|4@1+ (1,0) [0|5] ""  MCU
+ SG_ GPS_satCount : 8|8@1+ (1,0) [0|255] ""  MCU
+ SG_ GPS_hdop : 16|8@1+ (0.1,0) [0|25.5] ""  MCU
+ SG_ GPS_altitudeM : 24|16@1- (0.1,0) [-3276.8|3276.7] "m"  MCU
+ SG_ GPS_utcTimeS : 40|24@1+ (1,0) [0|16777215] "s"  MCU
+
+BO_ 416 LV_status: 4 LV
+ SG_ LV_battV : 0|16@1+ (0.01,0) [0|655.35] "V"  MCU
+ SG_ LV_battI : 16|16@1- (0.01,0) [-327.68|327.67] "A"  MCU
+
+BO_ 417 DCDC_status: 5 LV
+ SG_ DCDC_outV : 0|16@1+ (0.01,0) [0|655.35] "V"  MCU
+ SG_ DCDC_outI : 16|8@1+ (0.5,0) [0|127.5] "A"  MCU
+ SG_ DCDC_temp : 24|8@1+ (1,-40) [-40|215] "C"  MCU
+ SG_ DCDC_enabled : 32|1@1+ (1,0) [0|1] ""  MCU
+
+BO_ 512 VCU_dinStatus: 4 VCU
+ SG_ VCU_din1 : 0|1@1+ (1,0) [0|1] ""  MCU
+ SG_ VCU_din2 : 1|1@1+ (1,0) [0|1] ""  MCU
+ SG_ VCU_din3 : 2|1@1+ (1,0) [0|1] ""  MCU
+ SG_ VCU_din4 : 3|1@1+ (1,0) [0|1] ""  MCU
+ SG_ VCU_din5 : 4|1@1+ (1,0) [0|1] ""  MCU
+ SG_ VCU_din6 : 5|1@1+ (1,0) [0|1] ""  MCU
+ SG_ VCU_din7 : 6|1@1+ (1,0) [0|1] ""  MCU
+ SG_ VCU_din8 : 7|1@1+ (1,0) [0|1] ""  MCU
+ SG_ VCU_din9 : 8|1@1+ (1,0) [0|1] ""  MCU
+ SG_ VCU_din10 : 9|1@1+ (1,0) [0|1] ""  MCU
+ SG_ VCU_din11 : 10|1@1+ (1,0) [0|1] ""  MCU
+ SG_ VCU_din12 : 11|1@1+ (1,0) [0|1] ""  MCU
+ SG_ VCU_din13 : 12|1@1+ (1,0) [0|1] ""  MCU
+ SG_ VCU_din14 : 13|1@1+ (1,0) [0|1] ""  MCU
+ SG_ VCU_din15 : 14|1@1+ (1,0) [0|1] ""  MCU
+
+BO_ 513 VCU_outStatus: 4 VCU
+ SG_ VCU_hs1 : 0|1@1+ (1,0) [0|1] ""  MCU
+ SG_ VCU_hs2 : 1|1@1+ (1,0) [0|1] ""  MCU
+ SG_ VCU_hs3 : 2|1@1+ (1,0) [0|1] ""  MCU
+ SG_ VCU_hs4 : 3|1@1+ (1,0) [0|1] ""  MCU
+ SG_ VCU_hs5 : 4|1@1+ (1,0) [0|1] ""  MCU
+ SG_ VCU_hs6 : 5|1@1+ (1,0) [0|1] ""  MCU
+ SG_ VCU_hs7 : 6|1@1+ (1,0) [0|1] ""  MCU
+ SG_ VCU_hs8 : 7|1@1+ (1,0) [0|1] ""  MCU
+ SG_ VCU_ls1 : 8|1@1+ (1,0) [0|1] ""  MCU
+ SG_ VCU_ls2 : 9|1@1+ (1,0) [0|1] ""  MCU
+ SG_ VCU_ls3 : 10|1@1+ (1,0) [0|1] ""  MCU
+ SG_ VCU_ls4 : 11|1@1+ (1,0) [0|1] ""  MCU
+ SG_ VCU_ls5 : 12|1@1+ (1,0) [0|1] ""  MCU
+ SG_ VCU_ls6 : 13|1@1+ (1,0) [0|1] ""  MCU
+ SG_ VCU_ls7 : 14|1@1+ (1,0) [0|1] ""  MCU
+ SG_ VCU_ls8 : 15|1@1+ (1,0) [0|1] ""  MCU
+ SG_ VCU_ls9 : 16|1@1+ (1,0) [0|1] ""  MCU
+ SG_ VCU_ls10 : 17|1@1+ (1,0) [0|1] ""  MCU
+ SG_ VCU_ls11 : 18|1@1+ (1,0) [0|1] ""  MCU
+ SG_ VCU_ls12 : 19|1@1+ (1,0) [0|1] ""  MCU
+
+BO_ 528 VCU_ain12: 4 VCU
+ SG_ VCU_ain1 : 0|16@1+ (0.001,0) [0|5] "V"  MCU
+ SG_ VCU_ain2 : 16|16@1+ (0.001,0) [0|5] "V"  MCU
+
+BO_ 529 VCU_ain34: 4 VCU
+ SG_ VCU_ain3 : 0|16@1+ (0.001,0) [0|5] "V"  MCU
+ SG_ VCU_ain4 : 16|16@1+ (0.001,0) [0|5] "V"  MCU
+
+BO_ 530 VCU_ain56: 4 VCU
+ SG_ VCU_ain5 : 0|16@1+ (0.001,0) [0|5] "V"  MCU
+ SG_ VCU_ain6 : 16|16@1+ (0.001,0) [0|5] "V"  MCU
+
+BO_ 531 VCU_ain78: 4 VCU
+ SG_ VCU_ain7 : 0|16@1+ (0.001,0) [0|5] "V"  MCU
+ SG_ VCU_ain8 : 16|16@1+ (0.001,0) [0|5] "V"  MCU
+
+BO_ 544 VCU_tempAux: 8 VCU
+ SG_ VCU_temp1 : 0|16@1- (0.1,0) [-3276.8|3276.7] "C"  MCU
+ SG_ VCU_temp2 : 16|16@1- (0.1,0) [-3276.8|3276.7] "C"  MCU
+ SG_ VCU_temp3 : 32|16@1- (0.1,0) [-3276.8|3276.7] "C"  MCU
+ SG_ VCU_temp4 : 48|16@1- (0.1,0) [-3276.8|3276.7] "C"  MCU
+
+BO_ 560 VCU_canKeypad: 2 VCU
+ SG_ VCU_key1 : 0|1@1+ (1,0) [0|1] ""  MCU
+ SG_ VCU_key2 : 1|1@1+ (1,0) [0|1] ""  MCU
+ SG_ VCU_key3 : 2|1@1+ (1,0) [0|1] ""  MCU
+ SG_ VCU_key4 : 3|1@1+ (1,0) [0|1] ""  MCU
+ SG_ VCU_key5 : 4|1@1+ (1,0) [0|1] ""  MCU
+ SG_ VCU_key6 : 5|1@1+ (1,0) [0|1] ""  MCU
+ SG_ VCU_key7 : 6|1@1+ (1,0) [0|1] ""  MCU
+ SG_ VCU_key8 : 7|1@1+ (1,0) [0|1] ""  MCU
+
+CM_ "Dynam VCU+ bus schema v2.0.0. Firmware 3.0.0.";
+CM_ BU_ MCU "Dynam MCU, or your own controller that sends commands to the VCU.";
+CM_ BU_ VCU "Dynam VCU+. Sends every frame that MCU doesn't.";
+CM_ BU_ BMS "High-voltage battery management system.";
+CM_ BU_ DIP "Primary drive inverter (front or dominant axle).";
+CM_ BU_ DIS "Secondary drive inverter (rear/supporting axle).";
+CM_ BU_ CHG "On-board charger (AC L1/L2 + DC fast-charge handshake).";
+CM_ BU_ GPS "VCU-hosted GNSS receiver (multiplexed lat/long/speed/heading + fix telemetry).";
+CM_ BU_ LV "Low-voltage power domain: DC-DC converter + 12 V battery monitor.";
+
+CM_ BO_ 100 "Torque request, signed. Used only with the CAN pedal type. From firmware 3.0.1 the signal is unsigned and the sender must authenticate.";
+CM_ BO_ 101 "Gear + drive-mode shift request and regen level. Counter+CRC envelope.";
+CM_ SG_ 101 MCU_regenLevel "0-10 scales the drive mode max regen; 10=full, 0=off. A value above 10 leaves the level unchanged.";
+CM_ SG_ 135 VCU_errorMetaLevel "Severity of the error.";
+CM_ SG_ 100 VCU_torqueCrc "CRC-8 SAE J1850 (poly 0x1D, init 0xFF, final XOR 0xFF) over the CAN ID as 4 bytes little endian, then bytes 0-2 of the frame.";
+CM_ SG_ 101 VCU_shiftCrc "CRC-8 SAE J1850 (poly 0x1D, init 0xFF, final XOR 0xFF) over the CAN ID as 4 bytes little endian, then bytes 0-2 of the frame.";
+CM_ SG_ 105 VCU_packPowerW "Pack power. Positive = charge or regen, negative = discharge. Firmware 3.0.1 uses the opposite sign.";
+CM_ SG_ 105 VCU_motorPowerW "Mechanical power of both inverters. Positive = propelling, negative = regenerating.";
+CM_ SG_ 288 CHG_acVoltage "Assumed from CHG_mode, not measured: 120 V for AC_L1, 240 V for AC_L2.";
+CM_ SG_ 288 CHG_acCurrent "Current limit from the EVSE, not a measurement.";
+CM_ SG_ 384 ENV_ambientTempC "-1337 C means the sensor is missing or invalid. Same for ENV_cabinTempC.";
+CM_ BO_ 102 "Authoritative vehicle state (8 bytes). Telemetry - no counter/CRC.";
+CM_ SG_ 102 VCU_regenLevel "Applied MCU_regenLevel command (0-10), not instantaneous regen watts.";
+CM_ BO_ 104 "VCU uptime + DBC version advertisement.";
+CM_ BO_ 105 "Pack, motor and regen power.";
+CM_ BO_ 107 "VCU torque/power/regen limits and limp reason (dense ErrorCode).";
+CM_ BO_ 108 "Authoritative driving range estimate from VCU.";
+CM_ BO_ 109 "Health of one CAN bus per frame. VCU_busHealthIndex says which one: 0 = CAN1, 1 = CAN2, 2 = CAN3. VCU_busTxErrorCount is always 0.";
+CM_ BO_ 132 "Dense ErrorCode summary: active count, primary code, expected list slots.";
+CM_ BO_ 133 "Dense ErrorCode list slot (3x uint16 LE per frame). Slots 0..N-1 carry active codes.";
+CM_ BO_ 200 "Primary drive inverter state: speed, torque, DC voltage and motor current.";
+CM_ BO_ 201 "Secondary drive inverter state: speed, torque, DC voltage and motor current.";
+CM_ BO_ 202 "Primary Drive Inverter temperatures";
+CM_ BO_ 203 "Secondary drive inverter temperatures";
+CM_ BO_ 288 "Charger telemetry. CHG_remainingMin is always 0.";
+CM_ BO_ 300 "BMS top-level: pack voltage and cell min/max.";
+CM_ BO_ 301 "Pack current, SoC and current limits. BMS_soh is always 0.";
+CM_ BO_ 302 "BMS thermals. 215 C means no data. Coolant and in-pack ambient temperatures always send it.";
+CM_ BO_ 303 "BMS per-cell meta: min/max indices, cell count, balancing flag, cellVSpread mV in BMS_balancingMask.";
+CM_ BO_ 304 "BMS precharge progress (stateful % + contactor telemetry).";
+CM_ BO_ 305 "Pack isolation resistance (kOhm) + validity/fault flags.";
+CM_ BO_ 306 "Voltage and resistance of each cell, 3 cells per frame. 0 means no data. Dynam satellites only: cell resistances and BMS_cellR* statistics.";
+CM_ BO_ 384 "Ambient and cabin temperatures.";
+CM_ BO_ 400 "VCU GPS multiplexed payload (latitude / longitude / ground speed / heading).";
+CM_ BO_ 401 "GPS fix type, satellites, HDOP, altitude and UTC time of day.";
+CM_ BO_ 416 "12 V battery monitor. LV_battI is always 0.";
+CM_ BO_ 417 "DC-DC converter telemetry.";
+CM_ BO_ 512 "Raw VCU digital input states (Din1..15).";
+CM_ BO_ 513 "Raw VCU output states (HS1..8 + LS1..12).";
+CM_ BO_ 528 "Raw analog inputs 1 & 2 (0-5 V).";
+CM_ BO_ 529 "Raw analog inputs 3 & 4 (0-5 V).";
+CM_ BO_ 530 "Raw analog inputs 5 & 6 (0-5 V).";
+CM_ BO_ 531 "Raw analog inputs 7 & 8 (0-5 V).";
+CM_ BO_ 544 "Auxiliary thermistor channels 1-4.";
+CM_ BO_ 560 "CAN keypad button states 1-8.";
+
+CM_ SG_ 300 BMS_battV "Battery Voltage";
+CM_ SG_ 300 BMS_cellMin "Voltage of lowest cell";
+CM_ SG_ 300 BMS_cellMax "Voltage of highest cell";
+CM_ SG_ 104 VCU_dbcVersionMajor "DBC schema major version.";
+CM_ SG_ 104 VCU_dbcVersionMinor "DBC schema minor version.";
+CM_ SG_ 104 VCU_dbcVersionPatch "DBC schema patch version.";
+CM_ SG_ 301 BMS_packCurrent "Pack current. Positive = charge, negative = discharge. Firmware 3.0.1 uses the opposite sign.";
+CM_ SG_ 302 BMS_thermalFault "Bit 0: a pack temperature or thermistor error is active. The other bits are always 0.";
+
+BA_DEF_ "BusType" STRING ;
+BA_DEF_ "DbcVersion" STRING ;
+BA_DEF_ BO_ "GenMsgCycleTime" INT 0 65535 ;
+BA_DEF_ BO_ "GenMsgSendType" ENUM  "Cyclic","OnEvent","CyclicOnEvent","NoMsgSendType" ;
+BA_DEF_ BO_ "VFrameFormat" ENUM  "StandardCAN","ExtendedCAN","StandardCAN_FD","ExtendedCAN_FD" ;
+BA_DEF_ SG_ "GenSigStartValue" FLOAT 0 1000000000 ;
+BA_DEF_ SG_ "GenSigInactiveValue" FLOAT 0 1000000000 ;
+BA_DEF_DEF_  "BusType" "CAN" ;
+BA_DEF_DEF_  "DbcVersion" "2.0.0" ;
+BA_DEF_DEF_  "GenMsgCycleTime" 0 ;
+BA_DEF_DEF_  "GenMsgSendType" "NoMsgSendType" ;
+BA_DEF_DEF_  "VFrameFormat" "StandardCAN" ;
+BA_DEF_DEF_  "GenSigStartValue" 0 ;
+BA_DEF_DEF_  "GenSigInactiveValue" 0 ;
+BA_ "BusType" "CAN" ;
+BA_ "DbcVersion" "2.0.0" ;
+
+BA_ "GenMsgCycleTime" BO_ 100 10 ;
+BA_ "GenMsgSendType" BO_ 100 0 ;
+BA_ "GenMsgCycleTime" BO_ 101 50 ;
+BA_ "GenMsgSendType" BO_ 101 0 ;
+BA_ "GenMsgCycleTime" BO_ 102 50 ;
+BA_ "GenMsgSendType" BO_ 102 0 ;
+BA_ "GenMsgCycleTime" BO_ 104 1000 ;
+BA_ "GenMsgSendType" BO_ 104 0 ;
+BA_ "GenMsgCycleTime" BO_ 105 50 ;
+BA_ "GenMsgSendType" BO_ 105 0 ;
+BA_ "GenMsgCycleTime" BO_ 107 50 ;
+BA_ "GenMsgSendType" BO_ 107 0 ;
+BA_ "GenMsgCycleTime" BO_ 108 1000 ;
+BA_ "GenMsgSendType" BO_ 108 0 ;
+BA_ "GenMsgCycleTime" BO_ 109 200 ;
+BA_ "GenMsgSendType" BO_ 109 0 ;
+BA_ "GenMsgCycleTime" BO_ 132 0 ;
+BA_ "GenMsgSendType" BO_ 132 1 ;
+BA_ "GenMsgCycleTime" BO_ 133 0 ;
+BA_ "GenMsgSendType" BO_ 133 1 ;
+BA_ "GenMsgCycleTime" BO_ 135 0 ;
+BA_ "GenMsgSendType" BO_ 135 1 ;
+BA_ "GenMsgCycleTime" BO_ 200 10 ;
+BA_ "GenMsgSendType" BO_ 200 0 ;
+BA_ "GenMsgCycleTime" BO_ 201 10 ;
+BA_ "GenMsgSendType" BO_ 201 0 ;
+BA_ "GenMsgCycleTime" BO_ 202 100 ;
+BA_ "GenMsgSendType" BO_ 202 0 ;
+BA_ "GenMsgCycleTime" BO_ 203 100 ;
+BA_ "GenMsgSendType" BO_ 203 0 ;
+BA_ "GenMsgCycleTime" BO_ 288 200 ;
+BA_ "GenMsgSendType" BO_ 288 0 ;
+BA_ "GenMsgCycleTime" BO_ 300 100 ;
+BA_ "GenMsgSendType" BO_ 300 0 ;
+BA_ "GenMsgCycleTime" BO_ 301 100 ;
+BA_ "GenMsgSendType" BO_ 301 0 ;
+BA_ "GenMsgCycleTime" BO_ 302 200 ;
+BA_ "GenMsgSendType" BO_ 302 0 ;
+BA_ "GenMsgCycleTime" BO_ 303 500 ;
+BA_ "GenMsgSendType" BO_ 303 0 ;
+BA_ "GenMsgCycleTime" BO_ 304 50 ;
+BA_ "GenMsgSendType" BO_ 304 0 ;
+BA_ "GenMsgCycleTime" BO_ 305 500 ;
+BA_ "GenMsgSendType" BO_ 305 0 ;
+BA_ "GenMsgCycleTime" BO_ 306 500 ;
+BA_ "GenMsgSendType" BO_ 306 0 ;
+BA_ "GenMsgCycleTime" BO_ 384 1000 ;
+BA_ "GenMsgSendType" BO_ 384 0 ;
+BA_ "GenMsgCycleTime" BO_ 400 10 ;
+BA_ "GenMsgSendType" BO_ 400 0 ;
+BA_ "GenMsgCycleTime" BO_ 401 1000 ;
+BA_ "GenMsgSendType" BO_ 401 0 ;
+BA_ "GenMsgCycleTime" BO_ 416 500 ;
+BA_ "GenMsgSendType" BO_ 416 0 ;
+BA_ "GenMsgCycleTime" BO_ 417 500 ;
+BA_ "GenMsgSendType" BO_ 417 0 ;
+BA_ "GenMsgCycleTime" BO_ 512 0 ;
+BA_ "GenMsgSendType" BO_ 512 1 ;
+BA_ "GenMsgCycleTime" BO_ 513 0 ;
+BA_ "GenMsgSendType" BO_ 513 1 ;
+BA_ "GenMsgCycleTime" BO_ 528 1000 ;
+BA_ "GenMsgSendType" BO_ 528 0 ;
+BA_ "GenMsgCycleTime" BO_ 529 1000 ;
+BA_ "GenMsgSendType" BO_ 529 0 ;
+BA_ "GenMsgCycleTime" BO_ 530 1000 ;
+BA_ "GenMsgSendType" BO_ 530 0 ;
+BA_ "GenMsgCycleTime" BO_ 531 1000 ;
+BA_ "GenMsgSendType" BO_ 531 0 ;
+BA_ "GenMsgCycleTime" BO_ 544 1000 ;
+BA_ "GenMsgSendType" BO_ 544 0 ;
+BA_ "GenMsgCycleTime" BO_ 560 0 ;
+BA_ "GenMsgSendType" BO_ 560 1 ;
+
+VAL_ 101 VCU_driveMode 4 "DRIVEMODE_VALET" 3 "DRIVEMODE_SPORT" 2 "DRIVEMODE_NORMAL" 1 "DRIVEMODE_CHILL" 0 "DRIVEMODE_NONE" ;
+VAL_ 101 VCU_gearRequest 4 "VCU_GEAR_D" 3 "VCU_GEAR_N" 2 "VCU_GEAR_R" 1 "VCU_GEAR_P" 0 "VCU_GEAR_NONE" ;
+VAL_ 102 VCU_vehicleState 4 "VCU_STATE_CHARGING" 3 "VCU_STATE_DRIVING" 2 "VCU_STATE_RUNNING" 1 "VCU_STATE_OFF" 0 "VCU_STATE_UNKNOWN" ;
+VAL_ 102 VCU_gearActual 4 "VCU_GEAR_D" 3 "VCU_GEAR_N" 2 "VCU_GEAR_R" 1 "VCU_GEAR_P" 0 "VCU_GEAR_INVALID" ;
+VAL_ 102 VCU_activeDriveMode 4 "DRIVEMODE_VALET" 3 "DRIVEMODE_SPORT" 2 "DRIVEMODE_NORMAL" 1 "DRIVEMODE_CHILL" 0 "DRIVEMODE_NONE" ;
+VAL_ 102 VCU_brakeSwitch 0 "INACTIVE" 1 "ACTIVE" ;
+VAL_ 102 VCU_ignition 0 "INACTIVE" 1 "ACTIVE" ;
+
+VAL_ 135 VCU_errorMetaLevel 0 "WARNING" 1 "ERROR" 2 "CRITICAL" 3 "DRIVE_INHIBIT" 4 "HV_ABORT" ;
+VAL_ 288 CHG_mode 0 "IDLE" 1 "AC_L1" 2 "AC_L2" 3 "DC" 4 "V2L" 5 "V2G" ;
+VAL_ 288 CHG_portState 0 "CLOSED" 1 "OPEN" 2 "PLUGGED" 3 "LOCKED" ;
+VAL_ 303 BMS_balancingActive 0 "INACTIVE" 1 "ACTIVE" ;
+VAL_ 304 BMS_prechargeState 0 "UNKNOWN" 1 "WAITING" 2 "INPROGRESS" 3 "DONE" 4 "FAIL" ;
+VAL_ 304 BMS_contactorPos 0 "OPEN" 1 "CLOSED" ;
+VAL_ 304 BMS_contactorNeg 0 "OPEN" 1 "CLOSED" ;
+VAL_ 400 VCU_gpsIndex 0 "Latitude" 1 "Longitude" 2 "GroundSpeed" 3 "Heading" ;
+VAL_ 401 GPS_fixType 0 "NO_FIX" 1 "2D" 2 "3D" 3 "DGPS" 4 "RTK_FLOAT" 5 "RTK_FIX" ;
+VAL_ 417 DCDC_enabled 0 "DISABLED" 1 "ENABLED" ;
+VAL_ 107 VCU_limitReason 0 "none" 1 "vcuEthernetInitFail" 2 "vcuStorageInitFail" 3 "vcuCalibReadFail" 4 "vcuCalibDoutInvalid" 5 "vcuCalibPedalInInvalid" 6 "vcuCalibPedalOutInvalid" 7 "vcuCanShifterTimeout" 8 "vcuShiftRequestTimeout" 9 "vcuBrakeswitchInplausible" 10 "vcuCanSocInvalid" 11 "bmsCommError" 12 "bmsCommTimeout" 13 "bmsCellReadError" 14 "bmsCellUnderVoltageError" 15 "bmsCellOverVoltageError" 16 "bmsThermistorConfigError" 17 "bmsThermistorError" 18 "bmsHSTempInvalid" 19 "bmsHSTempOvertemp" 20 "bmsDischargeLimitExceeded" 21 "bmsChargeLimitExceeded" 22 "bmsOrionP0A07" 23 "bmsOrionP0A08" 24 "bmsOrionP0A09" 25 "bmsOrionP0A0A" 26 "bmsOrionP0A0B" 27 "bmsOrionP0A0C" 28 "bmsOrionP0A0E" 29 "bmsOrionP0A10" 30 "bmsOrionP0A1F" 31 "bmsOrionP0A12" 32 "bmsOrionP0A80" 33 "bmsOrionP0AFA" 34 "bmsOrionP0A04" 35 "bmsOrionP0AC0" 36 "bmsOrionP0A0D" 37 "bmsOrionP0A0F" 38 "bmsOrionP0A02" 39 "bmsOrionP0A81" 40 "bmsOrionP0A9C" 41 "bmsOrionU0100" 42 "bmsOrionP0560" 43 "bmsOrionP0AA6" 44 "bmsOrionP0A05" 45 "bmsOrionP0A06" 46 "vcuPTCanRxCommError" 47 "vcuACCCanRxCommError" 48 "vcuAUXCanRxCommError" 49 "vcuPTCanTxCommError" 50 "vcuACCCanTxCommError" 51 "vcuAUXCanTxCommError" 52 "vcuCAN1BusError" 53 "vcuCAN2BusError" 54 "vcuCAN3BusError" 55 "vcuCAN1BusLimitError" 56 "vcuCAN2BusLimitError" 57 "vcuCAN3BusLimitError" 58 "vcuCAN1BusOffError" 59 "vcuCAN2BusOffError" 60 "vcuCAN3BusOffError" 61 "vcuCAN1FramingError" 62 "vcuCAN2FramingError" 63 "vcuCAN3FramingError" 64 "vcuCAN1OverflowError" 65 "vcuCAN2OverflowError" 66 "vcuCAN3OverflowError" 67 "vcuCAN1BusRecovered" 68 "vcuCAN2BusRecovered" 69 "vcuCAN3BusRecovered" 70 "vcuPedalSignalInvalid" 71 "vcuHwPri5VSupplyError" 72 "vcuHwSec5VSupplyError" 73 "vcuPreChargeFailed" 74 "vcuPosContactorWelded" 75 "vcuNegContactorWelded" 76 "vcuWeldCheckCommTimeout" 77 "hvilError" 78 "evseCommsError" 79 "DI_unknown" 80 "DI_a000_none" 81 "DI_a001_hwPhaseAgateDrive" 82 "DI_a002_hwPhaseBgateDrive" 83 "DI_a003_hwPhaseCgateDrive" 84 "DI_a004_hwPhaseApeak" 85 "DI_a005_hwPhaseBpeak" 86 "DI_a006_hwPhaseCpeak" 87 "DI_a007_hwHvilNotPresent" 88 "DI_a008_hwEncoderA" 89 "DI_a009_hwEncoderB" 90 "DI_a010_hwPedalMonitorReset" 91 "DI_a011_swPowerStageNotReady" 92 "DI_a012_accel5VSupply" 93 "DI_a013_powerPcbSensor" 94 "DI_a014_activeDamping" 95 "DI_a015_immobilizer" 96 "DI_a016_safeStateApplied" 97 "DI_a017_hwPedalMonitor" 98 "DI_a018_hw12vSupplyUV" 99 "DI_a019_hwAccelPedalPower" 100 "DI_a020_hwMotorEncoder" 101 "DI_a021_hwBusOV" 102 "DI_a022_hw5vSupplyUV" 103 "DI_a023_carNotParked" 104 "DI_a024_selfTest" 105 "DI_a025_phaseApeak" 106 "DI_a026_phaseBpeak" 107 "DI_a027_phaseCpeak" 108 "DI_a028_phaseArms" 109 "DI_a029_phaseBrms" 110 "DI_a030_phaseCrms" 111 "DI_a031_phaseAcurrentOffset" 112 "DI_a032_phaseBcurrentOffset" 113 "DI_a033_phaseAcurrentSensor" 114 "DI_a034_phaseBcurrentSensor" 115 "DI_a035_phaseCurrentBalance" 116 "DI_a036_busOV" 117 "DI_a037_busUV" 118 "DI_a038_busVsensor" 119 "DI_a039_regenLimited" 120 "DI_a040_disMIA" 121 "DI_a041_hwFloodDetection" 122 "DI_a042_inletSensor" 123 "DI_a043_outletOT" 124 "DI_a044_outletUT" 125 "DI_a045_outletSensor" 126 "DI_a046_statorOT" 127 "DI_a047_statorSensor1" 128 "DI_a048_statorSensor2" 129 "DI_a049_statorSensorDiff" 130 "DI_a050_noStatorSensor" 131 "DI_a051_batteryOvercurrent" 132 "DI_a052_rotorBrazeFail" 133 "DI_a053_externalAlert" 134 "DI_a054_driveInverterOT" 135 "DI_a055_trqCrossCheck" 136 "DI_a056_ambientOT" 137 "DI_a057_ambientUT" 138 "DI_a058_ambientSensor" 139 "DI_a059_heatsinkOT" 140 "DI_a060_heatsinkUT" 141 "DI_a061_heatsinkSensor" 142 "DI_a062_systemLimpMode" 143 "DI_a063_systemGracefulPowerOff" 144 "DI_a064_torqueIntervention" 145 "DI_a065_brkMIA" 146 "DI_a066_cpcMIA" 147 "DI_a067_engMIA" 148 "DI_a068_stwAngleMIA" 149 "DI_a069_securityControlMIA" 150 "DI_a070_12vSupplySensor" 151 "DI_a071_busDisconnected" 152 "DI_a072_gateDriveFaultCounter" 153 "DI_a073_motorSpeed" 154 "DI_a074_motorEncoder" 155 "DI_a075_motorSpeedMismatch" 156 "DI_a076_12vSupplyOV" 157 "DI_a077_12vSupplyUV" 158 "DI_a078_adcRefLow" 159 "DI_a079_adcRefHigh" 160 "DI_a080_accelSynch" 161 "DI_a081_accelTrack1" 162 "DI_a082_accelTrack2" 163 "DI_a083_brakePedalSensor" 164 "DI_a084_batteryCurrentEstimate" 165 "DI_a085_proximityInEnable" 166 "DI_a086_hvilNotPresent" 167 "DI_a087_gtwMIA" 168 "DI_a088_mcuMIA" 169 "DI_a089_shifterMIA" 170 "DI_a090_pmMIA" 171 "DI_a091_espMIA" 172 "DI_a092_bmsMIA" 173 "DI_a093_canHardware" 174 "DI_a094_canData" 175 "DI_a095_canOverrun" 176 "DI_a096_memoryError" 177 "DI_a097_eepromError" 178 "DI_a098_intTimeTooLong" 179 "DI_a099_threadOverrun" 180 "DI_a100_assertion" 181 "DI_a101_cruiseInputInvalid" 182 "DI_a102_shiftInputInvalid" 183 "DI_a103_lowFlow" 184 "DI_a104_proximityIrrational" 185 "DI_a105_chgMIA" 186 "DI_a106_absMIA" 187 "DI_a107_fpgaError" 188 "DI_a108_stateTrans" 189 "DI_a109_cruiseMIA" 190 "DI_a110_brakeMIA" 191 "DI_a111_badPhaseSensorCalib" 192 "DI_a112_noPhaseCurrent" 193 "DI_a113_noFuncHeatsinkSensor" 194 "DI_a114_noMotorSpeed" 195 "DI_a115_heatsinkTempImbalance" 196 "DI_a116_powerConvIrrational" 197 "DI_a117_diMIA" 198 "DI_a118_canBusHeavy" 199 "DI_a119_canBusLight" 200 "DI_a120_canBusOff" 201 "DI_a121_motorControlRegulation" 202 "DI_a122_highStackUsage" 203 "DI_a123_lossMotorControl" 204 "DI_a124_cruiseFault" 205 "DI_a125_noBatteryPower" 206 "DI_a126_limpMode" 207 "DI_a127_gracefulPowerOff" 208 "DI_a128_fpgaVersionMismatch" 209 "DI_a129_epbNotApplied" 210 "DI_a130_aebFault" 211 "DI_a131_highSpeedWearLimit" 212 "DI_a132_floodSensor" 213 "DI_a133_capacitorOT" 214 "DI_a134_wheelSpeedIrrational" 215 "DI_a135_vehicleHoldFault" 216 "DI_a136_spiError" 217 "DI_a137_noCapableDriveUnits" 218 "DI_a138_frontUnitDisabled" 219 "DI_a139_rearUnitDisabled" 220 "DI_a140_systemStateTrans" 221 "DI_a141_dasMIA" 222 "DI_a142_highLashAngle" 223 "DI_a143_mcuLimitActive" 224 "DI_a144_configMismatch" 225 "DI_a145_pbrkPanicSkid" 226 "DI_a146_pbrkPanicEpbFault" 227 "DI_a147_highTorqueWearLimit" 228 "DI_a148_overtorqueUsed" 229 "DI_a149_oilPumpFailure" 230 "DI_a150_busVD" 231 "DI_a151_shockTorqueLimiter" 232 "DI_a152_linError" 233 "DI_a153_oilPump" 234 "DI_a154_resolver" 235 "DI_a155_vcfrontMIA" 236 "DI_a156_currentObserver" 237 "DI_a157_rcmMIA" 238 "DI_a158_ibstMIA" 239 "DI_a159_cruiseSelfCheck" 240 "DI_a160_busVoltageAnomaly" 241 "DI_a161_frontWheelImpactDetected" 242 "DI_a162_tasMIA" 243 "DI_a163_driverBrakeApplyCheck" 244 "DI_u001_brakeShiftReq" 245 "DI_u002_shiftDenied" 246 "DI_u003_unparkReq" 247 "DI_u004_brakeOverride" 248 "DI_u005_cruiseCancelled" 249 "DI_u006_driverLeft" 250 "DI_u007_keyNotAuthenticated" 251 "DI_u008_proximityDriveDenial" 252 "DI_u009_regenOffOverride" 253 "DI_u010_pedalFoul" 254 "DI_u011_driveRailNotRequested" 255 "DI_u012_accelPressedInNP" 256 "DI_u013_bothPedalsPressed" 257 "DI_u014_notOkToStartDrive" 258 "DI_u015_crsNotAvailable" 259 "DI_u016_EBRreleased" 260 "DI_u017_tireFitmentChanged" 261 "DI_u018_crsFrontCameraBlind" 262 "DI_u019_crsFrontRadarBlind" 263 "DI_u020_crsSeatbeltUnbuckled" 264 "DI_u021_rearMotorMode" 265 "DI_u022_frontMotorMode" 266 "DI_u023_holdReleaseRqrd" 267 "DI_u024_autoparkCanceled" 268 "DI_u025_autoparkAborted" 269 "DI_u026_brakeStand" 270 "DI_u027_pedalMisapplication" 271 "DI_u028_crsPathNotClear" 272 "DI_u029_garageShiftWithPedal" 273 "DI_u030_crsCamsNotCalibrated" 274 "DI_u031_sysStartConditionNotMet" 275 "DI_d001_replaceDriveUnit" 276 "DI_d002_12vSupplyOV" 277 "DI_d003_12vSupplyUV" 278 "DI_d004_overTemp" 279 "DI_d005_lowFlow" 280 "DI_d006_proximityLine" 281 "DI_d007_busUV" 282 "DI_d008_motorEncoder" 283 "DI_d009_brakePedal" 284 "DI_d010_accelPedal" 285 "DIS_unknown" 286 "DIS_a000_none" 287 "DIS_a001_hwPhaseAgateDrive" 288 "DIS_a002_hwPhaseBgateDrive" 289 "DIS_a003_hwPhaseCgateDrive" 290 "DIS_a004_hwPhaseApeak" 291 "DIS_a005_hwPhaseBpeak" 292 "DIS_a006_hwPhaseCpeak" 293 "DIS_a007_hwHvilNotPresent" 294 "DIS_a008_hwEncoderA" 295 "DIS_a009_hwEncoderB" 296 "DIS_a010_hwPedalMonitorReset" 297 "DIS_a011_swPowerStageNotReady" 298 "DIS_a012_accel5VSupply" 299 "DIS_a013_powerPcbSensor" 300 "DIS_a014_activeDamping" 301 "DIS_a015_immobilizer" 302 "DIS_a016_safeStateApplied" 303 "DIS_a017_hwPedalMonitor" 304 "DIS_a018_hw12vSupplyUV" 305 "DIS_a019_hwAccelPedalPower" 306 "DIS_a020_hwMotorEncoder" 307 "DIS_a021_hwBusOV" 308 "DIS_a022_hw5vSupplyUV" 309 "DIS_a023_carNotParked" 310 "DIS_a024_selfTest" 311 "DIS_a025_phaseApeak" 312 "DIS_a026_phaseBpeak" 313 "DIS_a027_phaseCpeak" 314 "DIS_a028_phaseArms" 315 "DIS_a029_phaseBrms" 316 "DIS_a030_phaseCrms" 317 "DIS_a031_phaseAcurrentOffset" 318 "DIS_a032_phaseBcurrentOffset" 319 "DIS_a033_phaseAcurrentSensor" 320 "DIS_a034_phaseBcurrentSensor" 321 "DIS_a035_phaseCurrentBalance" 322 "DIS_a036_busOV" 323 "DIS_a037_busUV" 324 "DIS_a038_busVsensor" 325 "DIS_a039_regenLimited" 326 "DIS_a040_disMIA" 327 "DIS_a041_hwFloodDetection" 328 "DIS_a042_inletSensor" 329 "DIS_a043_outletOT" 330 "DIS_a044_outletUT" 331 "DIS_a045_outletSensor" 332 "DIS_a046_statorOT" 333 "DIS_a047_statorSensor1" 334 "DIS_a048_statorSensor2" 335 "DIS_a049_statorSensorDiff" 336 "DIS_a050_noStatorSensor" 337 "DIS_a051_batteryOvercurrent" 338 "DIS_a052_rotorBrazeFail" 339 "DIS_a053_externalAlert" 340 "DIS_a054_driveInverterOT" 341 "DIS_a055_trqCrossCheck" 342 "DIS_a056_ambientOT" 343 "DIS_a057_ambientUT" 344 "DIS_a058_ambientSensor" 345 "DIS_a059_heatsinkOT" 346 "DIS_a060_heatsinkUT" 347 "DIS_a061_heatsinkSensor" 348 "DIS_a062_systemLimpMode" 349 "DIS_a063_systemGracefulPowerOff" 350 "DIS_a064_torqueIntervention" 351 "DIS_a065_brkMIA" 352 "DIS_a066_cpcMIA" 353 "DIS_a067_engMIA" 354 "DIS_a068_stwAngleMIA" 355 "DIS_a069_securityControlMIA" 356 "DIS_a070_12vSupplySensor" 357 "DIS_a071_busDisconnected" 358 "DIS_a072_gateDriveFaultCounter" 359 "DIS_a073_motorSpeed" 360 "DIS_a074_motorEncoder" 361 "DIS_a075_motorSpeedMismatch" 362 "DIS_a076_12vSupplyOV" 363 "DIS_a077_12vSupplyUV" 364 "DIS_a078_adcRefLow" 365 "DIS_a079_adcRefHigh" 366 "DIS_a080_accelSynch" 367 "DIS_a081_accelTrack1" 368 "DIS_a082_accelTrack2" 369 "DIS_a083_brakePedalSensor" 370 "DIS_a084_batteryCurrentEstimate" 371 "DIS_a085_proximityInEnable" 372 "DIS_a086_hvilNotPresent" 373 "DIS_a087_gtwMIA" 374 "DIS_a088_mcuMIA" 375 "DIS_a089_shifterMIA" 376 "DIS_a090_pmMIA" 377 "DIS_a091_espMIA" 378 "DIS_a092_bmsMIA" 379 "DIS_a093_canHardware" 380 "DIS_a094_canData" 381 "DIS_a095_canOverrun" 382 "DIS_a096_memoryError" 383 "DIS_a097_eepromError" 384 "DIS_a098_intTimeTooLong" 385 "DIS_a099_threadOverrun" 386 "DIS_a100_assertion" 387 "DIS_a101_cruiseInputInvalid" 388 "DIS_a102_shiftInputInvalid" 389 "DIS_a103_lowFlow" 390 "DIS_a104_proximityIrrational" 391 "DIS_a105_chgMIA" 392 "DIS_a106_absMIA" 393 "DIS_a107_fpgaError" 394 "DIS_a108_stateTrans" 395 "DIS_a109_cruiseMIA" 396 "DIS_a110_brakeMIA" 397 "DIS_a111_badPhaseSensorCalib" 398 "DIS_a112_noPhaseCurrent" 399 "DIS_a113_noFuncHeatsinkSensor" 400 "DIS_a114_noMotorSpeed" 401 "DIS_a115_heatsinkTempImbalance" 402 "DIS_a116_powerConvIrrational" 403 "DIS_a117_diMIA" 404 "DIS_a118_canBusHeavy" 405 "DIS_a119_canBusLight" 406 "DIS_a120_canBusOff" 407 "DIS_a121_motorControlRegulation" 408 "DIS_a122_highStackUsage" 409 "DIS_a123_lossMotorControl" 410 "DIS_a124_cruiseFault" 411 "DIS_a125_noBatteryPower" 412 "DIS_a126_limpMode" 413 "DIS_a127_gracefulPowerOff" 414 "DIS_a128_fpgaVersionMismatch" 415 "DIS_a129_epbNotApplied" 416 "DIS_a130_aebFault" 417 "DIS_a131_highSpeedWearLimit" 418 "DIS_a132_floodSensor" 419 "DIS_a133_capacitorOT" 420 "DIS_a134_wheelSpeedIrrational" 421 "DIS_a135_vehicleHoldFault" 422 "DIS_a136_spiError" 423 "DIS_a137_noCapableDriveUnits" 424 "DIS_a138_frontUnitDisabled" 425 "DIS_a139_rearUnitDisabled" 426 "DIS_a140_systemStateTrans" 427 "DIS_a141_dasMIA" 428 "DIS_a142_highLashAngle" 429 "DIS_a143_mcuLimitActive" 430 "DIS_a144_configMismatch" 431 "DIS_a145_pbrkPanicSkid" 432 "DIS_a146_pbrkPanicEpbFault" 433 "DIS_a147_highTorqueWearLimit" 434 "DIS_a148_overtorqueUsed" 435 "DIS_a149_oilPumpFailure" 436 "DIS_a150_busVD" 437 "DIS_a151_shockTorqueLimiter" 438 "DIS_a152_linError" 439 "DIS_a153_oilPump" 440 "DIS_a154_resolver" 441 "DIS_a155_vcfrontMIA" 442 "DIS_a156_currentObserver" 443 "DIS_a157_rcmMIA" 444 "DIS_a158_ibstMIA" 445 "DIS_a159_cruiseSelfCheck" 446 "DIS_a160_busVoltageAnomaly" 447 "DIS_a161_frontWheelImpactDetected" 448 "DIS_a162_tasMIA" 449 "DIS_a163_driverBrakeApplyCheck" 450 "DIS_u001_brakeShiftReq" 451 "DIS_u002_shiftDenied" 452 "DIS_u003_unparkReq" 453 "DIS_u004_brakeOverride" 454 "DIS_u005_cruiseCancelled" 455 "DIS_u006_driverLeft" 456 "DIS_u007_keyNotAuthenticated" 457 "DIS_u008_proximityDriveDenial" 458 "DIS_u009_regenOffOverride" 459 "DIS_u010_pedalFoul" 460 "DIS_u011_driveRailNotRequested" 461 "DIS_u012_accelPressedInNP" 462 "DIS_u013_bothPedalsPressed" 463 "DIS_u014_notOkToStartDrive" 464 "DIS_u015_crsNotAvailable" 465 "DIS_u016_EBRreleased" 466 "DIS_u017_tireFitmentChanged" 467 "DIS_u018_crsFrontCameraBlind" 468 "DIS_u019_crsFrontRadarBlind" 469 "DIS_u020_crsSeatbeltUnbuckled" 470 "DIS_u021_rearMotorMode" 471 "DIS_u022_frontMotorMode" 472 "DIS_u023_holdReleaseRqrd" 473 "DIS_u024_autoparkCanceled" 474 "DIS_u025_autoparkAborted" 475 "DIS_u026_brakeStand" 476 "DIS_u027_pedalMisapplication" 477 "DIS_u028_crsPathNotClear" 478 "DIS_u029_garageShiftWithPedal" 479 "DIS_u030_crsCamsNotCalibrated" 480 "DIS_u031_sysStartConditionNotMet" 481 "DIS_d001_replaceDriveUnit" 482 "DIS_d002_12vSupplyOV" 483 "DIS_d003_12vSupplyUV" 484 "DIS_d004_overTemp" 485 "DIS_d005_lowFlow" 486 "DIS_d006_proximityLine" 487 "DIS_d007_busUV" 488 "DIS_d008_motorEncoder" 489 "DIS_d009_brakePedal" 490 "DIS_d010_accelPedal" 491 "PM_unknown" 492 "PM_a000_none" 493 "PM_a001_absoluteTorque" 494 "PM_a002_accumulatedTorque" 495 "PM_a003_torqueReversal" 496 "PM_a004_regenTorque" 497 "PM_a005_torqueInNeutral" 498 "PM_a006_inconsistentDIGear" 499 "PM_a007_watchdogReset" 500 "PM_a008_memoryError" 501 "PM_a009_espMIA" 502 "PM_a010_diMIA" 503 "PM_a011_phaseCurrentIrrational" 504 "PM_a012_canData" 505 "PM_a013_canHardware" 506 "PM_a014_accelPedalError" 507 "PM_a015_shifterMIA" 508 "PM_a016_cruiseMIA" 509 "PM_a017_brakeMIA" 510 "PM_a018_encoderIrrational" 511 "PM_a019_statorTempIrrational" 512 "PM_a020_cruiseTorqueExceeded" 513 "PM_a021_cruiseSpeedRegulation" 514 "PM_a022_crsCmdOnStateOff" 515 "PM_a023_crsCmdOffStateOn" 516 "PM_a024_brakeIrrational" 517 "PM_a025_crsOnBrake" 518 "PM_a026_diHeartBeatMIA" 519 "PM_a027_torqueOutOfMap" 520 "PM_a028_torqueCmdError" 521 "PM_a029_limpTorque" 522 "PM_a030_inconsistentAebState" 523 "PM_a031_highStackUsage" 524 "PM_a032_registerConfigError" 525 "PM_a033_selfTest" 526 "PM_a034_trqCrossCheck" 527 "PM_a035_brkMIA" 528 "PM_a036_cpcMIA" 529 "PM_a037_engMIA" 530 "PM_a038_inconsistentTorqueSign" 531 "PM_a039_disMIA" 532 "PM_a040_pmMIA" 533 "PM_a041_dasMIA" 534 "PM_a042_gtwMIA" 535 "PM_a043_inconsistentConfig" 536 "PM_a044_ebrIntervention" 537 "PM_a045_spiError" 538 "PM_a046_inconsVehicleHoldState" 539 "PM_a047_inconsAutoparkState" 540 "PM_a048_stabilityControlInhibit" 541 "PM_a049_stbCtrlInWrongDir" 542 "PM_a050_excessiveStbCtrlTrq" 543 "PM_a051_unintDecelStbCtrl" 544 "PM_a052_stbCtrlDrvrDecelCflct" 545 "PM_a055_resolver" 546 "PM_a061_DIPMVersionMismatch" 547 "PM_a063_debugAlert" 548 "PM_a064_torqueIntervention" 549 "PMS_unknown" 550 "PMS_a000_none" 551 "PMS_a001_absoluteTorque" 552 "PMS_a002_accumulatedTorque" 553 "PMS_a003_torqueReversal" 554 "PMS_a004_regenTorque" 555 "PMS_a005_torqueInNeutral" 556 "PMS_a006_inconsistentDIGear" 557 "PMS_a007_watchdogReset" 558 "PMS_a008_memoryError" 559 "PMS_a009_espMIA" 560 "PMS_a010_diMIA" 561 "PMS_a011_phaseCurrentIrrational" 562 "PMS_a012_canData" 563 "PMS_a013_canHardware" 564 "PMS_a014_accelPedalError" 565 "PMS_a015_shifterMIA" 566 "PMS_a016_cruiseMIA" 567 "PMS_a017_brakeMIA" 568 "PMS_a018_encoderIrrational" 569 "PMS_a019_statorTempIrrational" 570 "PMS_a020_cruiseTorqueExceeded" 571 "PMS_a021_cruiseSpeedRegulation" 572 "PMS_a022_crsCmdOnStateOff" 573 "PMS_a023_crsCmdOffStateOn" 574 "PMS_a024_brakeIrrational" 575 "PMS_a025_crsOnBrake" 576 "PMS_a026_diHeartBeatMIA" 577 "PMS_a027_torqueOutOfMap" 578 "PMS_a028_torqueCmdError" 579 "PMS_a029_limpTorque" 580 "PMS_a030_inconsistentAebState" 581 "PMS_a031_highStackUsage" 582 "PMS_a032_registerConfigError" 583 "PMS_a033_selfTest" 584 "PMS_a034_trqCrossCheck" 585 "PMS_a035_brkMIA" 586 "PMS_a036_cpcMIA" 587 "PMS_a037_engMIA" 588 "PMS_a038_inconsistentTorqueSign" 589 "PMS_a039_disMIA" 590 "PMS_a040_pmMIA" 591 "PMS_a041_dasMIA" 592 "PMS_a042_gtwMIA" 593 "PMS_a043_inconsistentConfig" 594 "PMS_a044_ebrIntervention" 595 "PMS_a045_spiError" 596 "PMS_a046_inconsVehicleHoldState" 597 "PMS_a047_inconsAutoparkState" 598 "PMS_a048_stabilityControlInhibit" 599 "PMS_a049_stbCtrlInWrongDir" 600 "PMS_a050_excessiveStbCtrlTrq" 601 "PMS_a051_unintDecelStbCtrl" 602 "PMS_a052_stbCtrlDrvrDecelCflct" 603 "PMS_a055_resolver" 604 "PMS_a061_DIPMVersionMismatch" 605 "PMS_a063_debugAlert" 606 "PMS_a064_torqueIntervention" 607 "FUBP_HVPreChargeFault" 608 "FUBP_CCSContactorFault" 609 "FUBP_HVILFault" 610 "FUBP_BMSCommsFault" 611 "FUBP_BMSFault" 612 "FUBP_CCSECUFault" 613 "FUBP_PTCTempFault" 614 "FUBP_ChargeProtocolFault" 615 "FUBP_IncompatibleCCSCharger" 616 "FUBP_InletFault" 617 "VERO_State" 618 "VERO_OverTemperature" 619 "VERO_UnderVoltage" 620 "VERO_OverVoltage" 621 "VERO_OverCurrentDischarge" 622 "VERO_OverCurrentCharge" 623 "VERO_UnderTemperature" 624 "VERO_CellImbalance" 625 "vcuCanActuationInvalid" ;
+VAL_ 132 VCU_primaryErrorCode 0 "none" 1 "vcuEthernetInitFail" 2 "vcuStorageInitFail" 3 "vcuCalibReadFail" 4 "vcuCalibDoutInvalid" 5 "vcuCalibPedalInInvalid" 6 "vcuCalibPedalOutInvalid" 7 "vcuCanShifterTimeout" 8 "vcuShiftRequestTimeout" 9 "vcuBrakeswitchInplausible" 10 "vcuCanSocInvalid" 11 "bmsCommError" 12 "bmsCommTimeout" 13 "bmsCellReadError" 14 "bmsCellUnderVoltageError" 15 "bmsCellOverVoltageError" 16 "bmsThermistorConfigError" 17 "bmsThermistorError" 18 "bmsHSTempInvalid" 19 "bmsHSTempOvertemp" 20 "bmsDischargeLimitExceeded" 21 "bmsChargeLimitExceeded" 22 "bmsOrionP0A07" 23 "bmsOrionP0A08" 24 "bmsOrionP0A09" 25 "bmsOrionP0A0A" 26 "bmsOrionP0A0B" 27 "bmsOrionP0A0C" 28 "bmsOrionP0A0E" 29 "bmsOrionP0A10" 30 "bmsOrionP0A1F" 31 "bmsOrionP0A12" 32 "bmsOrionP0A80" 33 "bmsOrionP0AFA" 34 "bmsOrionP0A04" 35 "bmsOrionP0AC0" 36 "bmsOrionP0A0D" 37 "bmsOrionP0A0F" 38 "bmsOrionP0A02" 39 "bmsOrionP0A81" 40 "bmsOrionP0A9C" 41 "bmsOrionU0100" 42 "bmsOrionP0560" 43 "bmsOrionP0AA6" 44 "bmsOrionP0A05" 45 "bmsOrionP0A06" 46 "vcuPTCanRxCommError" 47 "vcuACCCanRxCommError" 48 "vcuAUXCanRxCommError" 49 "vcuPTCanTxCommError" 50 "vcuACCCanTxCommError" 51 "vcuAUXCanTxCommError" 52 "vcuCAN1BusError" 53 "vcuCAN2BusError" 54 "vcuCAN3BusError" 55 "vcuCAN1BusLimitError" 56 "vcuCAN2BusLimitError" 57 "vcuCAN3BusLimitError" 58 "vcuCAN1BusOffError" 59 "vcuCAN2BusOffError" 60 "vcuCAN3BusOffError" 61 "vcuCAN1FramingError" 62 "vcuCAN2FramingError" 63 "vcuCAN3FramingError" 64 "vcuCAN1OverflowError" 65 "vcuCAN2OverflowError" 66 "vcuCAN3OverflowError" 67 "vcuCAN1BusRecovered" 68 "vcuCAN2BusRecovered" 69 "vcuCAN3BusRecovered" 70 "vcuPedalSignalInvalid" 71 "vcuHwPri5VSupplyError" 72 "vcuHwSec5VSupplyError" 73 "vcuPreChargeFailed" 74 "vcuPosContactorWelded" 75 "vcuNegContactorWelded" 76 "vcuWeldCheckCommTimeout" 77 "hvilError" 78 "evseCommsError" 79 "DI_unknown" 80 "DI_a000_none" 81 "DI_a001_hwPhaseAgateDrive" 82 "DI_a002_hwPhaseBgateDrive" 83 "DI_a003_hwPhaseCgateDrive" 84 "DI_a004_hwPhaseApeak" 85 "DI_a005_hwPhaseBpeak" 86 "DI_a006_hwPhaseCpeak" 87 "DI_a007_hwHvilNotPresent" 88 "DI_a008_hwEncoderA" 89 "DI_a009_hwEncoderB" 90 "DI_a010_hwPedalMonitorReset" 91 "DI_a011_swPowerStageNotReady" 92 "DI_a012_accel5VSupply" 93 "DI_a013_powerPcbSensor" 94 "DI_a014_activeDamping" 95 "DI_a015_immobilizer" 96 "DI_a016_safeStateApplied" 97 "DI_a017_hwPedalMonitor" 98 "DI_a018_hw12vSupplyUV" 99 "DI_a019_hwAccelPedalPower" 100 "DI_a020_hwMotorEncoder" 101 "DI_a021_hwBusOV" 102 "DI_a022_hw5vSupplyUV" 103 "DI_a023_carNotParked" 104 "DI_a024_selfTest" 105 "DI_a025_phaseApeak" 106 "DI_a026_phaseBpeak" 107 "DI_a027_phaseCpeak" 108 "DI_a028_phaseArms" 109 "DI_a029_phaseBrms" 110 "DI_a030_phaseCrms" 111 "DI_a031_phaseAcurrentOffset" 112 "DI_a032_phaseBcurrentOffset" 113 "DI_a033_phaseAcurrentSensor" 114 "DI_a034_phaseBcurrentSensor" 115 "DI_a035_phaseCurrentBalance" 116 "DI_a036_busOV" 117 "DI_a037_busUV" 118 "DI_a038_busVsensor" 119 "DI_a039_regenLimited" 120 "DI_a040_disMIA" 121 "DI_a041_hwFloodDetection" 122 "DI_a042_inletSensor" 123 "DI_a043_outletOT" 124 "DI_a044_outletUT" 125 "DI_a045_outletSensor" 126 "DI_a046_statorOT" 127 "DI_a047_statorSensor1" 128 "DI_a048_statorSensor2" 129 "DI_a049_statorSensorDiff" 130 "DI_a050_noStatorSensor" 131 "DI_a051_batteryOvercurrent" 132 "DI_a052_rotorBrazeFail" 133 "DI_a053_externalAlert" 134 "DI_a054_driveInverterOT" 135 "DI_a055_trqCrossCheck" 136 "DI_a056_ambientOT" 137 "DI_a057_ambientUT" 138 "DI_a058_ambientSensor" 139 "DI_a059_heatsinkOT" 140 "DI_a060_heatsinkUT" 141 "DI_a061_heatsinkSensor" 142 "DI_a062_systemLimpMode" 143 "DI_a063_systemGracefulPowerOff" 144 "DI_a064_torqueIntervention" 145 "DI_a065_brkMIA" 146 "DI_a066_cpcMIA" 147 "DI_a067_engMIA" 148 "DI_a068_stwAngleMIA" 149 "DI_a069_securityControlMIA" 150 "DI_a070_12vSupplySensor" 151 "DI_a071_busDisconnected" 152 "DI_a072_gateDriveFaultCounter" 153 "DI_a073_motorSpeed" 154 "DI_a074_motorEncoder" 155 "DI_a075_motorSpeedMismatch" 156 "DI_a076_12vSupplyOV" 157 "DI_a077_12vSupplyUV" 158 "DI_a078_adcRefLow" 159 "DI_a079_adcRefHigh" 160 "DI_a080_accelSynch" 161 "DI_a081_accelTrack1" 162 "DI_a082_accelTrack2" 163 "DI_a083_brakePedalSensor" 164 "DI_a084_batteryCurrentEstimate" 165 "DI_a085_proximityInEnable" 166 "DI_a086_hvilNotPresent" 167 "DI_a087_gtwMIA" 168 "DI_a088_mcuMIA" 169 "DI_a089_shifterMIA" 170 "DI_a090_pmMIA" 171 "DI_a091_espMIA" 172 "DI_a092_bmsMIA" 173 "DI_a093_canHardware" 174 "DI_a094_canData" 175 "DI_a095_canOverrun" 176 "DI_a096_memoryError" 177 "DI_a097_eepromError" 178 "DI_a098_intTimeTooLong" 179 "DI_a099_threadOverrun" 180 "DI_a100_assertion" 181 "DI_a101_cruiseInputInvalid" 182 "DI_a102_shiftInputInvalid" 183 "DI_a103_lowFlow" 184 "DI_a104_proximityIrrational" 185 "DI_a105_chgMIA" 186 "DI_a106_absMIA" 187 "DI_a107_fpgaError" 188 "DI_a108_stateTrans" 189 "DI_a109_cruiseMIA" 190 "DI_a110_brakeMIA" 191 "DI_a111_badPhaseSensorCalib" 192 "DI_a112_noPhaseCurrent" 193 "DI_a113_noFuncHeatsinkSensor" 194 "DI_a114_noMotorSpeed" 195 "DI_a115_heatsinkTempImbalance" 196 "DI_a116_powerConvIrrational" 197 "DI_a117_diMIA" 198 "DI_a118_canBusHeavy" 199 "DI_a119_canBusLight" 200 "DI_a120_canBusOff" 201 "DI_a121_motorControlRegulation" 202 "DI_a122_highStackUsage" 203 "DI_a123_lossMotorControl" 204 "DI_a124_cruiseFault" 205 "DI_a125_noBatteryPower" 206 "DI_a126_limpMode" 207 "DI_a127_gracefulPowerOff" 208 "DI_a128_fpgaVersionMismatch" 209 "DI_a129_epbNotApplied" 210 "DI_a130_aebFault" 211 "DI_a131_highSpeedWearLimit" 212 "DI_a132_floodSensor" 213 "DI_a133_capacitorOT" 214 "DI_a134_wheelSpeedIrrational" 215 "DI_a135_vehicleHoldFault" 216 "DI_a136_spiError" 217 "DI_a137_noCapableDriveUnits" 218 "DI_a138_frontUnitDisabled" 219 "DI_a139_rearUnitDisabled" 220 "DI_a140_systemStateTrans" 221 "DI_a141_dasMIA" 222 "DI_a142_highLashAngle" 223 "DI_a143_mcuLimitActive" 224 "DI_a144_configMismatch" 225 "DI_a145_pbrkPanicSkid" 226 "DI_a146_pbrkPanicEpbFault" 227 "DI_a147_highTorqueWearLimit" 228 "DI_a148_overtorqueUsed" 229 "DI_a149_oilPumpFailure" 230 "DI_a150_busVD" 231 "DI_a151_shockTorqueLimiter" 232 "DI_a152_linError" 233 "DI_a153_oilPump" 234 "DI_a154_resolver" 235 "DI_a155_vcfrontMIA" 236 "DI_a156_currentObserver" 237 "DI_a157_rcmMIA" 238 "DI_a158_ibstMIA" 239 "DI_a159_cruiseSelfCheck" 240 "DI_a160_busVoltageAnomaly" 241 "DI_a161_frontWheelImpactDetected" 242 "DI_a162_tasMIA" 243 "DI_a163_driverBrakeApplyCheck" 244 "DI_u001_brakeShiftReq" 245 "DI_u002_shiftDenied" 246 "DI_u003_unparkReq" 247 "DI_u004_brakeOverride" 248 "DI_u005_cruiseCancelled" 249 "DI_u006_driverLeft" 250 "DI_u007_keyNotAuthenticated" 251 "DI_u008_proximityDriveDenial" 252 "DI_u009_regenOffOverride" 253 "DI_u010_pedalFoul" 254 "DI_u011_driveRailNotRequested" 255 "DI_u012_accelPressedInNP" 256 "DI_u013_bothPedalsPressed" 257 "DI_u014_notOkToStartDrive" 258 "DI_u015_crsNotAvailable" 259 "DI_u016_EBRreleased" 260 "DI_u017_tireFitmentChanged" 261 "DI_u018_crsFrontCameraBlind" 262 "DI_u019_crsFrontRadarBlind" 263 "DI_u020_crsSeatbeltUnbuckled" 264 "DI_u021_rearMotorMode" 265 "DI_u022_frontMotorMode" 266 "DI_u023_holdReleaseRqrd" 267 "DI_u024_autoparkCanceled" 268 "DI_u025_autoparkAborted" 269 "DI_u026_brakeStand" 270 "DI_u027_pedalMisapplication" 271 "DI_u028_crsPathNotClear" 272 "DI_u029_garageShiftWithPedal" 273 "DI_u030_crsCamsNotCalibrated" 274 "DI_u031_sysStartConditionNotMet" 275 "DI_d001_replaceDriveUnit" 276 "DI_d002_12vSupplyOV" 277 "DI_d003_12vSupplyUV" 278 "DI_d004_overTemp" 279 "DI_d005_lowFlow" 280 "DI_d006_proximityLine" 281 "DI_d007_busUV" 282 "DI_d008_motorEncoder" 283 "DI_d009_brakePedal" 284 "DI_d010_accelPedal" 285 "DIS_unknown" 286 "DIS_a000_none" 287 "DIS_a001_hwPhaseAgateDrive" 288 "DIS_a002_hwPhaseBgateDrive" 289 "DIS_a003_hwPhaseCgateDrive" 290 "DIS_a004_hwPhaseApeak" 291 "DIS_a005_hwPhaseBpeak" 292 "DIS_a006_hwPhaseCpeak" 293 "DIS_a007_hwHvilNotPresent" 294 "DIS_a008_hwEncoderA" 295 "DIS_a009_hwEncoderB" 296 "DIS_a010_hwPedalMonitorReset" 297 "DIS_a011_swPowerStageNotReady" 298 "DIS_a012_accel5VSupply" 299 "DIS_a013_powerPcbSensor" 300 "DIS_a014_activeDamping" 301 "DIS_a015_immobilizer" 302 "DIS_a016_safeStateApplied" 303 "DIS_a017_hwPedalMonitor" 304 "DIS_a018_hw12vSupplyUV" 305 "DIS_a019_hwAccelPedalPower" 306 "DIS_a020_hwMotorEncoder" 307 "DIS_a021_hwBusOV" 308 "DIS_a022_hw5vSupplyUV" 309 "DIS_a023_carNotParked" 310 "DIS_a024_selfTest" 311 "DIS_a025_phaseApeak" 312 "DIS_a026_phaseBpeak" 313 "DIS_a027_phaseCpeak" 314 "DIS_a028_phaseArms" 315 "DIS_a029_phaseBrms" 316 "DIS_a030_phaseCrms" 317 "DIS_a031_phaseAcurrentOffset" 318 "DIS_a032_phaseBcurrentOffset" 319 "DIS_a033_phaseAcurrentSensor" 320 "DIS_a034_phaseBcurrentSensor" 321 "DIS_a035_phaseCurrentBalance" 322 "DIS_a036_busOV" 323 "DIS_a037_busUV" 324 "DIS_a038_busVsensor" 325 "DIS_a039_regenLimited" 326 "DIS_a040_disMIA" 327 "DIS_a041_hwFloodDetection" 328 "DIS_a042_inletSensor" 329 "DIS_a043_outletOT" 330 "DIS_a044_outletUT" 331 "DIS_a045_outletSensor" 332 "DIS_a046_statorOT" 333 "DIS_a047_statorSensor1" 334 "DIS_a048_statorSensor2" 335 "DIS_a049_statorSensorDiff" 336 "DIS_a050_noStatorSensor" 337 "DIS_a051_batteryOvercurrent" 338 "DIS_a052_rotorBrazeFail" 339 "DIS_a053_externalAlert" 340 "DIS_a054_driveInverterOT" 341 "DIS_a055_trqCrossCheck" 342 "DIS_a056_ambientOT" 343 "DIS_a057_ambientUT" 344 "DIS_a058_ambientSensor" 345 "DIS_a059_heatsinkOT" 346 "DIS_a060_heatsinkUT" 347 "DIS_a061_heatsinkSensor" 348 "DIS_a062_systemLimpMode" 349 "DIS_a063_systemGracefulPowerOff" 350 "DIS_a064_torqueIntervention" 351 "DIS_a065_brkMIA" 352 "DIS_a066_cpcMIA" 353 "DIS_a067_engMIA" 354 "DIS_a068_stwAngleMIA" 355 "DIS_a069_securityControlMIA" 356 "DIS_a070_12vSupplySensor" 357 "DIS_a071_busDisconnected" 358 "DIS_a072_gateDriveFaultCounter" 359 "DIS_a073_motorSpeed" 360 "DIS_a074_motorEncoder" 361 "DIS_a075_motorSpeedMismatch" 362 "DIS_a076_12vSupplyOV" 363 "DIS_a077_12vSupplyUV" 364 "DIS_a078_adcRefLow" 365 "DIS_a079_adcRefHigh" 366 "DIS_a080_accelSynch" 367 "DIS_a081_accelTrack1" 368 "DIS_a082_accelTrack2" 369 "DIS_a083_brakePedalSensor" 370 "DIS_a084_batteryCurrentEstimate" 371 "DIS_a085_proximityInEnable" 372 "DIS_a086_hvilNotPresent" 373 "DIS_a087_gtwMIA" 374 "DIS_a088_mcuMIA" 375 "DIS_a089_shifterMIA" 376 "DIS_a090_pmMIA" 377 "DIS_a091_espMIA" 378 "DIS_a092_bmsMIA" 379 "DIS_a093_canHardware" 380 "DIS_a094_canData" 381 "DIS_a095_canOverrun" 382 "DIS_a096_memoryError" 383 "DIS_a097_eepromError" 384 "DIS_a098_intTimeTooLong" 385 "DIS_a099_threadOverrun" 386 "DIS_a100_assertion" 387 "DIS_a101_cruiseInputInvalid" 388 "DIS_a102_shiftInputInvalid" 389 "DIS_a103_lowFlow" 390 "DIS_a104_proximityIrrational" 391 "DIS_a105_chgMIA" 392 "DIS_a106_absMIA" 393 "DIS_a107_fpgaError" 394 "DIS_a108_stateTrans" 395 "DIS_a109_cruiseMIA" 396 "DIS_a110_brakeMIA" 397 "DIS_a111_badPhaseSensorCalib" 398 "DIS_a112_noPhaseCurrent" 399 "DIS_a113_noFuncHeatsinkSensor" 400 "DIS_a114_noMotorSpeed" 401 "DIS_a115_heatsinkTempImbalance" 402 "DIS_a116_powerConvIrrational" 403 "DIS_a117_diMIA" 404 "DIS_a118_canBusHeavy" 405 "DIS_a119_canBusLight" 406 "DIS_a120_canBusOff" 407 "DIS_a121_motorControlRegulation" 408 "DIS_a122_highStackUsage" 409 "DIS_a123_lossMotorControl" 410 "DIS_a124_cruiseFault" 411 "DIS_a125_noBatteryPower" 412 "DIS_a126_limpMode" 413 "DIS_a127_gracefulPowerOff" 414 "DIS_a128_fpgaVersionMismatch" 415 "DIS_a129_epbNotApplied" 416 "DIS_a130_aebFault" 417 "DIS_a131_highSpeedWearLimit" 418 "DIS_a132_floodSensor" 419 "DIS_a133_capacitorOT" 420 "DIS_a134_wheelSpeedIrrational" 421 "DIS_a135_vehicleHoldFault" 422 "DIS_a136_spiError" 423 "DIS_a137_noCapableDriveUnits" 424 "DIS_a138_frontUnitDisabled" 425 "DIS_a139_rearUnitDisabled" 426 "DIS_a140_systemStateTrans" 427 "DIS_a141_dasMIA" 428 "DIS_a142_highLashAngle" 429 "DIS_a143_mcuLimitActive" 430 "DIS_a144_configMismatch" 431 "DIS_a145_pbrkPanicSkid" 432 "DIS_a146_pbrkPanicEpbFault" 433 "DIS_a147_highTorqueWearLimit" 434 "DIS_a148_overtorqueUsed" 435 "DIS_a149_oilPumpFailure" 436 "DIS_a150_busVD" 437 "DIS_a151_shockTorqueLimiter" 438 "DIS_a152_linError" 439 "DIS_a153_oilPump" 440 "DIS_a154_resolver" 441 "DIS_a155_vcfrontMIA" 442 "DIS_a156_currentObserver" 443 "DIS_a157_rcmMIA" 444 "DIS_a158_ibstMIA" 445 "DIS_a159_cruiseSelfCheck" 446 "DIS_a160_busVoltageAnomaly" 447 "DIS_a161_frontWheelImpactDetected" 448 "DIS_a162_tasMIA" 449 "DIS_a163_driverBrakeApplyCheck" 450 "DIS_u001_brakeShiftReq" 451 "DIS_u002_shiftDenied" 452 "DIS_u003_unparkReq" 453 "DIS_u004_brakeOverride" 454 "DIS_u005_cruiseCancelled" 455 "DIS_u006_driverLeft" 456 "DIS_u007_keyNotAuthenticated" 457 "DIS_u008_proximityDriveDenial" 458 "DIS_u009_regenOffOverride" 459 "DIS_u010_pedalFoul" 460 "DIS_u011_driveRailNotRequested" 461 "DIS_u012_accelPressedInNP" 462 "DIS_u013_bothPedalsPressed" 463 "DIS_u014_notOkToStartDrive" 464 "DIS_u015_crsNotAvailable" 465 "DIS_u016_EBRreleased" 466 "DIS_u017_tireFitmentChanged" 467 "DIS_u018_crsFrontCameraBlind" 468 "DIS_u019_crsFrontRadarBlind" 469 "DIS_u020_crsSeatbeltUnbuckled" 470 "DIS_u021_rearMotorMode" 471 "DIS_u022_frontMotorMode" 472 "DIS_u023_holdReleaseRqrd" 473 "DIS_u024_autoparkCanceled" 474 "DIS_u025_autoparkAborted" 475 "DIS_u026_brakeStand" 476 "DIS_u027_pedalMisapplication" 477 "DIS_u028_crsPathNotClear" 478 "DIS_u029_garageShiftWithPedal" 479 "DIS_u030_crsCamsNotCalibrated" 480 "DIS_u031_sysStartConditionNotMet" 481 "DIS_d001_replaceDriveUnit" 482 "DIS_d002_12vSupplyOV" 483 "DIS_d003_12vSupplyUV" 484 "DIS_d004_overTemp" 485 "DIS_d005_lowFlow" 486 "DIS_d006_proximityLine" 487 "DIS_d007_busUV" 488 "DIS_d008_motorEncoder" 489 "DIS_d009_brakePedal" 490 "DIS_d010_accelPedal" 491 "PM_unknown" 492 "PM_a000_none" 493 "PM_a001_absoluteTorque" 494 "PM_a002_accumulatedTorque" 495 "PM_a003_torqueReversal" 496 "PM_a004_regenTorque" 497 "PM_a005_torqueInNeutral" 498 "PM_a006_inconsistentDIGear" 499 "PM_a007_watchdogReset" 500 "PM_a008_memoryError" 501 "PM_a009_espMIA" 502 "PM_a010_diMIA" 503 "PM_a011_phaseCurrentIrrational" 504 "PM_a012_canData" 505 "PM_a013_canHardware" 506 "PM_a014_accelPedalError" 507 "PM_a015_shifterMIA" 508 "PM_a016_cruiseMIA" 509 "PM_a017_brakeMIA" 510 "PM_a018_encoderIrrational" 511 "PM_a019_statorTempIrrational" 512 "PM_a020_cruiseTorqueExceeded" 513 "PM_a021_cruiseSpeedRegulation" 514 "PM_a022_crsCmdOnStateOff" 515 "PM_a023_crsCmdOffStateOn" 516 "PM_a024_brakeIrrational" 517 "PM_a025_crsOnBrake" 518 "PM_a026_diHeartBeatMIA" 519 "PM_a027_torqueOutOfMap" 520 "PM_a028_torqueCmdError" 521 "PM_a029_limpTorque" 522 "PM_a030_inconsistentAebState" 523 "PM_a031_highStackUsage" 524 "PM_a032_registerConfigError" 525 "PM_a033_selfTest" 526 "PM_a034_trqCrossCheck" 527 "PM_a035_brkMIA" 528 "PM_a036_cpcMIA" 529 "PM_a037_engMIA" 530 "PM_a038_inconsistentTorqueSign" 531 "PM_a039_disMIA" 532 "PM_a040_pmMIA" 533 "PM_a041_dasMIA" 534 "PM_a042_gtwMIA" 535 "PM_a043_inconsistentConfig" 536 "PM_a044_ebrIntervention" 537 "PM_a045_spiError" 538 "PM_a046_inconsVehicleHoldState" 539 "PM_a047_inconsAutoparkState" 540 "PM_a048_stabilityControlInhibit" 541 "PM_a049_stbCtrlInWrongDir" 542 "PM_a050_excessiveStbCtrlTrq" 543 "PM_a051_unintDecelStbCtrl" 544 "PM_a052_stbCtrlDrvrDecelCflct" 545 "PM_a055_resolver" 546 "PM_a061_DIPMVersionMismatch" 547 "PM_a063_debugAlert" 548 "PM_a064_torqueIntervention" 549 "PMS_unknown" 550 "PMS_a000_none" 551 "PMS_a001_absoluteTorque" 552 "PMS_a002_accumulatedTorque" 553 "PMS_a003_torqueReversal" 554 "PMS_a004_regenTorque" 555 "PMS_a005_torqueInNeutral" 556 "PMS_a006_inconsistentDIGear" 557 "PMS_a007_watchdogReset" 558 "PMS_a008_memoryError" 559 "PMS_a009_espMIA" 560 "PMS_a010_diMIA" 561 "PMS_a011_phaseCurrentIrrational" 562 "PMS_a012_canData" 563 "PMS_a013_canHardware" 564 "PMS_a014_accelPedalError" 565 "PMS_a015_shifterMIA" 566 "PMS_a016_cruiseMIA" 567 "PMS_a017_brakeMIA" 568 "PMS_a018_encoderIrrational" 569 "PMS_a019_statorTempIrrational" 570 "PMS_a020_cruiseTorqueExceeded" 571 "PMS_a021_cruiseSpeedRegulation" 572 "PMS_a022_crsCmdOnStateOff" 573 "PMS_a023_crsCmdOffStateOn" 574 "PMS_a024_brakeIrrational" 575 "PMS_a025_crsOnBrake" 576 "PMS_a026_diHeartBeatMIA" 577 "PMS_a027_torqueOutOfMap" 578 "PMS_a028_torqueCmdError" 579 "PMS_a029_limpTorque" 580 "PMS_a030_inconsistentAebState" 581 "PMS_a031_highStackUsage" 582 "PMS_a032_registerConfigError" 583 "PMS_a033_selfTest" 584 "PMS_a034_trqCrossCheck" 585 "PMS_a035_brkMIA" 586 "PMS_a036_cpcMIA" 587 "PMS_a037_engMIA" 588 "PMS_a038_inconsistentTorqueSign" 589 "PMS_a039_disMIA" 590 "PMS_a040_pmMIA" 591 "PMS_a041_dasMIA" 592 "PMS_a042_gtwMIA" 593 "PMS_a043_inconsistentConfig" 594 "PMS_a044_ebrIntervention" 595 "PMS_a045_spiError" 596 "PMS_a046_inconsVehicleHoldState" 597 "PMS_a047_inconsAutoparkState" 598 "PMS_a048_stabilityControlInhibit" 599 "PMS_a049_stbCtrlInWrongDir" 600 "PMS_a050_excessiveStbCtrlTrq" 601 "PMS_a051_unintDecelStbCtrl" 602 "PMS_a052_stbCtrlDrvrDecelCflct" 603 "PMS_a055_resolver" 604 "PMS_a061_DIPMVersionMismatch" 605 "PMS_a063_debugAlert" 606 "PMS_a064_torqueIntervention" 607 "FUBP_HVPreChargeFault" 608 "FUBP_CCSContactorFault" 609 "FUBP_HVILFault" 610 "FUBP_BMSCommsFault" 611 "FUBP_BMSFault" 612 "FUBP_CCSECUFault" 613 "FUBP_PTCTempFault" 614 "FUBP_ChargeProtocolFault" 615 "FUBP_IncompatibleCCSCharger" 616 "FUBP_InletFault" 617 "VERO_State" 618 "VERO_OverTemperature" 619 "VERO_UnderVoltage" 620 "VERO_OverVoltage" 621 "VERO_OverCurrentDischarge" 622 "VERO_OverCurrentCharge" 623 "VERO_UnderTemperature" 624 "VERO_CellImbalance" 625 "vcuCanActuationInvalid" ;
+VAL_ 133 VCU_errorCode0 0 "none" 1 "vcuEthernetInitFail" 2 "vcuStorageInitFail" 3 "vcuCalibReadFail" 4 "vcuCalibDoutInvalid" 5 "vcuCalibPedalInInvalid" 6 "vcuCalibPedalOutInvalid" 7 "vcuCanShifterTimeout" 8 "vcuShiftRequestTimeout" 9 "vcuBrakeswitchInplausible" 10 "vcuCanSocInvalid" 11 "bmsCommError" 12 "bmsCommTimeout" 13 "bmsCellReadError" 14 "bmsCellUnderVoltageError" 15 "bmsCellOverVoltageError" 16 "bmsThermistorConfigError" 17 "bmsThermistorError" 18 "bmsHSTempInvalid" 19 "bmsHSTempOvertemp" 20 "bmsDischargeLimitExceeded" 21 "bmsChargeLimitExceeded" 22 "bmsOrionP0A07" 23 "bmsOrionP0A08" 24 "bmsOrionP0A09" 25 "bmsOrionP0A0A" 26 "bmsOrionP0A0B" 27 "bmsOrionP0A0C" 28 "bmsOrionP0A0E" 29 "bmsOrionP0A10" 30 "bmsOrionP0A1F" 31 "bmsOrionP0A12" 32 "bmsOrionP0A80" 33 "bmsOrionP0AFA" 34 "bmsOrionP0A04" 35 "bmsOrionP0AC0" 36 "bmsOrionP0A0D" 37 "bmsOrionP0A0F" 38 "bmsOrionP0A02" 39 "bmsOrionP0A81" 40 "bmsOrionP0A9C" 41 "bmsOrionU0100" 42 "bmsOrionP0560" 43 "bmsOrionP0AA6" 44 "bmsOrionP0A05" 45 "bmsOrionP0A06" 46 "vcuPTCanRxCommError" 47 "vcuACCCanRxCommError" 48 "vcuAUXCanRxCommError" 49 "vcuPTCanTxCommError" 50 "vcuACCCanTxCommError" 51 "vcuAUXCanTxCommError" 52 "vcuCAN1BusError" 53 "vcuCAN2BusError" 54 "vcuCAN3BusError" 55 "vcuCAN1BusLimitError" 56 "vcuCAN2BusLimitError" 57 "vcuCAN3BusLimitError" 58 "vcuCAN1BusOffError" 59 "vcuCAN2BusOffError" 60 "vcuCAN3BusOffError" 61 "vcuCAN1FramingError" 62 "vcuCAN2FramingError" 63 "vcuCAN3FramingError" 64 "vcuCAN1OverflowError" 65 "vcuCAN2OverflowError" 66 "vcuCAN3OverflowError" 67 "vcuCAN1BusRecovered" 68 "vcuCAN2BusRecovered" 69 "vcuCAN3BusRecovered" 70 "vcuPedalSignalInvalid" 71 "vcuHwPri5VSupplyError" 72 "vcuHwSec5VSupplyError" 73 "vcuPreChargeFailed" 74 "vcuPosContactorWelded" 75 "vcuNegContactorWelded" 76 "vcuWeldCheckCommTimeout" 77 "hvilError" 78 "evseCommsError" 79 "DI_unknown" 80 "DI_a000_none" 81 "DI_a001_hwPhaseAgateDrive" 82 "DI_a002_hwPhaseBgateDrive" 83 "DI_a003_hwPhaseCgateDrive" 84 "DI_a004_hwPhaseApeak" 85 "DI_a005_hwPhaseBpeak" 86 "DI_a006_hwPhaseCpeak" 87 "DI_a007_hwHvilNotPresent" 88 "DI_a008_hwEncoderA" 89 "DI_a009_hwEncoderB" 90 "DI_a010_hwPedalMonitorReset" 91 "DI_a011_swPowerStageNotReady" 92 "DI_a012_accel5VSupply" 93 "DI_a013_powerPcbSensor" 94 "DI_a014_activeDamping" 95 "DI_a015_immobilizer" 96 "DI_a016_safeStateApplied" 97 "DI_a017_hwPedalMonitor" 98 "DI_a018_hw12vSupplyUV" 99 "DI_a019_hwAccelPedalPower" 100 "DI_a020_hwMotorEncoder" 101 "DI_a021_hwBusOV" 102 "DI_a022_hw5vSupplyUV" 103 "DI_a023_carNotParked" 104 "DI_a024_selfTest" 105 "DI_a025_phaseApeak" 106 "DI_a026_phaseBpeak" 107 "DI_a027_phaseCpeak" 108 "DI_a028_phaseArms" 109 "DI_a029_phaseBrms" 110 "DI_a030_phaseCrms" 111 "DI_a031_phaseAcurrentOffset" 112 "DI_a032_phaseBcurrentOffset" 113 "DI_a033_phaseAcurrentSensor" 114 "DI_a034_phaseBcurrentSensor" 115 "DI_a035_phaseCurrentBalance" 116 "DI_a036_busOV" 117 "DI_a037_busUV" 118 "DI_a038_busVsensor" 119 "DI_a039_regenLimited" 120 "DI_a040_disMIA" 121 "DI_a041_hwFloodDetection" 122 "DI_a042_inletSensor" 123 "DI_a043_outletOT" 124 "DI_a044_outletUT" 125 "DI_a045_outletSensor" 126 "DI_a046_statorOT" 127 "DI_a047_statorSensor1" 128 "DI_a048_statorSensor2" 129 "DI_a049_statorSensorDiff" 130 "DI_a050_noStatorSensor" 131 "DI_a051_batteryOvercurrent" 132 "DI_a052_rotorBrazeFail" 133 "DI_a053_externalAlert" 134 "DI_a054_driveInverterOT" 135 "DI_a055_trqCrossCheck" 136 "DI_a056_ambientOT" 137 "DI_a057_ambientUT" 138 "DI_a058_ambientSensor" 139 "DI_a059_heatsinkOT" 140 "DI_a060_heatsinkUT" 141 "DI_a061_heatsinkSensor" 142 "DI_a062_systemLimpMode" 143 "DI_a063_systemGracefulPowerOff" 144 "DI_a064_torqueIntervention" 145 "DI_a065_brkMIA" 146 "DI_a066_cpcMIA" 147 "DI_a067_engMIA" 148 "DI_a068_stwAngleMIA" 149 "DI_a069_securityControlMIA" 150 "DI_a070_12vSupplySensor" 151 "DI_a071_busDisconnected" 152 "DI_a072_gateDriveFaultCounter" 153 "DI_a073_motorSpeed" 154 "DI_a074_motorEncoder" 155 "DI_a075_motorSpeedMismatch" 156 "DI_a076_12vSupplyOV" 157 "DI_a077_12vSupplyUV" 158 "DI_a078_adcRefLow" 159 "DI_a079_adcRefHigh" 160 "DI_a080_accelSynch" 161 "DI_a081_accelTrack1" 162 "DI_a082_accelTrack2" 163 "DI_a083_brakePedalSensor" 164 "DI_a084_batteryCurrentEstimate" 165 "DI_a085_proximityInEnable" 166 "DI_a086_hvilNotPresent" 167 "DI_a087_gtwMIA" 168 "DI_a088_mcuMIA" 169 "DI_a089_shifterMIA" 170 "DI_a090_pmMIA" 171 "DI_a091_espMIA" 172 "DI_a092_bmsMIA" 173 "DI_a093_canHardware" 174 "DI_a094_canData" 175 "DI_a095_canOverrun" 176 "DI_a096_memoryError" 177 "DI_a097_eepromError" 178 "DI_a098_intTimeTooLong" 179 "DI_a099_threadOverrun" 180 "DI_a100_assertion" 181 "DI_a101_cruiseInputInvalid" 182 "DI_a102_shiftInputInvalid" 183 "DI_a103_lowFlow" 184 "DI_a104_proximityIrrational" 185 "DI_a105_chgMIA" 186 "DI_a106_absMIA" 187 "DI_a107_fpgaError" 188 "DI_a108_stateTrans" 189 "DI_a109_cruiseMIA" 190 "DI_a110_brakeMIA" 191 "DI_a111_badPhaseSensorCalib" 192 "DI_a112_noPhaseCurrent" 193 "DI_a113_noFuncHeatsinkSensor" 194 "DI_a114_noMotorSpeed" 195 "DI_a115_heatsinkTempImbalance" 196 "DI_a116_powerConvIrrational" 197 "DI_a117_diMIA" 198 "DI_a118_canBusHeavy" 199 "DI_a119_canBusLight" 200 "DI_a120_canBusOff" 201 "DI_a121_motorControlRegulation" 202 "DI_a122_highStackUsage" 203 "DI_a123_lossMotorControl" 204 "DI_a124_cruiseFault" 205 "DI_a125_noBatteryPower" 206 "DI_a126_limpMode" 207 "DI_a127_gracefulPowerOff" 208 "DI_a128_fpgaVersionMismatch" 209 "DI_a129_epbNotApplied" 210 "DI_a130_aebFault" 211 "DI_a131_highSpeedWearLimit" 212 "DI_a132_floodSensor" 213 "DI_a133_capacitorOT" 214 "DI_a134_wheelSpeedIrrational" 215 "DI_a135_vehicleHoldFault" 216 "DI_a136_spiError" 217 "DI_a137_noCapableDriveUnits" 218 "DI_a138_frontUnitDisabled" 219 "DI_a139_rearUnitDisabled" 220 "DI_a140_systemStateTrans" 221 "DI_a141_dasMIA" 222 "DI_a142_highLashAngle" 223 "DI_a143_mcuLimitActive" 224 "DI_a144_configMismatch" 225 "DI_a145_pbrkPanicSkid" 226 "DI_a146_pbrkPanicEpbFault" 227 "DI_a147_highTorqueWearLimit" 228 "DI_a148_overtorqueUsed" 229 "DI_a149_oilPumpFailure" 230 "DI_a150_busVD" 231 "DI_a151_shockTorqueLimiter" 232 "DI_a152_linError" 233 "DI_a153_oilPump" 234 "DI_a154_resolver" 235 "DI_a155_vcfrontMIA" 236 "DI_a156_currentObserver" 237 "DI_a157_rcmMIA" 238 "DI_a158_ibstMIA" 239 "DI_a159_cruiseSelfCheck" 240 "DI_a160_busVoltageAnomaly" 241 "DI_a161_frontWheelImpactDetected" 242 "DI_a162_tasMIA" 243 "DI_a163_driverBrakeApplyCheck" 244 "DI_u001_brakeShiftReq" 245 "DI_u002_shiftDenied" 246 "DI_u003_unparkReq" 247 "DI_u004_brakeOverride" 248 "DI_u005_cruiseCancelled" 249 "DI_u006_driverLeft" 250 "DI_u007_keyNotAuthenticated" 251 "DI_u008_proximityDriveDenial" 252 "DI_u009_regenOffOverride" 253 "DI_u010_pedalFoul" 254 "DI_u011_driveRailNotRequested" 255 "DI_u012_accelPressedInNP" 256 "DI_u013_bothPedalsPressed" 257 "DI_u014_notOkToStartDrive" 258 "DI_u015_crsNotAvailable" 259 "DI_u016_EBRreleased" 260 "DI_u017_tireFitmentChanged" 261 "DI_u018_crsFrontCameraBlind" 262 "DI_u019_crsFrontRadarBlind" 263 "DI_u020_crsSeatbeltUnbuckled" 264 "DI_u021_rearMotorMode" 265 "DI_u022_frontMotorMode" 266 "DI_u023_holdReleaseRqrd" 267 "DI_u024_autoparkCanceled" 268 "DI_u025_autoparkAborted" 269 "DI_u026_brakeStand" 270 "DI_u027_pedalMisapplication" 271 "DI_u028_crsPathNotClear" 272 "DI_u029_garageShiftWithPedal" 273 "DI_u030_crsCamsNotCalibrated" 274 "DI_u031_sysStartConditionNotMet" 275 "DI_d001_replaceDriveUnit" 276 "DI_d002_12vSupplyOV" 277 "DI_d003_12vSupplyUV" 278 "DI_d004_overTemp" 279 "DI_d005_lowFlow" 280 "DI_d006_proximityLine" 281 "DI_d007_busUV" 282 "DI_d008_motorEncoder" 283 "DI_d009_brakePedal" 284 "DI_d010_accelPedal" 285 "DIS_unknown" 286 "DIS_a000_none" 287 "DIS_a001_hwPhaseAgateDrive" 288 "DIS_a002_hwPhaseBgateDrive" 289 "DIS_a003_hwPhaseCgateDrive" 290 "DIS_a004_hwPhaseApeak" 291 "DIS_a005_hwPhaseBpeak" 292 "DIS_a006_hwPhaseCpeak" 293 "DIS_a007_hwHvilNotPresent" 294 "DIS_a008_hwEncoderA" 295 "DIS_a009_hwEncoderB" 296 "DIS_a010_hwPedalMonitorReset" 297 "DIS_a011_swPowerStageNotReady" 298 "DIS_a012_accel5VSupply" 299 "DIS_a013_powerPcbSensor" 300 "DIS_a014_activeDamping" 301 "DIS_a015_immobilizer" 302 "DIS_a016_safeStateApplied" 303 "DIS_a017_hwPedalMonitor" 304 "DIS_a018_hw12vSupplyUV" 305 "DIS_a019_hwAccelPedalPower" 306 "DIS_a020_hwMotorEncoder" 307 "DIS_a021_hwBusOV" 308 "DIS_a022_hw5vSupplyUV" 309 "DIS_a023_carNotParked" 310 "DIS_a024_selfTest" 311 "DIS_a025_phaseApeak" 312 "DIS_a026_phaseBpeak" 313 "DIS_a027_phaseCpeak" 314 "DIS_a028_phaseArms" 315 "DIS_a029_phaseBrms" 316 "DIS_a030_phaseCrms" 317 "DIS_a031_phaseAcurrentOffset" 318 "DIS_a032_phaseBcurrentOffset" 319 "DIS_a033_phaseAcurrentSensor" 320 "DIS_a034_phaseBcurrentSensor" 321 "DIS_a035_phaseCurrentBalance" 322 "DIS_a036_busOV" 323 "DIS_a037_busUV" 324 "DIS_a038_busVsensor" 325 "DIS_a039_regenLimited" 326 "DIS_a040_disMIA" 327 "DIS_a041_hwFloodDetection" 328 "DIS_a042_inletSensor" 329 "DIS_a043_outletOT" 330 "DIS_a044_outletUT" 331 "DIS_a045_outletSensor" 332 "DIS_a046_statorOT" 333 "DIS_a047_statorSensor1" 334 "DIS_a048_statorSensor2" 335 "DIS_a049_statorSensorDiff" 336 "DIS_a050_noStatorSensor" 337 "DIS_a051_batteryOvercurrent" 338 "DIS_a052_rotorBrazeFail" 339 "DIS_a053_externalAlert" 340 "DIS_a054_driveInverterOT" 341 "DIS_a055_trqCrossCheck" 342 "DIS_a056_ambientOT" 343 "DIS_a057_ambientUT" 344 "DIS_a058_ambientSensor" 345 "DIS_a059_heatsinkOT" 346 "DIS_a060_heatsinkUT" 347 "DIS_a061_heatsinkSensor" 348 "DIS_a062_systemLimpMode" 349 "DIS_a063_systemGracefulPowerOff" 350 "DIS_a064_torqueIntervention" 351 "DIS_a065_brkMIA" 352 "DIS_a066_cpcMIA" 353 "DIS_a067_engMIA" 354 "DIS_a068_stwAngleMIA" 355 "DIS_a069_securityControlMIA" 356 "DIS_a070_12vSupplySensor" 357 "DIS_a071_busDisconnected" 358 "DIS_a072_gateDriveFaultCounter" 359 "DIS_a073_motorSpeed" 360 "DIS_a074_motorEncoder" 361 "DIS_a075_motorSpeedMismatch" 362 "DIS_a076_12vSupplyOV" 363 "DIS_a077_12vSupplyUV" 364 "DIS_a078_adcRefLow" 365 "DIS_a079_adcRefHigh" 366 "DIS_a080_accelSynch" 367 "DIS_a081_accelTrack1" 368 "DIS_a082_accelTrack2" 369 "DIS_a083_brakePedalSensor" 370 "DIS_a084_batteryCurrentEstimate" 371 "DIS_a085_proximityInEnable" 372 "DIS_a086_hvilNotPresent" 373 "DIS_a087_gtwMIA" 374 "DIS_a088_mcuMIA" 375 "DIS_a089_shifterMIA" 376 "DIS_a090_pmMIA" 377 "DIS_a091_espMIA" 378 "DIS_a092_bmsMIA" 379 "DIS_a093_canHardware" 380 "DIS_a094_canData" 381 "DIS_a095_canOverrun" 382 "DIS_a096_memoryError" 383 "DIS_a097_eepromError" 384 "DIS_a098_intTimeTooLong" 385 "DIS_a099_threadOverrun" 386 "DIS_a100_assertion" 387 "DIS_a101_cruiseInputInvalid" 388 "DIS_a102_shiftInputInvalid" 389 "DIS_a103_lowFlow" 390 "DIS_a104_proximityIrrational" 391 "DIS_a105_chgMIA" 392 "DIS_a106_absMIA" 393 "DIS_a107_fpgaError" 394 "DIS_a108_stateTrans" 395 "DIS_a109_cruiseMIA" 396 "DIS_a110_brakeMIA" 397 "DIS_a111_badPhaseSensorCalib" 398 "DIS_a112_noPhaseCurrent" 399 "DIS_a113_noFuncHeatsinkSensor" 400 "DIS_a114_noMotorSpeed" 401 "DIS_a115_heatsinkTempImbalance" 402 "DIS_a116_powerConvIrrational" 403 "DIS_a117_diMIA" 404 "DIS_a118_canBusHeavy" 405 "DIS_a119_canBusLight" 406 "DIS_a120_canBusOff" 407 "DIS_a121_motorControlRegulation" 408 "DIS_a122_highStackUsage" 409 "DIS_a123_lossMotorControl" 410 "DIS_a124_cruiseFault" 411 "DIS_a125_noBatteryPower" 412 "DIS_a126_limpMode" 413 "DIS_a127_gracefulPowerOff" 414 "DIS_a128_fpgaVersionMismatch" 415 "DIS_a129_epbNotApplied" 416 "DIS_a130_aebFault" 417 "DIS_a131_highSpeedWearLimit" 418 "DIS_a132_floodSensor" 419 "DIS_a133_capacitorOT" 420 "DIS_a134_wheelSpeedIrrational" 421 "DIS_a135_vehicleHoldFault" 422 "DIS_a136_spiError" 423 "DIS_a137_noCapableDriveUnits" 424 "DIS_a138_frontUnitDisabled" 425 "DIS_a139_rearUnitDisabled" 426 "DIS_a140_systemStateTrans" 427 "DIS_a141_dasMIA" 428 "DIS_a142_highLashAngle" 429 "DIS_a143_mcuLimitActive" 430 "DIS_a144_configMismatch" 431 "DIS_a145_pbrkPanicSkid" 432 "DIS_a146_pbrkPanicEpbFault" 433 "DIS_a147_highTorqueWearLimit" 434 "DIS_a148_overtorqueUsed" 435 "DIS_a149_oilPumpFailure" 436 "DIS_a150_busVD" 437 "DIS_a151_shockTorqueLimiter" 438 "DIS_a152_linError" 439 "DIS_a153_oilPump" 440 "DIS_a154_resolver" 441 "DIS_a155_vcfrontMIA" 442 "DIS_a156_currentObserver" 443 "DIS_a157_rcmMIA" 444 "DIS_a158_ibstMIA" 445 "DIS_a159_cruiseSelfCheck" 446 "DIS_a160_busVoltageAnomaly" 447 "DIS_a161_frontWheelImpactDetected" 448 "DIS_a162_tasMIA" 449 "DIS_a163_driverBrakeApplyCheck" 450 "DIS_u001_brakeShiftReq" 451 "DIS_u002_shiftDenied" 452 "DIS_u003_unparkReq" 453 "DIS_u004_brakeOverride" 454 "DIS_u005_cruiseCancelled" 455 "DIS_u006_driverLeft" 456 "DIS_u007_keyNotAuthenticated" 457 "DIS_u008_proximityDriveDenial" 458 "DIS_u009_regenOffOverride" 459 "DIS_u010_pedalFoul" 460 "DIS_u011_driveRailNotRequested" 461 "DIS_u012_accelPressedInNP" 462 "DIS_u013_bothPedalsPressed" 463 "DIS_u014_notOkToStartDrive" 464 "DIS_u015_crsNotAvailable" 465 "DIS_u016_EBRreleased" 466 "DIS_u017_tireFitmentChanged" 467 "DIS_u018_crsFrontCameraBlind" 468 "DIS_u019_crsFrontRadarBlind" 469 "DIS_u020_crsSeatbeltUnbuckled" 470 "DIS_u021_rearMotorMode" 471 "DIS_u022_frontMotorMode" 472 "DIS_u023_holdReleaseRqrd" 473 "DIS_u024_autoparkCanceled" 474 "DIS_u025_autoparkAborted" 475 "DIS_u026_brakeStand" 476 "DIS_u027_pedalMisapplication" 477 "DIS_u028_crsPathNotClear" 478 "DIS_u029_garageShiftWithPedal" 479 "DIS_u030_crsCamsNotCalibrated" 480 "DIS_u031_sysStartConditionNotMet" 481 "DIS_d001_replaceDriveUnit" 482 "DIS_d002_12vSupplyOV" 483 "DIS_d003_12vSupplyUV" 484 "DIS_d004_overTemp" 485 "DIS_d005_lowFlow" 486 "DIS_d006_proximityLine" 487 "DIS_d007_busUV" 488 "DIS_d008_motorEncoder" 489 "DIS_d009_brakePedal" 490 "DIS_d010_accelPedal" 491 "PM_unknown" 492 "PM_a000_none" 493 "PM_a001_absoluteTorque" 494 "PM_a002_accumulatedTorque" 495 "PM_a003_torqueReversal" 496 "PM_a004_regenTorque" 497 "PM_a005_torqueInNeutral" 498 "PM_a006_inconsistentDIGear" 499 "PM_a007_watchdogReset" 500 "PM_a008_memoryError" 501 "PM_a009_espMIA" 502 "PM_a010_diMIA" 503 "PM_a011_phaseCurrentIrrational" 504 "PM_a012_canData" 505 "PM_a013_canHardware" 506 "PM_a014_accelPedalError" 507 "PM_a015_shifterMIA" 508 "PM_a016_cruiseMIA" 509 "PM_a017_brakeMIA" 510 "PM_a018_encoderIrrational" 511 "PM_a019_statorTempIrrational" 512 "PM_a020_cruiseTorqueExceeded" 513 "PM_a021_cruiseSpeedRegulation" 514 "PM_a022_crsCmdOnStateOff" 515 "PM_a023_crsCmdOffStateOn" 516 "PM_a024_brakeIrrational" 517 "PM_a025_crsOnBrake" 518 "PM_a026_diHeartBeatMIA" 519 "PM_a027_torqueOutOfMap" 520 "PM_a028_torqueCmdError" 521 "PM_a029_limpTorque" 522 "PM_a030_inconsistentAebState" 523 "PM_a031_highStackUsage" 524 "PM_a032_registerConfigError" 525 "PM_a033_selfTest" 526 "PM_a034_trqCrossCheck" 527 "PM_a035_brkMIA" 528 "PM_a036_cpcMIA" 529 "PM_a037_engMIA" 530 "PM_a038_inconsistentTorqueSign" 531 "PM_a039_disMIA" 532 "PM_a040_pmMIA" 533 "PM_a041_dasMIA" 534 "PM_a042_gtwMIA" 535 "PM_a043_inconsistentConfig" 536 "PM_a044_ebrIntervention" 537 "PM_a045_spiError" 538 "PM_a046_inconsVehicleHoldState" 539 "PM_a047_inconsAutoparkState" 540 "PM_a048_stabilityControlInhibit" 541 "PM_a049_stbCtrlInWrongDir" 542 "PM_a050_excessiveStbCtrlTrq" 543 "PM_a051_unintDecelStbCtrl" 544 "PM_a052_stbCtrlDrvrDecelCflct" 545 "PM_a055_resolver" 546 "PM_a061_DIPMVersionMismatch" 547 "PM_a063_debugAlert" 548 "PM_a064_torqueIntervention" 549 "PMS_unknown" 550 "PMS_a000_none" 551 "PMS_a001_absoluteTorque" 552 "PMS_a002_accumulatedTorque" 553 "PMS_a003_torqueReversal" 554 "PMS_a004_regenTorque" 555 "PMS_a005_torqueInNeutral" 556 "PMS_a006_inconsistentDIGear" 557 "PMS_a007_watchdogReset" 558 "PMS_a008_memoryError" 559 "PMS_a009_espMIA" 560 "PMS_a010_diMIA" 561 "PMS_a011_phaseCurrentIrrational" 562 "PMS_a012_canData" 563 "PMS_a013_canHardware" 564 "PMS_a014_accelPedalError" 565 "PMS_a015_shifterMIA" 566 "PMS_a016_cruiseMIA" 567 "PMS_a017_brakeMIA" 568 "PMS_a018_encoderIrrational" 569 "PMS_a019_statorTempIrrational" 570 "PMS_a020_cruiseTorqueExceeded" 571 "PMS_a021_cruiseSpeedRegulation" 572 "PMS_a022_crsCmdOnStateOff" 573 "PMS_a023_crsCmdOffStateOn" 574 "PMS_a024_brakeIrrational" 575 "PMS_a025_crsOnBrake" 576 "PMS_a026_diHeartBeatMIA" 577 "PMS_a027_torqueOutOfMap" 578 "PMS_a028_torqueCmdError" 579 "PMS_a029_limpTorque" 580 "PMS_a030_inconsistentAebState" 581 "PMS_a031_highStackUsage" 582 "PMS_a032_registerConfigError" 583 "PMS_a033_selfTest" 584 "PMS_a034_trqCrossCheck" 585 "PMS_a035_brkMIA" 586 "PMS_a036_cpcMIA" 587 "PMS_a037_engMIA" 588 "PMS_a038_inconsistentTorqueSign" 589 "PMS_a039_disMIA" 590 "PMS_a040_pmMIA" 591 "PMS_a041_dasMIA" 592 "PMS_a042_gtwMIA" 593 "PMS_a043_inconsistentConfig" 594 "PMS_a044_ebrIntervention" 595 "PMS_a045_spiError" 596 "PMS_a046_inconsVehicleHoldState" 597 "PMS_a047_inconsAutoparkState" 598 "PMS_a048_stabilityControlInhibit" 599 "PMS_a049_stbCtrlInWrongDir" 600 "PMS_a050_excessiveStbCtrlTrq" 601 "PMS_a051_unintDecelStbCtrl" 602 "PMS_a052_stbCtrlDrvrDecelCflct" 603 "PMS_a055_resolver" 604 "PMS_a061_DIPMVersionMismatch" 605 "PMS_a063_debugAlert" 606 "PMS_a064_torqueIntervention" 607 "FUBP_HVPreChargeFault" 608 "FUBP_CCSContactorFault" 609 "FUBP_HVILFault" 610 "FUBP_BMSCommsFault" 611 "FUBP_BMSFault" 612 "FUBP_CCSECUFault" 613 "FUBP_PTCTempFault" 614 "FUBP_ChargeProtocolFault" 615 "FUBP_IncompatibleCCSCharger" 616 "FUBP_InletFault" 617 "VERO_State" 618 "VERO_OverTemperature" 619 "VERO_UnderVoltage" 620 "VERO_OverVoltage" 621 "VERO_OverCurrentDischarge" 622 "VERO_OverCurrentCharge" 623 "VERO_UnderTemperature" 624 "VERO_CellImbalance" 625 "vcuCanActuationInvalid" ;
+VAL_ 133 VCU_errorCode1 0 "none" 1 "vcuEthernetInitFail" 2 "vcuStorageInitFail" 3 "vcuCalibReadFail" 4 "vcuCalibDoutInvalid" 5 "vcuCalibPedalInInvalid" 6 "vcuCalibPedalOutInvalid" 7 "vcuCanShifterTimeout" 8 "vcuShiftRequestTimeout" 9 "vcuBrakeswitchInplausible" 10 "vcuCanSocInvalid" 11 "bmsCommError" 12 "bmsCommTimeout" 13 "bmsCellReadError" 14 "bmsCellUnderVoltageError" 15 "bmsCellOverVoltageError" 16 "bmsThermistorConfigError" 17 "bmsThermistorError" 18 "bmsHSTempInvalid" 19 "bmsHSTempOvertemp" 20 "bmsDischargeLimitExceeded" 21 "bmsChargeLimitExceeded" 22 "bmsOrionP0A07" 23 "bmsOrionP0A08" 24 "bmsOrionP0A09" 25 "bmsOrionP0A0A" 26 "bmsOrionP0A0B" 27 "bmsOrionP0A0C" 28 "bmsOrionP0A0E" 29 "bmsOrionP0A10" 30 "bmsOrionP0A1F" 31 "bmsOrionP0A12" 32 "bmsOrionP0A80" 33 "bmsOrionP0AFA" 34 "bmsOrionP0A04" 35 "bmsOrionP0AC0" 36 "bmsOrionP0A0D" 37 "bmsOrionP0A0F" 38 "bmsOrionP0A02" 39 "bmsOrionP0A81" 40 "bmsOrionP0A9C" 41 "bmsOrionU0100" 42 "bmsOrionP0560" 43 "bmsOrionP0AA6" 44 "bmsOrionP0A05" 45 "bmsOrionP0A06" 46 "vcuPTCanRxCommError" 47 "vcuACCCanRxCommError" 48 "vcuAUXCanRxCommError" 49 "vcuPTCanTxCommError" 50 "vcuACCCanTxCommError" 51 "vcuAUXCanTxCommError" 52 "vcuCAN1BusError" 53 "vcuCAN2BusError" 54 "vcuCAN3BusError" 55 "vcuCAN1BusLimitError" 56 "vcuCAN2BusLimitError" 57 "vcuCAN3BusLimitError" 58 "vcuCAN1BusOffError" 59 "vcuCAN2BusOffError" 60 "vcuCAN3BusOffError" 61 "vcuCAN1FramingError" 62 "vcuCAN2FramingError" 63 "vcuCAN3FramingError" 64 "vcuCAN1OverflowError" 65 "vcuCAN2OverflowError" 66 "vcuCAN3OverflowError" 67 "vcuCAN1BusRecovered" 68 "vcuCAN2BusRecovered" 69 "vcuCAN3BusRecovered" 70 "vcuPedalSignalInvalid" 71 "vcuHwPri5VSupplyError" 72 "vcuHwSec5VSupplyError" 73 "vcuPreChargeFailed" 74 "vcuPosContactorWelded" 75 "vcuNegContactorWelded" 76 "vcuWeldCheckCommTimeout" 77 "hvilError" 78 "evseCommsError" 79 "DI_unknown" 80 "DI_a000_none" 81 "DI_a001_hwPhaseAgateDrive" 82 "DI_a002_hwPhaseBgateDrive" 83 "DI_a003_hwPhaseCgateDrive" 84 "DI_a004_hwPhaseApeak" 85 "DI_a005_hwPhaseBpeak" 86 "DI_a006_hwPhaseCpeak" 87 "DI_a007_hwHvilNotPresent" 88 "DI_a008_hwEncoderA" 89 "DI_a009_hwEncoderB" 90 "DI_a010_hwPedalMonitorReset" 91 "DI_a011_swPowerStageNotReady" 92 "DI_a012_accel5VSupply" 93 "DI_a013_powerPcbSensor" 94 "DI_a014_activeDamping" 95 "DI_a015_immobilizer" 96 "DI_a016_safeStateApplied" 97 "DI_a017_hwPedalMonitor" 98 "DI_a018_hw12vSupplyUV" 99 "DI_a019_hwAccelPedalPower" 100 "DI_a020_hwMotorEncoder" 101 "DI_a021_hwBusOV" 102 "DI_a022_hw5vSupplyUV" 103 "DI_a023_carNotParked" 104 "DI_a024_selfTest" 105 "DI_a025_phaseApeak" 106 "DI_a026_phaseBpeak" 107 "DI_a027_phaseCpeak" 108 "DI_a028_phaseArms" 109 "DI_a029_phaseBrms" 110 "DI_a030_phaseCrms" 111 "DI_a031_phaseAcurrentOffset" 112 "DI_a032_phaseBcurrentOffset" 113 "DI_a033_phaseAcurrentSensor" 114 "DI_a034_phaseBcurrentSensor" 115 "DI_a035_phaseCurrentBalance" 116 "DI_a036_busOV" 117 "DI_a037_busUV" 118 "DI_a038_busVsensor" 119 "DI_a039_regenLimited" 120 "DI_a040_disMIA" 121 "DI_a041_hwFloodDetection" 122 "DI_a042_inletSensor" 123 "DI_a043_outletOT" 124 "DI_a044_outletUT" 125 "DI_a045_outletSensor" 126 "DI_a046_statorOT" 127 "DI_a047_statorSensor1" 128 "DI_a048_statorSensor2" 129 "DI_a049_statorSensorDiff" 130 "DI_a050_noStatorSensor" 131 "DI_a051_batteryOvercurrent" 132 "DI_a052_rotorBrazeFail" 133 "DI_a053_externalAlert" 134 "DI_a054_driveInverterOT" 135 "DI_a055_trqCrossCheck" 136 "DI_a056_ambientOT" 137 "DI_a057_ambientUT" 138 "DI_a058_ambientSensor" 139 "DI_a059_heatsinkOT" 140 "DI_a060_heatsinkUT" 141 "DI_a061_heatsinkSensor" 142 "DI_a062_systemLimpMode" 143 "DI_a063_systemGracefulPowerOff" 144 "DI_a064_torqueIntervention" 145 "DI_a065_brkMIA" 146 "DI_a066_cpcMIA" 147 "DI_a067_engMIA" 148 "DI_a068_stwAngleMIA" 149 "DI_a069_securityControlMIA" 150 "DI_a070_12vSupplySensor" 151 "DI_a071_busDisconnected" 152 "DI_a072_gateDriveFaultCounter" 153 "DI_a073_motorSpeed" 154 "DI_a074_motorEncoder" 155 "DI_a075_motorSpeedMismatch" 156 "DI_a076_12vSupplyOV" 157 "DI_a077_12vSupplyUV" 158 "DI_a078_adcRefLow" 159 "DI_a079_adcRefHigh" 160 "DI_a080_accelSynch" 161 "DI_a081_accelTrack1" 162 "DI_a082_accelTrack2" 163 "DI_a083_brakePedalSensor" 164 "DI_a084_batteryCurrentEstimate" 165 "DI_a085_proximityInEnable" 166 "DI_a086_hvilNotPresent" 167 "DI_a087_gtwMIA" 168 "DI_a088_mcuMIA" 169 "DI_a089_shifterMIA" 170 "DI_a090_pmMIA" 171 "DI_a091_espMIA" 172 "DI_a092_bmsMIA" 173 "DI_a093_canHardware" 174 "DI_a094_canData" 175 "DI_a095_canOverrun" 176 "DI_a096_memoryError" 177 "DI_a097_eepromError" 178 "DI_a098_intTimeTooLong" 179 "DI_a099_threadOverrun" 180 "DI_a100_assertion" 181 "DI_a101_cruiseInputInvalid" 182 "DI_a102_shiftInputInvalid" 183 "DI_a103_lowFlow" 184 "DI_a104_proximityIrrational" 185 "DI_a105_chgMIA" 186 "DI_a106_absMIA" 187 "DI_a107_fpgaError" 188 "DI_a108_stateTrans" 189 "DI_a109_cruiseMIA" 190 "DI_a110_brakeMIA" 191 "DI_a111_badPhaseSensorCalib" 192 "DI_a112_noPhaseCurrent" 193 "DI_a113_noFuncHeatsinkSensor" 194 "DI_a114_noMotorSpeed" 195 "DI_a115_heatsinkTempImbalance" 196 "DI_a116_powerConvIrrational" 197 "DI_a117_diMIA" 198 "DI_a118_canBusHeavy" 199 "DI_a119_canBusLight" 200 "DI_a120_canBusOff" 201 "DI_a121_motorControlRegulation" 202 "DI_a122_highStackUsage" 203 "DI_a123_lossMotorControl" 204 "DI_a124_cruiseFault" 205 "DI_a125_noBatteryPower" 206 "DI_a126_limpMode" 207 "DI_a127_gracefulPowerOff" 208 "DI_a128_fpgaVersionMismatch" 209 "DI_a129_epbNotApplied" 210 "DI_a130_aebFault" 211 "DI_a131_highSpeedWearLimit" 212 "DI_a132_floodSensor" 213 "DI_a133_capacitorOT" 214 "DI_a134_wheelSpeedIrrational" 215 "DI_a135_vehicleHoldFault" 216 "DI_a136_spiError" 217 "DI_a137_noCapableDriveUnits" 218 "DI_a138_frontUnitDisabled" 219 "DI_a139_rearUnitDisabled" 220 "DI_a140_systemStateTrans" 221 "DI_a141_dasMIA" 222 "DI_a142_highLashAngle" 223 "DI_a143_mcuLimitActive" 224 "DI_a144_configMismatch" 225 "DI_a145_pbrkPanicSkid" 226 "DI_a146_pbrkPanicEpbFault" 227 "DI_a147_highTorqueWearLimit" 228 "DI_a148_overtorqueUsed" 229 "DI_a149_oilPumpFailure" 230 "DI_a150_busVD" 231 "DI_a151_shockTorqueLimiter" 232 "DI_a152_linError" 233 "DI_a153_oilPump" 234 "DI_a154_resolver" 235 "DI_a155_vcfrontMIA" 236 "DI_a156_currentObserver" 237 "DI_a157_rcmMIA" 238 "DI_a158_ibstMIA" 239 "DI_a159_cruiseSelfCheck" 240 "DI_a160_busVoltageAnomaly" 241 "DI_a161_frontWheelImpactDetected" 242 "DI_a162_tasMIA" 243 "DI_a163_driverBrakeApplyCheck" 244 "DI_u001_brakeShiftReq" 245 "DI_u002_shiftDenied" 246 "DI_u003_unparkReq" 247 "DI_u004_brakeOverride" 248 "DI_u005_cruiseCancelled" 249 "DI_u006_driverLeft" 250 "DI_u007_keyNotAuthenticated" 251 "DI_u008_proximityDriveDenial" 252 "DI_u009_regenOffOverride" 253 "DI_u010_pedalFoul" 254 "DI_u011_driveRailNotRequested" 255 "DI_u012_accelPressedInNP" 256 "DI_u013_bothPedalsPressed" 257 "DI_u014_notOkToStartDrive" 258 "DI_u015_crsNotAvailable" 259 "DI_u016_EBRreleased" 260 "DI_u017_tireFitmentChanged" 261 "DI_u018_crsFrontCameraBlind" 262 "DI_u019_crsFrontRadarBlind" 263 "DI_u020_crsSeatbeltUnbuckled" 264 "DI_u021_rearMotorMode" 265 "DI_u022_frontMotorMode" 266 "DI_u023_holdReleaseRqrd" 267 "DI_u024_autoparkCanceled" 268 "DI_u025_autoparkAborted" 269 "DI_u026_brakeStand" 270 "DI_u027_pedalMisapplication" 271 "DI_u028_crsPathNotClear" 272 "DI_u029_garageShiftWithPedal" 273 "DI_u030_crsCamsNotCalibrated" 274 "DI_u031_sysStartConditionNotMet" 275 "DI_d001_replaceDriveUnit" 276 "DI_d002_12vSupplyOV" 277 "DI_d003_12vSupplyUV" 278 "DI_d004_overTemp" 279 "DI_d005_lowFlow" 280 "DI_d006_proximityLine" 281 "DI_d007_busUV" 282 "DI_d008_motorEncoder" 283 "DI_d009_brakePedal" 284 "DI_d010_accelPedal" 285 "DIS_unknown" 286 "DIS_a000_none" 287 "DIS_a001_hwPhaseAgateDrive" 288 "DIS_a002_hwPhaseBgateDrive" 289 "DIS_a003_hwPhaseCgateDrive" 290 "DIS_a004_hwPhaseApeak" 291 "DIS_a005_hwPhaseBpeak" 292 "DIS_a006_hwPhaseCpeak" 293 "DIS_a007_hwHvilNotPresent" 294 "DIS_a008_hwEncoderA" 295 "DIS_a009_hwEncoderB" 296 "DIS_a010_hwPedalMonitorReset" 297 "DIS_a011_swPowerStageNotReady" 298 "DIS_a012_accel5VSupply" 299 "DIS_a013_powerPcbSensor" 300 "DIS_a014_activeDamping" 301 "DIS_a015_immobilizer" 302 "DIS_a016_safeStateApplied" 303 "DIS_a017_hwPedalMonitor" 304 "DIS_a018_hw12vSupplyUV" 305 "DIS_a019_hwAccelPedalPower" 306 "DIS_a020_hwMotorEncoder" 307 "DIS_a021_hwBusOV" 308 "DIS_a022_hw5vSupplyUV" 309 "DIS_a023_carNotParked" 310 "DIS_a024_selfTest" 311 "DIS_a025_phaseApeak" 312 "DIS_a026_phaseBpeak" 313 "DIS_a027_phaseCpeak" 314 "DIS_a028_phaseArms" 315 "DIS_a029_phaseBrms" 316 "DIS_a030_phaseCrms" 317 "DIS_a031_phaseAcurrentOffset" 318 "DIS_a032_phaseBcurrentOffset" 319 "DIS_a033_phaseAcurrentSensor" 320 "DIS_a034_phaseBcurrentSensor" 321 "DIS_a035_phaseCurrentBalance" 322 "DIS_a036_busOV" 323 "DIS_a037_busUV" 324 "DIS_a038_busVsensor" 325 "DIS_a039_regenLimited" 326 "DIS_a040_disMIA" 327 "DIS_a041_hwFloodDetection" 328 "DIS_a042_inletSensor" 329 "DIS_a043_outletOT" 330 "DIS_a044_outletUT" 331 "DIS_a045_outletSensor" 332 "DIS_a046_statorOT" 333 "DIS_a047_statorSensor1" 334 "DIS_a048_statorSensor2" 335 "DIS_a049_statorSensorDiff" 336 "DIS_a050_noStatorSensor" 337 "DIS_a051_batteryOvercurrent" 338 "DIS_a052_rotorBrazeFail" 339 "DIS_a053_externalAlert" 340 "DIS_a054_driveInverterOT" 341 "DIS_a055_trqCrossCheck" 342 "DIS_a056_ambientOT" 343 "DIS_a057_ambientUT" 344 "DIS_a058_ambientSensor" 345 "DIS_a059_heatsinkOT" 346 "DIS_a060_heatsinkUT" 347 "DIS_a061_heatsinkSensor" 348 "DIS_a062_systemLimpMode" 349 "DIS_a063_systemGracefulPowerOff" 350 "DIS_a064_torqueIntervention" 351 "DIS_a065_brkMIA" 352 "DIS_a066_cpcMIA" 353 "DIS_a067_engMIA" 354 "DIS_a068_stwAngleMIA" 355 "DIS_a069_securityControlMIA" 356 "DIS_a070_12vSupplySensor" 357 "DIS_a071_busDisconnected" 358 "DIS_a072_gateDriveFaultCounter" 359 "DIS_a073_motorSpeed" 360 "DIS_a074_motorEncoder" 361 "DIS_a075_motorSpeedMismatch" 362 "DIS_a076_12vSupplyOV" 363 "DIS_a077_12vSupplyUV" 364 "DIS_a078_adcRefLow" 365 "DIS_a079_adcRefHigh" 366 "DIS_a080_accelSynch" 367 "DIS_a081_accelTrack1" 368 "DIS_a082_accelTrack2" 369 "DIS_a083_brakePedalSensor" 370 "DIS_a084_batteryCurrentEstimate" 371 "DIS_a085_proximityInEnable" 372 "DIS_a086_hvilNotPresent" 373 "DIS_a087_gtwMIA" 374 "DIS_a088_mcuMIA" 375 "DIS_a089_shifterMIA" 376 "DIS_a090_pmMIA" 377 "DIS_a091_espMIA" 378 "DIS_a092_bmsMIA" 379 "DIS_a093_canHardware" 380 "DIS_a094_canData" 381 "DIS_a095_canOverrun" 382 "DIS_a096_memoryError" 383 "DIS_a097_eepromError" 384 "DIS_a098_intTimeTooLong" 385 "DIS_a099_threadOverrun" 386 "DIS_a100_assertion" 387 "DIS_a101_cruiseInputInvalid" 388 "DIS_a102_shiftInputInvalid" 389 "DIS_a103_lowFlow" 390 "DIS_a104_proximityIrrational" 391 "DIS_a105_chgMIA" 392 "DIS_a106_absMIA" 393 "DIS_a107_fpgaError" 394 "DIS_a108_stateTrans" 395 "DIS_a109_cruiseMIA" 396 "DIS_a110_brakeMIA" 397 "DIS_a111_badPhaseSensorCalib" 398 "DIS_a112_noPhaseCurrent" 399 "DIS_a113_noFuncHeatsinkSensor" 400 "DIS_a114_noMotorSpeed" 401 "DIS_a115_heatsinkTempImbalance" 402 "DIS_a116_powerConvIrrational" 403 "DIS_a117_diMIA" 404 "DIS_a118_canBusHeavy" 405 "DIS_a119_canBusLight" 406 "DIS_a120_canBusOff" 407 "DIS_a121_motorControlRegulation" 408 "DIS_a122_highStackUsage" 409 "DIS_a123_lossMotorControl" 410 "DIS_a124_cruiseFault" 411 "DIS_a125_noBatteryPower" 412 "DIS_a126_limpMode" 413 "DIS_a127_gracefulPowerOff" 414 "DIS_a128_fpgaVersionMismatch" 415 "DIS_a129_epbNotApplied" 416 "DIS_a130_aebFault" 417 "DIS_a131_highSpeedWearLimit" 418 "DIS_a132_floodSensor" 419 "DIS_a133_capacitorOT" 420 "DIS_a134_wheelSpeedIrrational" 421 "DIS_a135_vehicleHoldFault" 422 "DIS_a136_spiError" 423 "DIS_a137_noCapableDriveUnits" 424 "DIS_a138_frontUnitDisabled" 425 "DIS_a139_rearUnitDisabled" 426 "DIS_a140_systemStateTrans" 427 "DIS_a141_dasMIA" 428 "DIS_a142_highLashAngle" 429 "DIS_a143_mcuLimitActive" 430 "DIS_a144_configMismatch" 431 "DIS_a145_pbrkPanicSkid" 432 "DIS_a146_pbrkPanicEpbFault" 433 "DIS_a147_highTorqueWearLimit" 434 "DIS_a148_overtorqueUsed" 435 "DIS_a149_oilPumpFailure" 436 "DIS_a150_busVD" 437 "DIS_a151_shockTorqueLimiter" 438 "DIS_a152_linError" 439 "DIS_a153_oilPump" 440 "DIS_a154_resolver" 441 "DIS_a155_vcfrontMIA" 442 "DIS_a156_currentObserver" 443 "DIS_a157_rcmMIA" 444 "DIS_a158_ibstMIA" 445 "DIS_a159_cruiseSelfCheck" 446 "DIS_a160_busVoltageAnomaly" 447 "DIS_a161_frontWheelImpactDetected" 448 "DIS_a162_tasMIA" 449 "DIS_a163_driverBrakeApplyCheck" 450 "DIS_u001_brakeShiftReq" 451 "DIS_u002_shiftDenied" 452 "DIS_u003_unparkReq" 453 "DIS_u004_brakeOverride" 454 "DIS_u005_cruiseCancelled" 455 "DIS_u006_driverLeft" 456 "DIS_u007_keyNotAuthenticated" 457 "DIS_u008_proximityDriveDenial" 458 "DIS_u009_regenOffOverride" 459 "DIS_u010_pedalFoul" 460 "DIS_u011_driveRailNotRequested" 461 "DIS_u012_accelPressedInNP" 462 "DIS_u013_bothPedalsPressed" 463 "DIS_u014_notOkToStartDrive" 464 "DIS_u015_crsNotAvailable" 465 "DIS_u016_EBRreleased" 466 "DIS_u017_tireFitmentChanged" 467 "DIS_u018_crsFrontCameraBlind" 468 "DIS_u019_crsFrontRadarBlind" 469 "DIS_u020_crsSeatbeltUnbuckled" 470 "DIS_u021_rearMotorMode" 471 "DIS_u022_frontMotorMode" 472 "DIS_u023_holdReleaseRqrd" 473 "DIS_u024_autoparkCanceled" 474 "DIS_u025_autoparkAborted" 475 "DIS_u026_brakeStand" 476 "DIS_u027_pedalMisapplication" 477 "DIS_u028_crsPathNotClear" 478 "DIS_u029_garageShiftWithPedal" 479 "DIS_u030_crsCamsNotCalibrated" 480 "DIS_u031_sysStartConditionNotMet" 481 "DIS_d001_replaceDriveUnit" 482 "DIS_d002_12vSupplyOV" 483 "DIS_d003_12vSupplyUV" 484 "DIS_d004_overTemp" 485 "DIS_d005_lowFlow" 486 "DIS_d006_proximityLine" 487 "DIS_d007_busUV" 488 "DIS_d008_motorEncoder" 489 "DIS_d009_brakePedal" 490 "DIS_d010_accelPedal" 491 "PM_unknown" 492 "PM_a000_none" 493 "PM_a001_absoluteTorque" 494 "PM_a002_accumulatedTorque" 495 "PM_a003_torqueReversal" 496 "PM_a004_regenTorque" 497 "PM_a005_torqueInNeutral" 498 "PM_a006_inconsistentDIGear" 499 "PM_a007_watchdogReset" 500 "PM_a008_memoryError" 501 "PM_a009_espMIA" 502 "PM_a010_diMIA" 503 "PM_a011_phaseCurrentIrrational" 504 "PM_a012_canData" 505 "PM_a013_canHardware" 506 "PM_a014_accelPedalError" 507 "PM_a015_shifterMIA" 508 "PM_a016_cruiseMIA" 509 "PM_a017_brakeMIA" 510 "PM_a018_encoderIrrational" 511 "PM_a019_statorTempIrrational" 512 "PM_a020_cruiseTorqueExceeded" 513 "PM_a021_cruiseSpeedRegulation" 514 "PM_a022_crsCmdOnStateOff" 515 "PM_a023_crsCmdOffStateOn" 516 "PM_a024_brakeIrrational" 517 "PM_a025_crsOnBrake" 518 "PM_a026_diHeartBeatMIA" 519 "PM_a027_torqueOutOfMap" 520 "PM_a028_torqueCmdError" 521 "PM_a029_limpTorque" 522 "PM_a030_inconsistentAebState" 523 "PM_a031_highStackUsage" 524 "PM_a032_registerConfigError" 525 "PM_a033_selfTest" 526 "PM_a034_trqCrossCheck" 527 "PM_a035_brkMIA" 528 "PM_a036_cpcMIA" 529 "PM_a037_engMIA" 530 "PM_a038_inconsistentTorqueSign" 531 "PM_a039_disMIA" 532 "PM_a040_pmMIA" 533 "PM_a041_dasMIA" 534 "PM_a042_gtwMIA" 535 "PM_a043_inconsistentConfig" 536 "PM_a044_ebrIntervention" 537 "PM_a045_spiError" 538 "PM_a046_inconsVehicleHoldState" 539 "PM_a047_inconsAutoparkState" 540 "PM_a048_stabilityControlInhibit" 541 "PM_a049_stbCtrlInWrongDir" 542 "PM_a050_excessiveStbCtrlTrq" 543 "PM_a051_unintDecelStbCtrl" 544 "PM_a052_stbCtrlDrvrDecelCflct" 545 "PM_a055_resolver" 546 "PM_a061_DIPMVersionMismatch" 547 "PM_a063_debugAlert" 548 "PM_a064_torqueIntervention" 549 "PMS_unknown" 550 "PMS_a000_none" 551 "PMS_a001_absoluteTorque" 552 "PMS_a002_accumulatedTorque" 553 "PMS_a003_torqueReversal" 554 "PMS_a004_regenTorque" 555 "PMS_a005_torqueInNeutral" 556 "PMS_a006_inconsistentDIGear" 557 "PMS_a007_watchdogReset" 558 "PMS_a008_memoryError" 559 "PMS_a009_espMIA" 560 "PMS_a010_diMIA" 561 "PMS_a011_phaseCurrentIrrational" 562 "PMS_a012_canData" 563 "PMS_a013_canHardware" 564 "PMS_a014_accelPedalError" 565 "PMS_a015_shifterMIA" 566 "PMS_a016_cruiseMIA" 567 "PMS_a017_brakeMIA" 568 "PMS_a018_encoderIrrational" 569 "PMS_a019_statorTempIrrational" 570 "PMS_a020_cruiseTorqueExceeded" 571 "PMS_a021_cruiseSpeedRegulation" 572 "PMS_a022_crsCmdOnStateOff" 573 "PMS_a023_crsCmdOffStateOn" 574 "PMS_a024_brakeIrrational" 575 "PMS_a025_crsOnBrake" 576 "PMS_a026_diHeartBeatMIA" 577 "PMS_a027_torqueOutOfMap" 578 "PMS_a028_torqueCmdError" 579 "PMS_a029_limpTorque" 580 "PMS_a030_inconsistentAebState" 581 "PMS_a031_highStackUsage" 582 "PMS_a032_registerConfigError" 583 "PMS_a033_selfTest" 584 "PMS_a034_trqCrossCheck" 585 "PMS_a035_brkMIA" 586 "PMS_a036_cpcMIA" 587 "PMS_a037_engMIA" 588 "PMS_a038_inconsistentTorqueSign" 589 "PMS_a039_disMIA" 590 "PMS_a040_pmMIA" 591 "PMS_a041_dasMIA" 592 "PMS_a042_gtwMIA" 593 "PMS_a043_inconsistentConfig" 594 "PMS_a044_ebrIntervention" 595 "PMS_a045_spiError" 596 "PMS_a046_inconsVehicleHoldState" 597 "PMS_a047_inconsAutoparkState" 598 "PMS_a048_stabilityControlInhibit" 599 "PMS_a049_stbCtrlInWrongDir" 600 "PMS_a050_excessiveStbCtrlTrq" 601 "PMS_a051_unintDecelStbCtrl" 602 "PMS_a052_stbCtrlDrvrDecelCflct" 603 "PMS_a055_resolver" 604 "PMS_a061_DIPMVersionMismatch" 605 "PMS_a063_debugAlert" 606 "PMS_a064_torqueIntervention" 607 "FUBP_HVPreChargeFault" 608 "FUBP_CCSContactorFault" 609 "FUBP_HVILFault" 610 "FUBP_BMSCommsFault" 611 "FUBP_BMSFault" 612 "FUBP_CCSECUFault" 613 "FUBP_PTCTempFault" 614 "FUBP_ChargeProtocolFault" 615 "FUBP_IncompatibleCCSCharger" 616 "FUBP_InletFault" 617 "VERO_State" 618 "VERO_OverTemperature" 619 "VERO_UnderVoltage" 620 "VERO_OverVoltage" 621 "VERO_OverCurrentDischarge" 622 "VERO_OverCurrentCharge" 623 "VERO_UnderTemperature" 624 "VERO_CellImbalance" 625 "vcuCanActuationInvalid" ;
+VAL_ 133 VCU_errorCode2 0 "none" 1 "vcuEthernetInitFail" 2 "vcuStorageInitFail" 3 "vcuCalibReadFail" 4 "vcuCalibDoutInvalid" 5 "vcuCalibPedalInInvalid" 6 "vcuCalibPedalOutInvalid" 7 "vcuCanShifterTimeout" 8 "vcuShiftRequestTimeout" 9 "vcuBrakeswitchInplausible" 10 "vcuCanSocInvalid" 11 "bmsCommError" 12 "bmsCommTimeout" 13 "bmsCellReadError" 14 "bmsCellUnderVoltageError" 15 "bmsCellOverVoltageError" 16 "bmsThermistorConfigError" 17 "bmsThermistorError" 18 "bmsHSTempInvalid" 19 "bmsHSTempOvertemp" 20 "bmsDischargeLimitExceeded" 21 "bmsChargeLimitExceeded" 22 "bmsOrionP0A07" 23 "bmsOrionP0A08" 24 "bmsOrionP0A09" 25 "bmsOrionP0A0A" 26 "bmsOrionP0A0B" 27 "bmsOrionP0A0C" 28 "bmsOrionP0A0E" 29 "bmsOrionP0A10" 30 "bmsOrionP0A1F" 31 "bmsOrionP0A12" 32 "bmsOrionP0A80" 33 "bmsOrionP0AFA" 34 "bmsOrionP0A04" 35 "bmsOrionP0AC0" 36 "bmsOrionP0A0D" 37 "bmsOrionP0A0F" 38 "bmsOrionP0A02" 39 "bmsOrionP0A81" 40 "bmsOrionP0A9C" 41 "bmsOrionU0100" 42 "bmsOrionP0560" 43 "bmsOrionP0AA6" 44 "bmsOrionP0A05" 45 "bmsOrionP0A06" 46 "vcuPTCanRxCommError" 47 "vcuACCCanRxCommError" 48 "vcuAUXCanRxCommError" 49 "vcuPTCanTxCommError" 50 "vcuACCCanTxCommError" 51 "vcuAUXCanTxCommError" 52 "vcuCAN1BusError" 53 "vcuCAN2BusError" 54 "vcuCAN3BusError" 55 "vcuCAN1BusLimitError" 56 "vcuCAN2BusLimitError" 57 "vcuCAN3BusLimitError" 58 "vcuCAN1BusOffError" 59 "vcuCAN2BusOffError" 60 "vcuCAN3BusOffError" 61 "vcuCAN1FramingError" 62 "vcuCAN2FramingError" 63 "vcuCAN3FramingError" 64 "vcuCAN1OverflowError" 65 "vcuCAN2OverflowError" 66 "vcuCAN3OverflowError" 67 "vcuCAN1BusRecovered" 68 "vcuCAN2BusRecovered" 69 "vcuCAN3BusRecovered" 70 "vcuPedalSignalInvalid" 71 "vcuHwPri5VSupplyError" 72 "vcuHwSec5VSupplyError" 73 "vcuPreChargeFailed" 74 "vcuPosContactorWelded" 75 "vcuNegContactorWelded" 76 "vcuWeldCheckCommTimeout" 77 "hvilError" 78 "evseCommsError" 79 "DI_unknown" 80 "DI_a000_none" 81 "DI_a001_hwPhaseAgateDrive" 82 "DI_a002_hwPhaseBgateDrive" 83 "DI_a003_hwPhaseCgateDrive" 84 "DI_a004_hwPhaseApeak" 85 "DI_a005_hwPhaseBpeak" 86 "DI_a006_hwPhaseCpeak" 87 "DI_a007_hwHvilNotPresent" 88 "DI_a008_hwEncoderA" 89 "DI_a009_hwEncoderB" 90 "DI_a010_hwPedalMonitorReset" 91 "DI_a011_swPowerStageNotReady" 92 "DI_a012_accel5VSupply" 93 "DI_a013_powerPcbSensor" 94 "DI_a014_activeDamping" 95 "DI_a015_immobilizer" 96 "DI_a016_safeStateApplied" 97 "DI_a017_hwPedalMonitor" 98 "DI_a018_hw12vSupplyUV" 99 "DI_a019_hwAccelPedalPower" 100 "DI_a020_hwMotorEncoder" 101 "DI_a021_hwBusOV" 102 "DI_a022_hw5vSupplyUV" 103 "DI_a023_carNotParked" 104 "DI_a024_selfTest" 105 "DI_a025_phaseApeak" 106 "DI_a026_phaseBpeak" 107 "DI_a027_phaseCpeak" 108 "DI_a028_phaseArms" 109 "DI_a029_phaseBrms" 110 "DI_a030_phaseCrms" 111 "DI_a031_phaseAcurrentOffset" 112 "DI_a032_phaseBcurrentOffset" 113 "DI_a033_phaseAcurrentSensor" 114 "DI_a034_phaseBcurrentSensor" 115 "DI_a035_phaseCurrentBalance" 116 "DI_a036_busOV" 117 "DI_a037_busUV" 118 "DI_a038_busVsensor" 119 "DI_a039_regenLimited" 120 "DI_a040_disMIA" 121 "DI_a041_hwFloodDetection" 122 "DI_a042_inletSensor" 123 "DI_a043_outletOT" 124 "DI_a044_outletUT" 125 "DI_a045_outletSensor" 126 "DI_a046_statorOT" 127 "DI_a047_statorSensor1" 128 "DI_a048_statorSensor2" 129 "DI_a049_statorSensorDiff" 130 "DI_a050_noStatorSensor" 131 "DI_a051_batteryOvercurrent" 132 "DI_a052_rotorBrazeFail" 133 "DI_a053_externalAlert" 134 "DI_a054_driveInverterOT" 135 "DI_a055_trqCrossCheck" 136 "DI_a056_ambientOT" 137 "DI_a057_ambientUT" 138 "DI_a058_ambientSensor" 139 "DI_a059_heatsinkOT" 140 "DI_a060_heatsinkUT" 141 "DI_a061_heatsinkSensor" 142 "DI_a062_systemLimpMode" 143 "DI_a063_systemGracefulPowerOff" 144 "DI_a064_torqueIntervention" 145 "DI_a065_brkMIA" 146 "DI_a066_cpcMIA" 147 "DI_a067_engMIA" 148 "DI_a068_stwAngleMIA" 149 "DI_a069_securityControlMIA" 150 "DI_a070_12vSupplySensor" 151 "DI_a071_busDisconnected" 152 "DI_a072_gateDriveFaultCounter" 153 "DI_a073_motorSpeed" 154 "DI_a074_motorEncoder" 155 "DI_a075_motorSpeedMismatch" 156 "DI_a076_12vSupplyOV" 157 "DI_a077_12vSupplyUV" 158 "DI_a078_adcRefLow" 159 "DI_a079_adcRefHigh" 160 "DI_a080_accelSynch" 161 "DI_a081_accelTrack1" 162 "DI_a082_accelTrack2" 163 "DI_a083_brakePedalSensor" 164 "DI_a084_batteryCurrentEstimate" 165 "DI_a085_proximityInEnable" 166 "DI_a086_hvilNotPresent" 167 "DI_a087_gtwMIA" 168 "DI_a088_mcuMIA" 169 "DI_a089_shifterMIA" 170 "DI_a090_pmMIA" 171 "DI_a091_espMIA" 172 "DI_a092_bmsMIA" 173 "DI_a093_canHardware" 174 "DI_a094_canData" 175 "DI_a095_canOverrun" 176 "DI_a096_memoryError" 177 "DI_a097_eepromError" 178 "DI_a098_intTimeTooLong" 179 "DI_a099_threadOverrun" 180 "DI_a100_assertion" 181 "DI_a101_cruiseInputInvalid" 182 "DI_a102_shiftInputInvalid" 183 "DI_a103_lowFlow" 184 "DI_a104_proximityIrrational" 185 "DI_a105_chgMIA" 186 "DI_a106_absMIA" 187 "DI_a107_fpgaError" 188 "DI_a108_stateTrans" 189 "DI_a109_cruiseMIA" 190 "DI_a110_brakeMIA" 191 "DI_a111_badPhaseSensorCalib" 192 "DI_a112_noPhaseCurrent" 193 "DI_a113_noFuncHeatsinkSensor" 194 "DI_a114_noMotorSpeed" 195 "DI_a115_heatsinkTempImbalance" 196 "DI_a116_powerConvIrrational" 197 "DI_a117_diMIA" 198 "DI_a118_canBusHeavy" 199 "DI_a119_canBusLight" 200 "DI_a120_canBusOff" 201 "DI_a121_motorControlRegulation" 202 "DI_a122_highStackUsage" 203 "DI_a123_lossMotorControl" 204 "DI_a124_cruiseFault" 205 "DI_a125_noBatteryPower" 206 "DI_a126_limpMode" 207 "DI_a127_gracefulPowerOff" 208 "DI_a128_fpgaVersionMismatch" 209 "DI_a129_epbNotApplied" 210 "DI_a130_aebFault" 211 "DI_a131_highSpeedWearLimit" 212 "DI_a132_floodSensor" 213 "DI_a133_capacitorOT" 214 "DI_a134_wheelSpeedIrrational" 215 "DI_a135_vehicleHoldFault" 216 "DI_a136_spiError" 217 "DI_a137_noCapableDriveUnits" 218 "DI_a138_frontUnitDisabled" 219 "DI_a139_rearUnitDisabled" 220 "DI_a140_systemStateTrans" 221 "DI_a141_dasMIA" 222 "DI_a142_highLashAngle" 223 "DI_a143_mcuLimitActive" 224 "DI_a144_configMismatch" 225 "DI_a145_pbrkPanicSkid" 226 "DI_a146_pbrkPanicEpbFault" 227 "DI_a147_highTorqueWearLimit" 228 "DI_a148_overtorqueUsed" 229 "DI_a149_oilPumpFailure" 230 "DI_a150_busVD" 231 "DI_a151_shockTorqueLimiter" 232 "DI_a152_linError" 233 "DI_a153_oilPump" 234 "DI_a154_resolver" 235 "DI_a155_vcfrontMIA" 236 "DI_a156_currentObserver" 237 "DI_a157_rcmMIA" 238 "DI_a158_ibstMIA" 239 "DI_a159_cruiseSelfCheck" 240 "DI_a160_busVoltageAnomaly" 241 "DI_a161_frontWheelImpactDetected" 242 "DI_a162_tasMIA" 243 "DI_a163_driverBrakeApplyCheck" 244 "DI_u001_brakeShiftReq" 245 "DI_u002_shiftDenied" 246 "DI_u003_unparkReq" 247 "DI_u004_brakeOverride" 248 "DI_u005_cruiseCancelled" 249 "DI_u006_driverLeft" 250 "DI_u007_keyNotAuthenticated" 251 "DI_u008_proximityDriveDenial" 252 "DI_u009_regenOffOverride" 253 "DI_u010_pedalFoul" 254 "DI_u011_driveRailNotRequested" 255 "DI_u012_accelPressedInNP" 256 "DI_u013_bothPedalsPressed" 257 "DI_u014_notOkToStartDrive" 258 "DI_u015_crsNotAvailable" 259 "DI_u016_EBRreleased" 260 "DI_u017_tireFitmentChanged" 261 "DI_u018_crsFrontCameraBlind" 262 "DI_u019_crsFrontRadarBlind" 263 "DI_u020_crsSeatbeltUnbuckled" 264 "DI_u021_rearMotorMode" 265 "DI_u022_frontMotorMode" 266 "DI_u023_holdReleaseRqrd" 267 "DI_u024_autoparkCanceled" 268 "DI_u025_autoparkAborted" 269 "DI_u026_brakeStand" 270 "DI_u027_pedalMisapplication" 271 "DI_u028_crsPathNotClear" 272 "DI_u029_garageShiftWithPedal" 273 "DI_u030_crsCamsNotCalibrated" 274 "DI_u031_sysStartConditionNotMet" 275 "DI_d001_replaceDriveUnit" 276 "DI_d002_12vSupplyOV" 277 "DI_d003_12vSupplyUV" 278 "DI_d004_overTemp" 279 "DI_d005_lowFlow" 280 "DI_d006_proximityLine" 281 "DI_d007_busUV" 282 "DI_d008_motorEncoder" 283 "DI_d009_brakePedal" 284 "DI_d010_accelPedal" 285 "DIS_unknown" 286 "DIS_a000_none" 287 "DIS_a001_hwPhaseAgateDrive" 288 "DIS_a002_hwPhaseBgateDrive" 289 "DIS_a003_hwPhaseCgateDrive" 290 "DIS_a004_hwPhaseApeak" 291 "DIS_a005_hwPhaseBpeak" 292 "DIS_a006_hwPhaseCpeak" 293 "DIS_a007_hwHvilNotPresent" 294 "DIS_a008_hwEncoderA" 295 "DIS_a009_hwEncoderB" 296 "DIS_a010_hwPedalMonitorReset" 297 "DIS_a011_swPowerStageNotReady" 298 "DIS_a012_accel5VSupply" 299 "DIS_a013_powerPcbSensor" 300 "DIS_a014_activeDamping" 301 "DIS_a015_immobilizer" 302 "DIS_a016_safeStateApplied" 303 "DIS_a017_hwPedalMonitor" 304 "DIS_a018_hw12vSupplyUV" 305 "DIS_a019_hwAccelPedalPower" 306 "DIS_a020_hwMotorEncoder" 307 "DIS_a021_hwBusOV" 308 "DIS_a022_hw5vSupplyUV" 309 "DIS_a023_carNotParked" 310 "DIS_a024_selfTest" 311 "DIS_a025_phaseApeak" 312 "DIS_a026_phaseBpeak" 313 "DIS_a027_phaseCpeak" 314 "DIS_a028_phaseArms" 315 "DIS_a029_phaseBrms" 316 "DIS_a030_phaseCrms" 317 "DIS_a031_phaseAcurrentOffset" 318 "DIS_a032_phaseBcurrentOffset" 319 "DIS_a033_phaseAcurrentSensor" 320 "DIS_a034_phaseBcurrentSensor" 321 "DIS_a035_phaseCurrentBalance" 322 "DIS_a036_busOV" 323 "DIS_a037_busUV" 324 "DIS_a038_busVsensor" 325 "DIS_a039_regenLimited" 326 "DIS_a040_disMIA" 327 "DIS_a041_hwFloodDetection" 328 "DIS_a042_inletSensor" 329 "DIS_a043_outletOT" 330 "DIS_a044_outletUT" 331 "DIS_a045_outletSensor" 332 "DIS_a046_statorOT" 333 "DIS_a047_statorSensor1" 334 "DIS_a048_statorSensor2" 335 "DIS_a049_statorSensorDiff" 336 "DIS_a050_noStatorSensor" 337 "DIS_a051_batteryOvercurrent" 338 "DIS_a052_rotorBrazeFail" 339 "DIS_a053_externalAlert" 340 "DIS_a054_driveInverterOT" 341 "DIS_a055_trqCrossCheck" 342 "DIS_a056_ambientOT" 343 "DIS_a057_ambientUT" 344 "DIS_a058_ambientSensor" 345 "DIS_a059_heatsinkOT" 346 "DIS_a060_heatsinkUT" 347 "DIS_a061_heatsinkSensor" 348 "DIS_a062_systemLimpMode" 349 "DIS_a063_systemGracefulPowerOff" 350 "DIS_a064_torqueIntervention" 351 "DIS_a065_brkMIA" 352 "DIS_a066_cpcMIA" 353 "DIS_a067_engMIA" 354 "DIS_a068_stwAngleMIA" 355 "DIS_a069_securityControlMIA" 356 "DIS_a070_12vSupplySensor" 357 "DIS_a071_busDisconnected" 358 "DIS_a072_gateDriveFaultCounter" 359 "DIS_a073_motorSpeed" 360 "DIS_a074_motorEncoder" 361 "DIS_a075_motorSpeedMismatch" 362 "DIS_a076_12vSupplyOV" 363 "DIS_a077_12vSupplyUV" 364 "DIS_a078_adcRefLow" 365 "DIS_a079_adcRefHigh" 366 "DIS_a080_accelSynch" 367 "DIS_a081_accelTrack1" 368 "DIS_a082_accelTrack2" 369 "DIS_a083_brakePedalSensor" 370 "DIS_a084_batteryCurrentEstimate" 371 "DIS_a085_proximityInEnable" 372 "DIS_a086_hvilNotPresent" 373 "DIS_a087_gtwMIA" 374 "DIS_a088_mcuMIA" 375 "DIS_a089_shifterMIA" 376 "DIS_a090_pmMIA" 377 "DIS_a091_espMIA" 378 "DIS_a092_bmsMIA" 379 "DIS_a093_canHardware" 380 "DIS_a094_canData" 381 "DIS_a095_canOverrun" 382 "DIS_a096_memoryError" 383 "DIS_a097_eepromError" 384 "DIS_a098_intTimeTooLong" 385 "DIS_a099_threadOverrun" 386 "DIS_a100_assertion" 387 "DIS_a101_cruiseInputInvalid" 388 "DIS_a102_shiftInputInvalid" 389 "DIS_a103_lowFlow" 390 "DIS_a104_proximityIrrational" 391 "DIS_a105_chgMIA" 392 "DIS_a106_absMIA" 393 "DIS_a107_fpgaError" 394 "DIS_a108_stateTrans" 395 "DIS_a109_cruiseMIA" 396 "DIS_a110_brakeMIA" 397 "DIS_a111_badPhaseSensorCalib" 398 "DIS_a112_noPhaseCurrent" 399 "DIS_a113_noFuncHeatsinkSensor" 400 "DIS_a114_noMotorSpeed" 401 "DIS_a115_heatsinkTempImbalance" 402 "DIS_a116_powerConvIrrational" 403 "DIS_a117_diMIA" 404 "DIS_a118_canBusHeavy" 405 "DIS_a119_canBusLight" 406 "DIS_a120_canBusOff" 407 "DIS_a121_motorControlRegulation" 408 "DIS_a122_highStackUsage" 409 "DIS_a123_lossMotorControl" 410 "DIS_a124_cruiseFault" 411 "DIS_a125_noBatteryPower" 412 "DIS_a126_limpMode" 413 "DIS_a127_gracefulPowerOff" 414 "DIS_a128_fpgaVersionMismatch" 415 "DIS_a129_epbNotApplied" 416 "DIS_a130_aebFault" 417 "DIS_a131_highSpeedWearLimit" 418 "DIS_a132_floodSensor" 419 "DIS_a133_capacitorOT" 420 "DIS_a134_wheelSpeedIrrational" 421 "DIS_a135_vehicleHoldFault" 422 "DIS_a136_spiError" 423 "DIS_a137_noCapableDriveUnits" 424 "DIS_a138_frontUnitDisabled" 425 "DIS_a139_rearUnitDisabled" 426 "DIS_a140_systemStateTrans" 427 "DIS_a141_dasMIA" 428 "DIS_a142_highLashAngle" 429 "DIS_a143_mcuLimitActive" 430 "DIS_a144_configMismatch" 431 "DIS_a145_pbrkPanicSkid" 432 "DIS_a146_pbrkPanicEpbFault" 433 "DIS_a147_highTorqueWearLimit" 434 "DIS_a148_overtorqueUsed" 435 "DIS_a149_oilPumpFailure" 436 "DIS_a150_busVD" 437 "DIS_a151_shockTorqueLimiter" 438 "DIS_a152_linError" 439 "DIS_a153_oilPump" 440 "DIS_a154_resolver" 441 "DIS_a155_vcfrontMIA" 442 "DIS_a156_currentObserver" 443 "DIS_a157_rcmMIA" 444 "DIS_a158_ibstMIA" 445 "DIS_a159_cruiseSelfCheck" 446 "DIS_a160_busVoltageAnomaly" 447 "DIS_a161_frontWheelImpactDetected" 448 "DIS_a162_tasMIA" 449 "DIS_a163_driverBrakeApplyCheck" 450 "DIS_u001_brakeShiftReq" 451 "DIS_u002_shiftDenied" 452 "DIS_u003_unparkReq" 453 "DIS_u004_brakeOverride" 454 "DIS_u005_cruiseCancelled" 455 "DIS_u006_driverLeft" 456 "DIS_u007_keyNotAuthenticated" 457 "DIS_u008_proximityDriveDenial" 458 "DIS_u009_regenOffOverride" 459 "DIS_u010_pedalFoul" 460 "DIS_u011_driveRailNotRequested" 461 "DIS_u012_accelPressedInNP" 462 "DIS_u013_bothPedalsPressed" 463 "DIS_u014_notOkToStartDrive" 464 "DIS_u015_crsNotAvailable" 465 "DIS_u016_EBRreleased" 466 "DIS_u017_tireFitmentChanged" 467 "DIS_u018_crsFrontCameraBlind" 468 "DIS_u019_crsFrontRadarBlind" 469 "DIS_u020_crsSeatbeltUnbuckled" 470 "DIS_u021_rearMotorMode" 471 "DIS_u022_frontMotorMode" 472 "DIS_u023_holdReleaseRqrd" 473 "DIS_u024_autoparkCanceled" 474 "DIS_u025_autoparkAborted" 475 "DIS_u026_brakeStand" 476 "DIS_u027_pedalMisapplication" 477 "DIS_u028_crsPathNotClear" 478 "DIS_u029_garageShiftWithPedal" 479 "DIS_u030_crsCamsNotCalibrated" 480 "DIS_u031_sysStartConditionNotMet" 481 "DIS_d001_replaceDriveUnit" 482 "DIS_d002_12vSupplyOV" 483 "DIS_d003_12vSupplyUV" 484 "DIS_d004_overTemp" 485 "DIS_d005_lowFlow" 486 "DIS_d006_proximityLine" 487 "DIS_d007_busUV" 488 "DIS_d008_motorEncoder" 489 "DIS_d009_brakePedal" 490 "DIS_d010_accelPedal" 491 "PM_unknown" 492 "PM_a000_none" 493 "PM_a001_absoluteTorque" 494 "PM_a002_accumulatedTorque" 495 "PM_a003_torqueReversal" 496 "PM_a004_regenTorque" 497 "PM_a005_torqueInNeutral" 498 "PM_a006_inconsistentDIGear" 499 "PM_a007_watchdogReset" 500 "PM_a008_memoryError" 501 "PM_a009_espMIA" 502 "PM_a010_diMIA" 503 "PM_a011_phaseCurrentIrrational" 504 "PM_a012_canData" 505 "PM_a013_canHardware" 506 "PM_a014_accelPedalError" 507 "PM_a015_shifterMIA" 508 "PM_a016_cruiseMIA" 509 "PM_a017_brakeMIA" 510 "PM_a018_encoderIrrational" 511 "PM_a019_statorTempIrrational" 512 "PM_a020_cruiseTorqueExceeded" 513 "PM_a021_cruiseSpeedRegulation" 514 "PM_a022_crsCmdOnStateOff" 515 "PM_a023_crsCmdOffStateOn" 516 "PM_a024_brakeIrrational" 517 "PM_a025_crsOnBrake" 518 "PM_a026_diHeartBeatMIA" 519 "PM_a027_torqueOutOfMap" 520 "PM_a028_torqueCmdError" 521 "PM_a029_limpTorque" 522 "PM_a030_inconsistentAebState" 523 "PM_a031_highStackUsage" 524 "PM_a032_registerConfigError" 525 "PM_a033_selfTest" 526 "PM_a034_trqCrossCheck" 527 "PM_a035_brkMIA" 528 "PM_a036_cpcMIA" 529 "PM_a037_engMIA" 530 "PM_a038_inconsistentTorqueSign" 531 "PM_a039_disMIA" 532 "PM_a040_pmMIA" 533 "PM_a041_dasMIA" 534 "PM_a042_gtwMIA" 535 "PM_a043_inconsistentConfig" 536 "PM_a044_ebrIntervention" 537 "PM_a045_spiError" 538 "PM_a046_inconsVehicleHoldState" 539 "PM_a047_inconsAutoparkState" 540 "PM_a048_stabilityControlInhibit" 541 "PM_a049_stbCtrlInWrongDir" 542 "PM_a050_excessiveStbCtrlTrq" 543 "PM_a051_unintDecelStbCtrl" 544 "PM_a052_stbCtrlDrvrDecelCflct" 545 "PM_a055_resolver" 546 "PM_a061_DIPMVersionMismatch" 547 "PM_a063_debugAlert" 548 "PM_a064_torqueIntervention" 549 "PMS_unknown" 550 "PMS_a000_none" 551 "PMS_a001_absoluteTorque" 552 "PMS_a002_accumulatedTorque" 553 "PMS_a003_torqueReversal" 554 "PMS_a004_regenTorque" 555 "PMS_a005_torqueInNeutral" 556 "PMS_a006_inconsistentDIGear" 557 "PMS_a007_watchdogReset" 558 "PMS_a008_memoryError" 559 "PMS_a009_espMIA" 560 "PMS_a010_diMIA" 561 "PMS_a011_phaseCurrentIrrational" 562 "PMS_a012_canData" 563 "PMS_a013_canHardware" 564 "PMS_a014_accelPedalError" 565 "PMS_a015_shifterMIA" 566 "PMS_a016_cruiseMIA" 567 "PMS_a017_brakeMIA" 568 "PMS_a018_encoderIrrational" 569 "PMS_a019_statorTempIrrational" 570 "PMS_a020_cruiseTorqueExceeded" 571 "PMS_a021_cruiseSpeedRegulation" 572 "PMS_a022_crsCmdOnStateOff" 573 "PMS_a023_crsCmdOffStateOn" 574 "PMS_a024_brakeIrrational" 575 "PMS_a025_crsOnBrake" 576 "PMS_a026_diHeartBeatMIA" 577 "PMS_a027_torqueOutOfMap" 578 "PMS_a028_torqueCmdError" 579 "PMS_a029_limpTorque" 580 "PMS_a030_inconsistentAebState" 581 "PMS_a031_highStackUsage" 582 "PMS_a032_registerConfigError" 583 "PMS_a033_selfTest" 584 "PMS_a034_trqCrossCheck" 585 "PMS_a035_brkMIA" 586 "PMS_a036_cpcMIA" 587 "PMS_a037_engMIA" 588 "PMS_a038_inconsistentTorqueSign" 589 "PMS_a039_disMIA" 590 "PMS_a040_pmMIA" 591 "PMS_a041_dasMIA" 592 "PMS_a042_gtwMIA" 593 "PMS_a043_inconsistentConfig" 594 "PMS_a044_ebrIntervention" 595 "PMS_a045_spiError" 596 "PMS_a046_inconsVehicleHoldState" 597 "PMS_a047_inconsAutoparkState" 598 "PMS_a048_stabilityControlInhibit" 599 "PMS_a049_stbCtrlInWrongDir" 600 "PMS_a050_excessiveStbCtrlTrq" 601 "PMS_a051_unintDecelStbCtrl" 602 "PMS_a052_stbCtrlDrvrDecelCflct" 603 "PMS_a055_resolver" 604 "PMS_a061_DIPMVersionMismatch" 605 "PMS_a063_debugAlert" 606 "PMS_a064_torqueIntervention" 607 "FUBP_HVPreChargeFault" 608 "FUBP_CCSContactorFault" 609 "FUBP_HVILFault" 610 "FUBP_BMSCommsFault" 611 "FUBP_BMSFault" 612 "FUBP_CCSECUFault" 613 "FUBP_PTCTempFault" 614 "FUBP_ChargeProtocolFault" 615 "FUBP_IncompatibleCCSCharger" 616 "FUBP_InletFault" 617 "VERO_State" 618 "VERO_OverTemperature" 619 "VERO_UnderVoltage" 620 "VERO_OverVoltage" 621 "VERO_OverCurrentDischarge" 622 "VERO_OverCurrentCharge" 623 "VERO_UnderTemperature" 624 "VERO_CellImbalance" 625 "vcuCanActuationInvalid" ;
+VAL_ 135 VCU_errorMetaCode 0 "none" 1 "vcuEthernetInitFail" 2 "vcuStorageInitFail" 3 "vcuCalibReadFail" 4 "vcuCalibDoutInvalid" 5 "vcuCalibPedalInInvalid" 6 "vcuCalibPedalOutInvalid" 7 "vcuCanShifterTimeout" 8 "vcuShiftRequestTimeout" 9 "vcuBrakeswitchInplausible" 10 "vcuCanSocInvalid" 11 "bmsCommError" 12 "bmsCommTimeout" 13 "bmsCellReadError" 14 "bmsCellUnderVoltageError" 15 "bmsCellOverVoltageError" 16 "bmsThermistorConfigError" 17 "bmsThermistorError" 18 "bmsHSTempInvalid" 19 "bmsHSTempOvertemp" 20 "bmsDischargeLimitExceeded" 21 "bmsChargeLimitExceeded" 22 "bmsOrionP0A07" 23 "bmsOrionP0A08" 24 "bmsOrionP0A09" 25 "bmsOrionP0A0A" 26 "bmsOrionP0A0B" 27 "bmsOrionP0A0C" 28 "bmsOrionP0A0E" 29 "bmsOrionP0A10" 30 "bmsOrionP0A1F" 31 "bmsOrionP0A12" 32 "bmsOrionP0A80" 33 "bmsOrionP0AFA" 34 "bmsOrionP0A04" 35 "bmsOrionP0AC0" 36 "bmsOrionP0A0D" 37 "bmsOrionP0A0F" 38 "bmsOrionP0A02" 39 "bmsOrionP0A81" 40 "bmsOrionP0A9C" 41 "bmsOrionU0100" 42 "bmsOrionP0560" 43 "bmsOrionP0AA6" 44 "bmsOrionP0A05" 45 "bmsOrionP0A06" 46 "vcuPTCanRxCommError" 47 "vcuACCCanRxCommError" 48 "vcuAUXCanRxCommError" 49 "vcuPTCanTxCommError" 50 "vcuACCCanTxCommError" 51 "vcuAUXCanTxCommError" 52 "vcuCAN1BusError" 53 "vcuCAN2BusError" 54 "vcuCAN3BusError" 55 "vcuCAN1BusLimitError" 56 "vcuCAN2BusLimitError" 57 "vcuCAN3BusLimitError" 58 "vcuCAN1BusOffError" 59 "vcuCAN2BusOffError" 60 "vcuCAN3BusOffError" 61 "vcuCAN1FramingError" 62 "vcuCAN2FramingError" 63 "vcuCAN3FramingError" 64 "vcuCAN1OverflowError" 65 "vcuCAN2OverflowError" 66 "vcuCAN3OverflowError" 67 "vcuCAN1BusRecovered" 68 "vcuCAN2BusRecovered" 69 "vcuCAN3BusRecovered" 70 "vcuPedalSignalInvalid" 71 "vcuHwPri5VSupplyError" 72 "vcuHwSec5VSupplyError" 73 "vcuPreChargeFailed" 74 "vcuPosContactorWelded" 75 "vcuNegContactorWelded" 76 "vcuWeldCheckCommTimeout" 77 "hvilError" 78 "evseCommsError" 79 "DI_unknown" 80 "DI_a000_none" 81 "DI_a001_hwPhaseAgateDrive" 82 "DI_a002_hwPhaseBgateDrive" 83 "DI_a003_hwPhaseCgateDrive" 84 "DI_a004_hwPhaseApeak" 85 "DI_a005_hwPhaseBpeak" 86 "DI_a006_hwPhaseCpeak" 87 "DI_a007_hwHvilNotPresent" 88 "DI_a008_hwEncoderA" 89 "DI_a009_hwEncoderB" 90 "DI_a010_hwPedalMonitorReset" 91 "DI_a011_swPowerStageNotReady" 92 "DI_a012_accel5VSupply" 93 "DI_a013_powerPcbSensor" 94 "DI_a014_activeDamping" 95 "DI_a015_immobilizer" 96 "DI_a016_safeStateApplied" 97 "DI_a017_hwPedalMonitor" 98 "DI_a018_hw12vSupplyUV" 99 "DI_a019_hwAccelPedalPower" 100 "DI_a020_hwMotorEncoder" 101 "DI_a021_hwBusOV" 102 "DI_a022_hw5vSupplyUV" 103 "DI_a023_carNotParked" 104 "DI_a024_selfTest" 105 "DI_a025_phaseApeak" 106 "DI_a026_phaseBpeak" 107 "DI_a027_phaseCpeak" 108 "DI_a028_phaseArms" 109 "DI_a029_phaseBrms" 110 "DI_a030_phaseCrms" 111 "DI_a031_phaseAcurrentOffset" 112 "DI_a032_phaseBcurrentOffset" 113 "DI_a033_phaseAcurrentSensor" 114 "DI_a034_phaseBcurrentSensor" 115 "DI_a035_phaseCurrentBalance" 116 "DI_a036_busOV" 117 "DI_a037_busUV" 118 "DI_a038_busVsensor" 119 "DI_a039_regenLimited" 120 "DI_a040_disMIA" 121 "DI_a041_hwFloodDetection" 122 "DI_a042_inletSensor" 123 "DI_a043_outletOT" 124 "DI_a044_outletUT" 125 "DI_a045_outletSensor" 126 "DI_a046_statorOT" 127 "DI_a047_statorSensor1" 128 "DI_a048_statorSensor2" 129 "DI_a049_statorSensorDiff" 130 "DI_a050_noStatorSensor" 131 "DI_a051_batteryOvercurrent" 132 "DI_a052_rotorBrazeFail" 133 "DI_a053_externalAlert" 134 "DI_a054_driveInverterOT" 135 "DI_a055_trqCrossCheck" 136 "DI_a056_ambientOT" 137 "DI_a057_ambientUT" 138 "DI_a058_ambientSensor" 139 "DI_a059_heatsinkOT" 140 "DI_a060_heatsinkUT" 141 "DI_a061_heatsinkSensor" 142 "DI_a062_systemLimpMode" 143 "DI_a063_systemGracefulPowerOff" 144 "DI_a064_torqueIntervention" 145 "DI_a065_brkMIA" 146 "DI_a066_cpcMIA" 147 "DI_a067_engMIA" 148 "DI_a068_stwAngleMIA" 149 "DI_a069_securityControlMIA" 150 "DI_a070_12vSupplySensor" 151 "DI_a071_busDisconnected" 152 "DI_a072_gateDriveFaultCounter" 153 "DI_a073_motorSpeed" 154 "DI_a074_motorEncoder" 155 "DI_a075_motorSpeedMismatch" 156 "DI_a076_12vSupplyOV" 157 "DI_a077_12vSupplyUV" 158 "DI_a078_adcRefLow" 159 "DI_a079_adcRefHigh" 160 "DI_a080_accelSynch" 161 "DI_a081_accelTrack1" 162 "DI_a082_accelTrack2" 163 "DI_a083_brakePedalSensor" 164 "DI_a084_batteryCurrentEstimate" 165 "DI_a085_proximityInEnable" 166 "DI_a086_hvilNotPresent" 167 "DI_a087_gtwMIA" 168 "DI_a088_mcuMIA" 169 "DI_a089_shifterMIA" 170 "DI_a090_pmMIA" 171 "DI_a091_espMIA" 172 "DI_a092_bmsMIA" 173 "DI_a093_canHardware" 174 "DI_a094_canData" 175 "DI_a095_canOverrun" 176 "DI_a096_memoryError" 177 "DI_a097_eepromError" 178 "DI_a098_intTimeTooLong" 179 "DI_a099_threadOverrun" 180 "DI_a100_assertion" 181 "DI_a101_cruiseInputInvalid" 182 "DI_a102_shiftInputInvalid" 183 "DI_a103_lowFlow" 184 "DI_a104_proximityIrrational" 185 "DI_a105_chgMIA" 186 "DI_a106_absMIA" 187 "DI_a107_fpgaError" 188 "DI_a108_stateTrans" 189 "DI_a109_cruiseMIA" 190 "DI_a110_brakeMIA" 191 "DI_a111_badPhaseSensorCalib" 192 "DI_a112_noPhaseCurrent" 193 "DI_a113_noFuncHeatsinkSensor" 194 "DI_a114_noMotorSpeed" 195 "DI_a115_heatsinkTempImbalance" 196 "DI_a116_powerConvIrrational" 197 "DI_a117_diMIA" 198 "DI_a118_canBusHeavy" 199 "DI_a119_canBusLight" 200 "DI_a120_canBusOff" 201 "DI_a121_motorControlRegulation" 202 "DI_a122_highStackUsage" 203 "DI_a123_lossMotorControl" 204 "DI_a124_cruiseFault" 205 "DI_a125_noBatteryPower" 206 "DI_a126_limpMode" 207 "DI_a127_gracefulPowerOff" 208 "DI_a128_fpgaVersionMismatch" 209 "DI_a129_epbNotApplied" 210 "DI_a130_aebFault" 211 "DI_a131_highSpeedWearLimit" 212 "DI_a132_floodSensor" 213 "DI_a133_capacitorOT" 214 "DI_a134_wheelSpeedIrrational" 215 "DI_a135_vehicleHoldFault" 216 "DI_a136_spiError" 217 "DI_a137_noCapableDriveUnits" 218 "DI_a138_frontUnitDisabled" 219 "DI_a139_rearUnitDisabled" 220 "DI_a140_systemStateTrans" 221 "DI_a141_dasMIA" 222 "DI_a142_highLashAngle" 223 "DI_a143_mcuLimitActive" 224 "DI_a144_configMismatch" 225 "DI_a145_pbrkPanicSkid" 226 "DI_a146_pbrkPanicEpbFault" 227 "DI_a147_highTorqueWearLimit" 228 "DI_a148_overtorqueUsed" 229 "DI_a149_oilPumpFailure" 230 "DI_a150_busVD" 231 "DI_a151_shockTorqueLimiter" 232 "DI_a152_linError" 233 "DI_a153_oilPump" 234 "DI_a154_resolver" 235 "DI_a155_vcfrontMIA" 236 "DI_a156_currentObserver" 237 "DI_a157_rcmMIA" 238 "DI_a158_ibstMIA" 239 "DI_a159_cruiseSelfCheck" 240 "DI_a160_busVoltageAnomaly" 241 "DI_a161_frontWheelImpactDetected" 242 "DI_a162_tasMIA" 243 "DI_a163_driverBrakeApplyCheck" 244 "DI_u001_brakeShiftReq" 245 "DI_u002_shiftDenied" 246 "DI_u003_unparkReq" 247 "DI_u004_brakeOverride" 248 "DI_u005_cruiseCancelled" 249 "DI_u006_driverLeft" 250 "DI_u007_keyNotAuthenticated" 251 "DI_u008_proximityDriveDenial" 252 "DI_u009_regenOffOverride" 253 "DI_u010_pedalFoul" 254 "DI_u011_driveRailNotRequested" 255 "DI_u012_accelPressedInNP" 256 "DI_u013_bothPedalsPressed" 257 "DI_u014_notOkToStartDrive" 258 "DI_u015_crsNotAvailable" 259 "DI_u016_EBRreleased" 260 "DI_u017_tireFitmentChanged" 261 "DI_u018_crsFrontCameraBlind" 262 "DI_u019_crsFrontRadarBlind" 263 "DI_u020_crsSeatbeltUnbuckled" 264 "DI_u021_rearMotorMode" 265 "DI_u022_frontMotorMode" 266 "DI_u023_holdReleaseRqrd" 267 "DI_u024_autoparkCanceled" 268 "DI_u025_autoparkAborted" 269 "DI_u026_brakeStand" 270 "DI_u027_pedalMisapplication" 271 "DI_u028_crsPathNotClear" 272 "DI_u029_garageShiftWithPedal" 273 "DI_u030_crsCamsNotCalibrated" 274 "DI_u031_sysStartConditionNotMet" 275 "DI_d001_replaceDriveUnit" 276 "DI_d002_12vSupplyOV" 277 "DI_d003_12vSupplyUV" 278 "DI_d004_overTemp" 279 "DI_d005_lowFlow" 280 "DI_d006_proximityLine" 281 "DI_d007_busUV" 282 "DI_d008_motorEncoder" 283 "DI_d009_brakePedal" 284 "DI_d010_accelPedal" 285 "DIS_unknown" 286 "DIS_a000_none" 287 "DIS_a001_hwPhaseAgateDrive" 288 "DIS_a002_hwPhaseBgateDrive" 289 "DIS_a003_hwPhaseCgateDrive" 290 "DIS_a004_hwPhaseApeak" 291 "DIS_a005_hwPhaseBpeak" 292 "DIS_a006_hwPhaseCpeak" 293 "DIS_a007_hwHvilNotPresent" 294 "DIS_a008_hwEncoderA" 295 "DIS_a009_hwEncoderB" 296 "DIS_a010_hwPedalMonitorReset" 297 "DIS_a011_swPowerStageNotReady" 298 "DIS_a012_accel5VSupply" 299 "DIS_a013_powerPcbSensor" 300 "DIS_a014_activeDamping" 301 "DIS_a015_immobilizer" 302 "DIS_a016_safeStateApplied" 303 "DIS_a017_hwPedalMonitor" 304 "DIS_a018_hw12vSupplyUV" 305 "DIS_a019_hwAccelPedalPower" 306 "DIS_a020_hwMotorEncoder" 307 "DIS_a021_hwBusOV" 308 "DIS_a022_hw5vSupplyUV" 309 "DIS_a023_carNotParked" 310 "DIS_a024_selfTest" 311 "DIS_a025_phaseApeak" 312 "DIS_a026_phaseBpeak" 313 "DIS_a027_phaseCpeak" 314 "DIS_a028_phaseArms" 315 "DIS_a029_phaseBrms" 316 "DIS_a030_phaseCrms" 317 "DIS_a031_phaseAcurrentOffset" 318 "DIS_a032_phaseBcurrentOffset" 319 "DIS_a033_phaseAcurrentSensor" 320 "DIS_a034_phaseBcurrentSensor" 321 "DIS_a035_phaseCurrentBalance" 322 "DIS_a036_busOV" 323 "DIS_a037_busUV" 324 "DIS_a038_busVsensor" 325 "DIS_a039_regenLimited" 326 "DIS_a040_disMIA" 327 "DIS_a041_hwFloodDetection" 328 "DIS_a042_inletSensor" 329 "DIS_a043_outletOT" 330 "DIS_a044_outletUT" 331 "DIS_a045_outletSensor" 332 "DIS_a046_statorOT" 333 "DIS_a047_statorSensor1" 334 "DIS_a048_statorSensor2" 335 "DIS_a049_statorSensorDiff" 336 "DIS_a050_noStatorSensor" 337 "DIS_a051_batteryOvercurrent" 338 "DIS_a052_rotorBrazeFail" 339 "DIS_a053_externalAlert" 340 "DIS_a054_driveInverterOT" 341 "DIS_a055_trqCrossCheck" 342 "DIS_a056_ambientOT" 343 "DIS_a057_ambientUT" 344 "DIS_a058_ambientSensor" 345 "DIS_a059_heatsinkOT" 346 "DIS_a060_heatsinkUT" 347 "DIS_a061_heatsinkSensor" 348 "DIS_a062_systemLimpMode" 349 "DIS_a063_systemGracefulPowerOff" 350 "DIS_a064_torqueIntervention" 351 "DIS_a065_brkMIA" 352 "DIS_a066_cpcMIA" 353 "DIS_a067_engMIA" 354 "DIS_a068_stwAngleMIA" 355 "DIS_a069_securityControlMIA" 356 "DIS_a070_12vSupplySensor" 357 "DIS_a071_busDisconnected" 358 "DIS_a072_gateDriveFaultCounter" 359 "DIS_a073_motorSpeed" 360 "DIS_a074_motorEncoder" 361 "DIS_a075_motorSpeedMismatch" 362 "DIS_a076_12vSupplyOV" 363 "DIS_a077_12vSupplyUV" 364 "DIS_a078_adcRefLow" 365 "DIS_a079_adcRefHigh" 366 "DIS_a080_accelSynch" 367 "DIS_a081_accelTrack1" 368 "DIS_a082_accelTrack2" 369 "DIS_a083_brakePedalSensor" 370 "DIS_a084_batteryCurrentEstimate" 371 "DIS_a085_proximityInEnable" 372 "DIS_a086_hvilNotPresent" 373 "DIS_a087_gtwMIA" 374 "DIS_a088_mcuMIA" 375 "DIS_a089_shifterMIA" 376 "DIS_a090_pmMIA" 377 "DIS_a091_espMIA" 378 "DIS_a092_bmsMIA" 379 "DIS_a093_canHardware" 380 "DIS_a094_canData" 381 "DIS_a095_canOverrun" 382 "DIS_a096_memoryError" 383 "DIS_a097_eepromError" 384 "DIS_a098_intTimeTooLong" 385 "DIS_a099_threadOverrun" 386 "DIS_a100_assertion" 387 "DIS_a101_cruiseInputInvalid" 388 "DIS_a102_shiftInputInvalid" 389 "DIS_a103_lowFlow" 390 "DIS_a104_proximityIrrational" 391 "DIS_a105_chgMIA" 392 "DIS_a106_absMIA" 393 "DIS_a107_fpgaError" 394 "DIS_a108_stateTrans" 395 "DIS_a109_cruiseMIA" 396 "DIS_a110_brakeMIA" 397 "DIS_a111_badPhaseSensorCalib" 398 "DIS_a112_noPhaseCurrent" 399 "DIS_a113_noFuncHeatsinkSensor" 400 "DIS_a114_noMotorSpeed" 401 "DIS_a115_heatsinkTempImbalance" 402 "DIS_a116_powerConvIrrational" 403 "DIS_a117_diMIA" 404 "DIS_a118_canBusHeavy" 405 "DIS_a119_canBusLight" 406 "DIS_a120_canBusOff" 407 "DIS_a121_motorControlRegulation" 408 "DIS_a122_highStackUsage" 409 "DIS_a123_lossMotorControl" 410 "DIS_a124_cruiseFault" 411 "DIS_a125_noBatteryPower" 412 "DIS_a126_limpMode" 413 "DIS_a127_gracefulPowerOff" 414 "DIS_a128_fpgaVersionMismatch" 415 "DIS_a129_epbNotApplied" 416 "DIS_a130_aebFault" 417 "DIS_a131_highSpeedWearLimit" 418 "DIS_a132_floodSensor" 419 "DIS_a133_capacitorOT" 420 "DIS_a134_wheelSpeedIrrational" 421 "DIS_a135_vehicleHoldFault" 422 "DIS_a136_spiError" 423 "DIS_a137_noCapableDriveUnits" 424 "DIS_a138_frontUnitDisabled" 425 "DIS_a139_rearUnitDisabled" 426 "DIS_a140_systemStateTrans" 427 "DIS_a141_dasMIA" 428 "DIS_a142_highLashAngle" 429 "DIS_a143_mcuLimitActive" 430 "DIS_a144_configMismatch" 431 "DIS_a145_pbrkPanicSkid" 432 "DIS_a146_pbrkPanicEpbFault" 433 "DIS_a147_highTorqueWearLimit" 434 "DIS_a148_overtorqueUsed" 435 "DIS_a149_oilPumpFailure" 436 "DIS_a150_busVD" 437 "DIS_a151_shockTorqueLimiter" 438 "DIS_a152_linError" 439 "DIS_a153_oilPump" 440 "DIS_a154_resolver" 441 "DIS_a155_vcfrontMIA" 442 "DIS_a156_currentObserver" 443 "DIS_a157_rcmMIA" 444 "DIS_a158_ibstMIA" 445 "DIS_a159_cruiseSelfCheck" 446 "DIS_a160_busVoltageAnomaly" 447 "DIS_a161_frontWheelImpactDetected" 448 "DIS_a162_tasMIA" 449 "DIS_a163_driverBrakeApplyCheck" 450 "DIS_u001_brakeShiftReq" 451 "DIS_u002_shiftDenied" 452 "DIS_u003_unparkReq" 453 "DIS_u004_brakeOverride" 454 "DIS_u005_cruiseCancelled" 455 "DIS_u006_driverLeft" 456 "DIS_u007_keyNotAuthenticated" 457 "DIS_u008_proximityDriveDenial" 458 "DIS_u009_regenOffOverride" 459 "DIS_u010_pedalFoul" 460 "DIS_u011_driveRailNotRequested" 461 "DIS_u012_accelPressedInNP" 462 "DIS_u013_bothPedalsPressed" 463 "DIS_u014_notOkToStartDrive" 464 "DIS_u015_crsNotAvailable" 465 "DIS_u016_EBRreleased" 466 "DIS_u017_tireFitmentChanged" 467 "DIS_u018_crsFrontCameraBlind" 468 "DIS_u019_crsFrontRadarBlind" 469 "DIS_u020_crsSeatbeltUnbuckled" 470 "DIS_u021_rearMotorMode" 471 "DIS_u022_frontMotorMode" 472 "DIS_u023_holdReleaseRqrd" 473 "DIS_u024_autoparkCanceled" 474 "DIS_u025_autoparkAborted" 475 "DIS_u026_brakeStand" 476 "DIS_u027_pedalMisapplication" 477 "DIS_u028_crsPathNotClear" 478 "DIS_u029_garageShiftWithPedal" 479 "DIS_u030_crsCamsNotCalibrated" 480 "DIS_u031_sysStartConditionNotMet" 481 "DIS_d001_replaceDriveUnit" 482 "DIS_d002_12vSupplyOV" 483 "DIS_d003_12vSupplyUV" 484 "DIS_d004_overTemp" 485 "DIS_d005_lowFlow" 486 "DIS_d006_proximityLine" 487 "DIS_d007_busUV" 488 "DIS_d008_motorEncoder" 489 "DIS_d009_brakePedal" 490 "DIS_d010_accelPedal" 491 "PM_unknown" 492 "PM_a000_none" 493 "PM_a001_absoluteTorque" 494 "PM_a002_accumulatedTorque" 495 "PM_a003_torqueReversal" 496 "PM_a004_regenTorque" 497 "PM_a005_torqueInNeutral" 498 "PM_a006_inconsistentDIGear" 499 "PM_a007_watchdogReset" 500 "PM_a008_memoryError" 501 "PM_a009_espMIA" 502 "PM_a010_diMIA" 503 "PM_a011_phaseCurrentIrrational" 504 "PM_a012_canData" 505 "PM_a013_canHardware" 506 "PM_a014_accelPedalError" 507 "PM_a015_shifterMIA" 508 "PM_a016_cruiseMIA" 509 "PM_a017_brakeMIA" 510 "PM_a018_encoderIrrational" 511 "PM_a019_statorTempIrrational" 512 "PM_a020_cruiseTorqueExceeded" 513 "PM_a021_cruiseSpeedRegulation" 514 "PM_a022_crsCmdOnStateOff" 515 "PM_a023_crsCmdOffStateOn" 516 "PM_a024_brakeIrrational" 517 "PM_a025_crsOnBrake" 518 "PM_a026_diHeartBeatMIA" 519 "PM_a027_torqueOutOfMap" 520 "PM_a028_torqueCmdError" 521 "PM_a029_limpTorque" 522 "PM_a030_inconsistentAebState" 523 "PM_a031_highStackUsage" 524 "PM_a032_registerConfigError" 525 "PM_a033_selfTest" 526 "PM_a034_trqCrossCheck" 527 "PM_a035_brkMIA" 528 "PM_a036_cpcMIA" 529 "PM_a037_engMIA" 530 "PM_a038_inconsistentTorqueSign" 531 "PM_a039_disMIA" 532 "PM_a040_pmMIA" 533 "PM_a041_dasMIA" 534 "PM_a042_gtwMIA" 535 "PM_a043_inconsistentConfig" 536 "PM_a044_ebrIntervention" 537 "PM_a045_spiError" 538 "PM_a046_inconsVehicleHoldState" 539 "PM_a047_inconsAutoparkState" 540 "PM_a048_stabilityControlInhibit" 541 "PM_a049_stbCtrlInWrongDir" 542 "PM_a050_excessiveStbCtrlTrq" 543 "PM_a051_unintDecelStbCtrl" 544 "PM_a052_stbCtrlDrvrDecelCflct" 545 "PM_a055_resolver" 546 "PM_a061_DIPMVersionMismatch" 547 "PM_a063_debugAlert" 548 "PM_a064_torqueIntervention" 549 "PMS_unknown" 550 "PMS_a000_none" 551 "PMS_a001_absoluteTorque" 552 "PMS_a002_accumulatedTorque" 553 "PMS_a003_torqueReversal" 554 "PMS_a004_regenTorque" 555 "PMS_a005_torqueInNeutral" 556 "PMS_a006_inconsistentDIGear" 557 "PMS_a007_watchdogReset" 558 "PMS_a008_memoryError" 559 "PMS_a009_espMIA" 560 "PMS_a010_diMIA" 561 "PMS_a011_phaseCurrentIrrational" 562 "PMS_a012_canData" 563 "PMS_a013_canHardware" 564 "PMS_a014_accelPedalError" 565 "PMS_a015_shifterMIA" 566 "PMS_a016_cruiseMIA" 567 "PMS_a017_brakeMIA" 568 "PMS_a018_encoderIrrational" 569 "PMS_a019_statorTempIrrational" 570 "PMS_a020_cruiseTorqueExceeded" 571 "PMS_a021_cruiseSpeedRegulation" 572 "PMS_a022_crsCmdOnStateOff" 573 "PMS_a023_crsCmdOffStateOn" 574 "PMS_a024_brakeIrrational" 575 "PMS_a025_crsOnBrake" 576 "PMS_a026_diHeartBeatMIA" 577 "PMS_a027_torqueOutOfMap" 578 "PMS_a028_torqueCmdError" 579 "PMS_a029_limpTorque" 580 "PMS_a030_inconsistentAebState" 581 "PMS_a031_highStackUsage" 582 "PMS_a032_registerConfigError" 583 "PMS_a033_selfTest" 584 "PMS_a034_trqCrossCheck" 585 "PMS_a035_brkMIA" 586 "PMS_a036_cpcMIA" 587 "PMS_a037_engMIA" 588 "PMS_a038_inconsistentTorqueSign" 589 "PMS_a039_disMIA" 590 "PMS_a040_pmMIA" 591 "PMS_a041_dasMIA" 592 "PMS_a042_gtwMIA" 593 "PMS_a043_inconsistentConfig" 594 "PMS_a044_ebrIntervention" 595 "PMS_a045_spiError" 596 "PMS_a046_inconsVehicleHoldState" 597 "PMS_a047_inconsAutoparkState" 598 "PMS_a048_stabilityControlInhibit" 599 "PMS_a049_stbCtrlInWrongDir" 600 "PMS_a050_excessiveStbCtrlTrq" 601 "PMS_a051_unintDecelStbCtrl" 602 "PMS_a052_stbCtrlDrvrDecelCflct" 603 "PMS_a055_resolver" 604 "PMS_a061_DIPMVersionMismatch" 605 "PMS_a063_debugAlert" 606 "PMS_a064_torqueIntervention" 607 "FUBP_HVPreChargeFault" 608 "FUBP_CCSContactorFault" 609 "FUBP_HVILFault" 610 "FUBP_BMSCommsFault" 611 "FUBP_BMSFault" 612 "FUBP_CCSECUFault" 613 "FUBP_PTCTempFault" 614 "FUBP_ChargeProtocolFault" 615 "FUBP_IncompatibleCCSCharger" 616 "FUBP_InletFault" 617 "VERO_State" 618 "VERO_OverTemperature" 619 "VERO_UnderVoltage" 620 "VERO_OverVoltage" 621 "VERO_OverCurrentDischarge" 622 "VERO_OverCurrentCharge" 623 "VERO_UnderTemperature" 624 "VERO_CellImbalance" 625 "vcuCanActuationInvalid" ;
