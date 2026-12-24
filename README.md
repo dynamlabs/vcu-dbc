@@ -5,13 +5,14 @@ DBC files for interfacing with Dynam Labs VCU+ (Vehicle Control Unit).
 | Firmware | File |
 |----------|------|
 | 3.0.1 and newer | [`dynam-VCU+.dbc`](dynam-VCU+.dbc) |
+| 3.0.0 | Not covered, update to 3.0.1. Some messages use other IDs, and the throttle works differently. |
 | 2.x | [`legacy/firmware-2.x/dynam-VCU+.dbc`](legacy/firmware-2.x/dynam-VCU+.dbc) |
 
 The RealDash files in `legacy/firmware-2.x` are for firmware 2.x only.
 
 ## Updating from firmware 2.x
 
-The protocol changed in firmware 3. Update your dash or controller together with the VCU:
+The protocol changed in firmware 3. This list compares 2.x with 3.0.1. Update your dash or controller together with the VCU:
 
 - **Torque request (`0x064`)** is now 4 bytes and unsigned (0-100 %), with an alive counter and CRC. The VCU ignores it until the sender authenticates. Contact Dynam Labs for access.
 - **Shift request (`0x065`)** is now 4 bytes, with a regen level, alive counter and CRC. The VCU ignores the old 1-byte frame.
@@ -74,6 +75,8 @@ In Bolt, enable CAN Broadcast and choose its bus (CAN2 or CAN3). The VCU accepts
 | 0x064 | VCU_torque | 4 | 10 | Torque request (CAN pedal) |
 | 0x065 | VCU_shift | 4 | 50 | Gear, drive mode and regen level request |
 
+If you set the pedal **output** to CAN, the VCU itself sends `0x064` on CAN2. Don't send your own torque requests on that bus then.
+
 ### Alive counter and CRC
 
 `0x064` and `0x065` carry both, in bytes 2 and 3:
@@ -84,6 +87,19 @@ In Bolt, enable CAN Broadcast and choose its bus (CAN2 or CAN3). The VCU accepts
 For example, `0x065` with gear Drive, no drive mode change, regen level unchanged (15) and counter 0 is `04 0F 00 2A`.
 
 To change only the gear, send `MCU_regenLevel` 15 so the regen level stays as it is.
+
+## Values that need care
+
+- **Pack temperatures** (`BMS_thermal`): 215 °C means no data. The coolant and in-pack ambient temperatures always send it.
+- **Ambient and cabin temperature** (`ENV_ambient`): -1337 °C means the sensor is missing or invalid.
+- **Always 0 for now:** `BMS_soh`, `LV_battI`, `CHG_remainingMin` and `VCU_busTxErrorCount`.
+- **AC charging:** `CHG_acVoltage` is assumed (120 or 240 V), and `CHG_acCurrent` is the limit from the EVSE. Neither is measured.
+- **Cell balancing:** `BMS_balancingMask` holds the cell voltage spread in mV, not a mask.
+
+Known issues in firmware 3.0.1:
+
+- `VCU_uptimeMs` stays at 0 once the VCU has been on for 16 min 40 s.
+- `VCU_outStatus` reports every output as off while low-side outputs 8-12 are all on.
 
 ## Schema version
 
