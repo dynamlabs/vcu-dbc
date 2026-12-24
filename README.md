@@ -111,6 +111,7 @@ To change only the gear, send `MCU_regenLevel` 15 so the regen level stays as it
 - **Ambient and cabin temperature** (`ENV_ambient`): -1337 °C means the sensor is missing or invalid.
 - **Always 0 for now:** `BMS_soh`, `LV_battI`, `CHG_remainingMin` and `VCU_busTxErrorCount`.
 - **AC charging:** `CHG_acVoltage` is assumed (120 or 240 V), and `CHG_acCurrent` is the limit from the EVSE. Neither is measured.
+- **Cell numbers:** `BMS_cellMinIdx` and `BMS_cellMaxIdx` count from 0, but the cell signals in `BMS_diagnosticBlob` start at 1. Index 0 is `BMS_cell1V`.
 - **Cell balancing:** `BMS_balancingMask` holds the cell voltage spread in mV, not a mask.
 
 ## Schema version
